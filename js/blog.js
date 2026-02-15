@@ -65,8 +65,11 @@ document.addEventListener("DOMContentLoaded", function () {
   };
 
   if (hamburger) hamburger.addEventListener("click", () => setMenuOpen(true));
-  if (closeMenuBtn) closeMenuBtn.addEventListener("click", () => setMenuOpen(false));
-  menuItems.forEach((item) => item.addEventListener("click", () => setMenuOpen(false)));
+  if (closeMenuBtn)
+    closeMenuBtn.addEventListener("click", () => setMenuOpen(false));
+  menuItems.forEach((item) =>
+    item.addEventListener("click", () => setMenuOpen(false))
+  );
 
   const handleScroll = () => {
     if (!navbar || !hamburger || !navbarMenu) return;
@@ -157,6 +160,32 @@ document.addEventListener("DOMContentLoaded", function () {
   const PAGE_SIZE = 3;
 
   /**
+   * All images live under images/...
+   * This helper lets BLOG_META.image be either:
+   *  - "File.png"  -> "images/File.png"
+   *  - "images/File.png" -> stays as-is
+   *  - "https://..." or "//..." -> stays as-is
+   */
+  const IMAGES_DIR = "images/";
+
+  function toImagePath(image) {
+    const src = String(image ?? "").trim();
+    if (!src) return `${IMAGES_DIR}placeholder-blog-3.jpg`;
+
+    // Keep absolute URLs as-is
+    if (/^(https?:)?\/\//i.test(src)) return src;
+
+    // Already in images/
+    if (src.startsWith(IMAGES_DIR)) return src;
+
+    // Normalize any accidental leading "./"
+    const normalized = src.replace(/^\.\//, "");
+
+    // Prefix everything else into images/
+    return `${IMAGES_DIR}${normalized}`;
+  }
+
+  /**
    * IMPORTANT:
    * Browsers cannot list a folder on static hosting.
    * Maintain the post list here (single source of truth).
@@ -223,7 +252,7 @@ document.addEventListener("DOMContentLoaded", function () {
     },
     "9_PROFESSIONAL_MIMAssetLoadingSystem": {
       title: "MIM Asset Loading System",
-      image: "images/placeholder-blog-3.jpg",
+      image: "SoluisSubstreamedCube.png",
       alt: "MIM Asset Loading System cover",
       snippet:
         "A production-focused asset loading pipeline engineered for modularity, performance, reliability, and scalable content delivery.",
@@ -237,21 +266,21 @@ document.addEventListener("DOMContentLoaded", function () {
     },
     "7_ACADEMIC_terrainEcosystemGenerator": {
       title: "Procedural Terrain and Ecosystem Simulator",
-      image: "MountainTopGeneratedTerrain.png",
+      image: "BannerMath2.png",
       alt: "Terrain ecosystem generator cover",
       snippet:
         "A hybrid Unity terrain pipeline combining Perlin, fBm, Voronoi biomes, cellular automata placement, and NavMesh + FSM-driven agents with real-time UI controls.",
     },
     "6_ACADEMIC_beatboxVR": {
       title: "Beatbox VR",
-      image: "images/placeholder-blog-3.jpg",
+      image: "BeatBoxVRCover1.png",
       alt: "Beatbox VR cover",
       snippet:
         "A VR interaction-driven experience with rhythm/gameplay systems, audio timing considerations, and iterative UX tuning for presence and flow.",
     },
     "5_ACADEMIC_gameOfLifeUE5": {
       title: "Game of Life in Unreal Engine 5",
-      image: "images/placeholder-blog-3.jpg",
+      image: "CASim.png",
       alt: "Game of Life UE5 cover",
       snippet:
         "A cellular automata simulation in UE5 exploring emergent behaviour, performance trade-offs, and extensible rule systems for experimentation.",
@@ -265,21 +294,21 @@ document.addEventListener("DOMContentLoaded", function () {
     },
     "3_ACADEMIC_aetherTag": {
       title: "AetherTag",
-      image: "images/placeholder-blog-3.jpg",
+      image: "wands1.png",
       alt: "AetherTag cover",
       snippet:
         "An academic prototype exploring interaction, tagging systems, and architecture patterns designed for rapid iteration and demonstrable behaviours.",
     },
     "2_ACADEMIC_snakeBTAI": {
       title: "SnakeAI: Behavior Tree Agent with Risk Flood-Fill",
-      image: "SnakeScatter2.png",
+      image: "AutoSnekAI.png",
       alt: "Snake AI performance scattergraph cover",
       snippet:
         "A behavior tree Snake agent combining BFS with A* fallback, risk-adjusted flood-fill safety estimation, and utility arbitration for survival.",
     },
     "1_ACADEMIC_lSystemRenderer": {
       title: "L-System Renderer",
-      image: "images/placeholder-blog-3.jpg",
+      image: "Persephone10.png",
       alt: "L-System renderer cover",
       snippet:
         "A procedural L-System renderer focusing on modularity, iterative generation, and extensible rule sets for plant-like structures and runtime control.",
@@ -291,7 +320,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return {
       ...p,
       title: meta?.title || p.title,
-      image: meta?.image || "images/placeholder-blog-3.jpg",
+      image: toImagePath(meta?.image || "placeholder-blog-3.jpg"),
       alt: meta?.alt || `${p.title} cover`,
       snippet:
         meta?.snippet ||
@@ -386,11 +415,14 @@ document.addEventListener("DOMContentLoaded", function () {
     if (remaining === 0) {
       loadMoreBtn.disabled = true;
       loadMoreBtn.setAttribute("aria-disabled", "true");
-      loadMoreHint.textContent = total === 0 ? "No posts match this filter." : "All posts loaded.";
+      loadMoreHint.textContent =
+        total === 0 ? "No posts match this filter." : "All posts loaded.";
     } else {
       loadMoreBtn.disabled = false;
       loadMoreBtn.removeAttribute("aria-disabled");
-      loadMoreHint.textContent = `${remaining} more post${remaining === 1 ? "" : "s"} available.`;
+      loadMoreHint.textContent = `${remaining} more post${
+        remaining === 1 ? "" : "s"
+      } available.`;
     }
 
     const firstBand = bandsMount.querySelector(".blog-band:first-child");
