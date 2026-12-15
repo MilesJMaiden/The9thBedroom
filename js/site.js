@@ -1,0 +1,252 @@
+// Shared by root pages and articles, including when opened directly from disk.
+(() => {
+  const page = document.body.dataset.page;
+  const base = document.body.classList.contains("blog-post-page") ? "../" : "";
+  const header = document.querySelector(".site-header");
+  const footer = document.querySelector(".site-footer");
+  const links = [
+    ["home", "Home", "index.html#home"],
+    ["about", "About", "index.html#about"],
+    ["studies", "Case Studies", "case-studies.html"],
+    ["gallery", "Portfolio", "gallery.html"],
+    ["contact", "Contact", "cv.html"]
+  ];
+
+  header.innerHTML = `
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav class="navbar container" aria-label="Main">
+      <a class="brand-logo" href="${base}index.html" aria-label="9TH BEDROOM home">
+        <img width="40" height="40" src="${base}images/logo.svg" alt="">
+        9TH BEDROOM
+      </a>
+      <button class="hamburger" type="button" aria-expanded="false" aria-controls="navbar-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="navbar-links" id="navbar-menu">
+        ${links.map(([id, label, path]) => {
+          const anchor = page === "home" && document.getElementById(id);
+          const href = anchor ? "#" + id : base + path;
+          return `<a href="${href}" data-section="${id}">${label}</a>`;
+        }).join("")}
+      </div>
+    </nav>`;
+
+  // An empty profile keeps the icon visible without linking to an unverified account.
+  const socials = [
+    ["LinkedIn", "linkedin", "#238bee", "https://www.linkedin.com/in/joshuajdavies/"],
+    ["GitHub", "github", "#181717", "https://github.com/MilesJMaiden"],
+    ["itch.io", "itchio", "#fa5c5c", "https://milesjmaiden.itch.io/"],
+    ["X", "x", "#000000", "https://x.com/MilesJMaiden"],
+    ["Bluesky", "bluesky", "#0285ff", ""],
+    ["Facebook", "facebook", "#0866ff", ""],
+    ["Fiverr", "fiverr", "#1dbf73", ""],
+    ["Patreon", "patreon", "#ff424d", ""],
+    ["YouTube", "youtube", "#ff0033", ""]
+  ];
+  // Browsers can block external SVG masks when previewing a page directly from disk.
+  function socialIcon(icon) {
+    const src = `${base}icons/${icon}.svg`;
+    return location.protocol === "file:"
+      ? `<img class="social-icon" src="${src}" alt="">`
+      : `<span class="social-icon" style="--icon:url('${src}')"></span>`;
+  }
+  footer.innerHTML = `
+    <div class="container footer-content">
+      <p>© ${new Date().getFullYear()} Joshua Davies</p>
+      <nav aria-label="Social links">
+        ${socials.map(([name, icon, color, url]) => `
+          <a ${url ? `href="${url}"` : 'role="link" aria-disabled="true"'}
+             style="--brand:${color}" aria-label="${name}" title="${name}${url ? "" : " profile unavailable"}">
+            ${socialIcon(icon)}
+          </a>`).join("")}
+      </nav>
+    </div>`;
+
+  const menu = header.querySelector(".hamburger");
+  const navLinks = header.querySelectorAll("[data-section]");
+  function setOpen(open) {
+    menu.setAttribute("aria-expanded", String(open));
+    menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+
+  menu.addEventListener("click", () => setOpen(menu.getAttribute("aria-expanded") !== "true"));
+  document.addEventListener("click", event => {
+    if (!menu.contains(event.target)) setOpen(false);
+  });
+  header.addEventListener("focusout", event => {
+    if (!header.contains(event.relatedTarget)) setOpen(false);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+      setOpen(false);
+      menu.focus();
+    }
+  });
+  matchMedia("(max-width: 850px)").addEventListener("change", () => setOpen(false));
+
+  function markSection(id) {
+    navLinks.forEach(link => {
+      if (link.dataset.section === id) {
+        link.setAttribute("aria-current", page === "home" ? "location" : "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+  markSection(page);
+
+  if (page === "home") {
+    const sections = [...document.querySelectorAll("main > section")];
+    let current = page;
+    function trackSection() {
+      const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const active = atEnd ? sections.at(-1) :
+        sections.filter(section => section.getBoundingClientRect().top <= innerHeight * 0.35).pop();
+      const section = active?.id;
+      if (section && current !== section) {
+        current = section;
+        markSection(current);
+      }
+    }
+    window.addEventListener("scroll", trackSection, { passive: true });
+    window.addEventListener("resize", trackSection);
+    trackSection();
+  }
+
+  // The page background and the control above it have separate coordinate systems.
+  const hover = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
+  let pointerFrame, pointer;
+  function positionLights() {
+    pointerFrame = null;
+    const { target, clientX, clientY } = pointer;
+    const field = target.closest(".band, .directory-page");
+    const surface = target.closest(".circle, .project-card, .post-row, .gallery-image, a.btn, button.btn");
+    const fieldRect = field?.classList.contains("band") ? field.getBoundingClientRect() : null;
+    const surfaceRect = surface?.getBoundingClientRect();
+    if (field) {
+      field.style.setProperty("--spot-x", clientX - (fieldRect?.left ?? 0) + "px");
+      field.style.setProperty("--spot-y", clientY - (fieldRect?.top ?? 0) + "px");
+    }
+    if (surface) {
+      surface.style.setProperty("--x", clientX - surfaceRect.left + "px");
+      surface.style.setProperty("--y", clientY - surfaceRect.top + "px");
+    }
+  }
+  document.addEventListener("pointermove", event => {
+    if (!hover.matches || event.pointerType === "touch") return;
+    pointer = event;
+    if (!pointerFrame) pointerFrame = requestAnimationFrame(positionLights);
+  }, { passive: true });
+
+  const viewer = document.createElement("dialog");
+  viewer.className = "viewer";
+  viewer.setAttribute("aria-label", "Image viewer");
+  viewer.innerHTML = `
+    <button type="button" class="circle dismiss" aria-label="Close image" autofocus>×</button>
+    <button type="button" class="gif-toggle" hidden></button>
+    <figure>
+      <img alt="">
+      <figcaption aria-live="polite"></figcaption>
+    </figure>
+    <button type="button" class="circle prev" aria-label="Previous image"></button>
+    <button type="button" class="circle next" aria-label="Next image"></button>`;
+  document.body.append(viewer);
+  const image = viewer.querySelector("img");
+  const caption = viewer.querySelector("figcaption");
+  const previous = viewer.querySelector(".prev");
+  const next = viewer.querySelector(".next");
+  const gifToggle = viewer.querySelector(".gif-toggle");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let items = [];
+  let index = 0;
+
+  function playGif(play) {
+    const item = items[index];
+    image.src = play ? item.href : item.querySelector("img").src;
+    gifToggle.textContent = play ? "Stop GIF" : "Play GIF";
+  }
+  gifToggle.addEventListener("click", () => playGif(image.src !== items[index].href));
+
+  function showImage(position) {
+    index = (position + items.length) % items.length;
+    const item = items[index];
+    image.alt = item.querySelector("img")?.alt || "";
+    gifToggle.hidden = !item.dataset.animated;
+    if (gifToggle.hidden) image.src = item.href;
+    else playGif(!reducedMotion.matches);
+    const title = item.dataset.title || image.alt;
+    caption.textContent = items.length > 1 ? `${title}  ·  ${index + 1} / ${items.length}` : title;
+    previous.hidden = next.hidden = items.length < 2;
+  }
+
+  document.addEventListener("click", event => {
+    const link = event.target.closest("a[data-lightbox]");
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    items = [...document.querySelectorAll("a[data-lightbox]")].filter(item =>
+      item.dataset.lightbox === link.dataset.lightbox && !item.closest("[hidden]"));
+    showImage(items.indexOf(link));
+    viewer.showModal();
+  });
+  previous.addEventListener("click", () => showImage(index - 1));
+  next.addEventListener("click", () => showImage(index + 1));
+  viewer.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft") showImage(index - 1);
+    if (event.key === "ArrowRight") showImage(index + 1);
+  });
+  viewer.addEventListener("click", event => {
+    if (event.target === viewer || event.target.closest(".dismiss")) viewer.close();
+  });
+  viewer.addEventListener("close", () => {
+    image.removeAttribute("src");
+    items = [];
+  });
+  enableSwipe(viewer, direction => showImage(index + direction));
+})();
+
+function enableSwipe(element, move) {
+  let start;
+  element.addEventListener("touchstart", event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  element.addEventListener("touchend", event => {
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const dx = start.clientX - end.clientX;
+    const dy = start.clientY - end.clientY;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) move(Math.sign(dx));
+    start = null;
+  }, { passive: true });
+  element.addEventListener("touchcancel", () => { start = null; });
+}
+
+// Derive filter choices from actual entries. Keep the choice on return from a project.
+function setupFilters(entries, render) {
+  const bar = document.querySelector(".filter-bar");
+  const categories = ["All", ...["Professional", "Academic", "Personal"].filter(category =>
+    entries.some(entry => entry.categories.includes(category)))];
+  const url = new URL(location.href);
+  const initial = url.searchParams.get("category");
+  const buttons = categories.map(category => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = category;
+    button.addEventListener("click", () => {
+      const current = new URL(location.href);
+      current.searchParams.delete("project");
+      if (category === "All") current.searchParams.delete("category");
+      else current.searchParams.set("category", category.toLowerCase());
+      if (location.protocol !== "file:") history.replaceState(null, "", current);
+      select(category);
+    });
+    bar.append(button);
+    return button;
+  });
+
+  function select(category) {
+    buttons.forEach(button => button.setAttribute("aria-pressed", String(button.textContent === category)));
+    render(category === "All" ? entries : entries.filter(entry => entry.categories.includes(category)));
+  }
+
+  select(categories.find(value => value.toLowerCase() === initial) || "All");
+}

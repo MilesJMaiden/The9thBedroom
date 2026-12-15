@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="../images/logo.svg">
+  <title>Local AI for XR Training | 9TH BEDROOM</title>
+  <meta name="description" content="How I connected a local RAG assistant to Unity XR to generate training steps with manual references, narration and highlights on a 3D model.">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../article.css">
+  <script defer src="../js/site.js"></script>
+  <script defer src="../js/blogpost.js"></script>
+</head>
+<body class="blog-post-page" data-page="studies">
+  <header class="site-header"><a href="../index.html">9TH BEDROOM</a></header>
+  <main id="main">
+    <article id="top" class="post-container">
+      <section class="blog-post-hero post-section band">
+        <div class="post-kicker"><span class="category professional">Professional</span> Unity · XR · Local AI</div>
+        <h1 class="post-title">Local AI for XR Training</h1>
+        <p class="post-subtitle">
+          A trainee can ask a question about a machine, follow a set of narrated steps and see which parts each step refers to.
+          I connected a local AI chatbot to Unity XR so the trainee can check the technical manual at any point.
+        </p>
+        <div class="post-actions">
+          <a class="btn" href="../gallery.html?project=grounded-xr">View the full XR gallery</a>
+          <a class="btn" href="#benchmark">Compare AI responses</a>
+        </div>
+        <figure>
+          <a href="../images/HighlightComponent.png" data-lightbox>
+            <img src="../images/preview/HighlightComponent.webp" width="2000" height="1250" alt="A cyan outline picks out one part of a virtual cabinet beside a floating information panel.">
+          </a>
+          <figcaption>Inspecting a component in the Unity XR prototype.</figcaption>
+        </figure>
+        <div class="meta-grid">
+          <div class="meta-tile">
+            <p class="k">Author</p>
+            <p class="v">Joshua J. Davies</p>
+          </div>
+          <div class="meta-tile">
+            <p class="k">Platform</p>
+            <p class="v">PC VR · OpenXR</p>
+          </div>
+          <div class="meta-tile">
+            <p class="k">Tools</p>
+            <p class="v">Unity 6, C#, Python, LlamaIndex, Ollama</p>
+          </div>
+          <div class="meta-tile">
+            <p class="k">Stage</p>
+            <p class="v">Proof of concept</p>
+          </div>
+        </div>
+        <nav class="post-toc" aria-label="In this article">
+          <a href="#question">The training problem</a>
+          <a href="#selection">Asking about a part</a>
+          <a href="#pinch">Hand input</a>
+          <a href="#retrieval">Local retrieval</a>
+          <a href="#index">Rebuilding the index</a>
+          <a href="#startup">Shared startup</a>
+          <a href="#steps">Training steps</a>
+          <a href="#citations">Tracing a citation</a>
+          <a href="#viewer">Rendering PDF pages</a>
+          <a href="#model">Model interaction</a>
+          <a href="#layers">Selecting through a casing</a>
+          <a href="#narration">Narration</a>
+          <a href="#audio">Audio performance</a>
+          <a href="#benchmark">Three trials</a>
+          <a href="#reflection">Lessons learned</a>
+        </nav>
+      </section>
+
+      <section class="post-section" id="question">
+        <h2>The training problem</h2>
+        <p>
+          Imagine reading “locate the status indicator” while standing in front of a virtual assembly.
+          You can understand the sentence and still have no idea where to look. The diagram in the manual
+          might show the assembly from a different angle, and several parts might look almost identical.
+        </p>
+        <p>
+          That gap gave me a practical design question. Could I take a trainee’s own words, find the relevant
+          passage in a manual and use it to guide their attention in the scene? I wanted the trainee to be
+          able to move back a step, listen again or check the original page without leaving VR.
+        </p>
+        <figure>
+          <a href="../images/UIKeyboard.png" data-lightbox>
+            <img src="../images/preview/UIKeyboard.webp" width="1280" height="800" loading="lazy" alt="The virtual keyboard opens below the question field, with a list of selected parts underneath.">
+          </a>
+          <figcaption>The question and the parts it refers to share one panel. I can check both before submitting.</figcaption>
+        </figure>
+      </section>
+
+      <section class="post-section" id="selection">
+        <h2>What does “this” mean in VR?</h2>
+        <p>
+          If I point at the status indicator and ask “What does this show?”, the word “this” gives the
+          document search very little to go on. I let the trainee select parts in the scene. When they
+          submit a question, Unity appends the display names of those parts to the text before the
+          Python service searches the manual.
+        </p>
+        <p>
+          I kept hovering, inspecting and selecting separate. A trainee can open a part’s information
+          panel, look at a neighbouring part and still ask about the original selection. Only an explicit
+          selection adds a name to the question.
+        </p>
+        <figure>
+          <video controls playsinline preload="none" width="1920" height="1080" poster="../images/preview/S4Gif.webp" aria-label="Selecting a component for a question in VR">
+            <source src="../images/S4.mp4" type="video/mp4">
+            <a href="../images/S4.mp4">Watch the selection demo</a>
+          </video>
+          <figcaption>The controller ray picks out a part. Its name appears in the list beneath the question. <a href="../images/S4Gif.gif">View as GIF</a></figcaption>
+        </figure>
+        <p>
+          Two controllers made even a hover interesting. If both rays point at the same part and I move
+          one away, the part should stay lit. Each part keeps a <code>HashSet</code> of the XR interactors
+          hovering over it. I wrote a Unity Edit Mode test that moves the two rays off the part in turn
+          and checks that the hover ends only when the set is empty.
+        </p>
+      </section>
+
+      <section class="post-section" id="pinch">
+        <h2>Keeping a fingertip on a small target</h2>
+        <p>
+          Try pointing at something, then touching your index finger to your thumb. The very
+          movement you use to confirm the selection changes the direction you’re pointing.
+          For the hand input path, I calculate the pointing ray from the base of the index finger
+          to its tip. Once a pinch starts, I keep the last aim rotation while letting the origin
+          follow the wrist.
+        </p>
+        <p>
+          I also needed the pinch to stay pressed while the tracked fingertips moved slightly.
+          I gave it two thresholds, a technique called hysteresis. The distance that counts as
+          a press depends on whether the hand was already pinching.
+        </p>
+        <figure class="code-sample">
+          <figcaption><strong>C#</strong> Pinch state across tracking updates, simplified</figcaption>
+          <pre tabindex="0"><code>bool pinched;
+
+bool UpdatePinch(bool tracked, float gapMetres)
+{
+    float threshold = pinched ? 0.040f : 0.022f;
+    pinched = tracked &amp;&amp; gapMetres &lt;= threshold;
+    return pinched;
+}</code></pre>
+        </figure>
+        <p>
+          Feed in gaps of 30, 20, 35 and 45 mm. The first two readings take us from open to
+          pressed. At 35 mm the pinch stays active. At 45 mm it releases. Losing tracking resets
+          the state immediately. I checked the input handover in Unity’s XR simulator. I’d still
+          want to tune these distances with people using the target headset.
+        </p>
+      </section>
+
+      <section class="post-section" id="retrieval">
+        <h2>Finding the relevant passage locally</h2>
+        <p>
+          I used retrieval-augmented generation (RAG) to give the language model material to work from.
+          A Python service splits the documents into overlapping passages. An embedding model turns each
+          passage into a numerical representation of its meaning, which the service stores in a local index.
+        </p>
+        <p>
+          When a trainee asks a question, LlamaIndex searches for similar passages. The service sends those
+          passages, their available document and page details, and the question to a model running locally
+          through Ollama. The resulting sequence depends on the question and the material retrieved.
+        </p>
+        <p>
+          In the build I tested, I used a 512-token chunk size with a 50-token overlap and asked
+          for up to ten matches. The overlap gives a sentence near a cut another chance to travel
+          with its context. The limit on matches means that the last paragraph of a long procedure
+          can still be missing from the material the model sees.
+        </p>
+        <figure class="code-sample">
+          <figcaption><strong>Python</strong> Assembling the retrieved evidence, simplified</figcaption>
+          <pre tabindex="0"><code>retriever = index.as_retriever(similarity_top_k=10)
+query = f"task: search result | query {question}"
+passages = []
+
+for node in retriever.retrieve(query):
+    name = node.metadata.get("file_name", "Unknown")
+    page = node.metadata.get("page_label", "N/A")
+    passages.append(f"[{name} | {page}]\n{node.text}")
+
+context = "\n\n---\n\n".join(passages)</code></pre>
+        </figure>
+        <p>
+          The fallback for <code>page_label</code> is deliberate. The Markdown conversion I used
+          preserves the filename but can lose the page boundaries. If a page number appears in the
+          generated answer, I still need to check it against the PDF.
+        </p>
+        <p>
+          Building that index can take time. I moved preparation into application startup and gave the panel
+          separate messages for loading documents, building the index and waiting for a reply. A question
+          submitted during startup waits for the work already in progress.
+        </p>
+        <figure>
+          <a href="../images/UIResponseWaiting.png" data-lightbox>
+            <img src="../images/preview/UIResponseWaiting.webp" width="1280" height="800" loading="lazy" alt="A highlighted part and a waiting indicator with a Cancel button in the step panel.">
+          </a>
+          <figcaption>While the local model prepares a reply, the selected part stays visible and the trainee can cancel the request.</figcaption>
+        </figure>
+      </section>
+
+      <section class="post-section" id="index">
+        <h2>When does the index need rebuilding?</h2>
+        <p>
+          I wanted to be able to change a manual between sessions without paying the cost of processing
+          every document each time I launched the prototype. The tricky part was that changing how I
+          split the text also changes what the assistant can retrieve.
+        </p>
+        <ol>
+          <li>The Python service records each file’s name, size and modification time alongside the embedding
+            model, conversion method, passage size and overlap. It hashes those details into a single key.</li>
+          <li>When Unity requests a build, the service compares the key with the one saved beside the
+            index. A match lets it load the existing index straight from disk.</li>
+          <li>If the key differs, the service builds a replacement in a temporary folder. It checks the key
+            again before swapping folders. If it detects an edit during the build, it discards the
+            incomplete index and keeps the previous one.</li>
+        </ol>
+        <p>
+          There are two different caches here. The index check uses file metadata, so an edit that
+          preserves the name, size and timestamp can slip past it. Once a rebuild starts, the
+          conversion cache uses a SHA-256 hash of each file’s contents. Changing the chunk size can
+          therefore reuse the extracted text while still producing new passages and embeddings.
+        </p>
+      </section>
+
+      <section class="post-section" id="startup">
+        <h2>Why cancelling a question shouldn’t cancel startup</h2>
+        <p>
+          During one investigation I found three workers converting the same collection. Reopening
+          the application could leave an earlier request running on the local service. Launching
+          another conversion made the wait worse.
+        </p>
+        <p>
+          I added a coordinator to the Python service. Under a short lock, it checks whether a build
+          with the same settings and files is already running. Matching requests wait for that job’s
+          result. A conflicting request gets a busy error. The worker releases the lock before doing
+          the expensive work and signals the waiting clients even if the build fails.
+        </p>
+        <p>
+          In Unity, startup belongs to the application. Each question gets its own cancellation
+          token. The part I needed to cancel was that question’s wait for the shared task.
+        </p>
+        <figure class="code-sample">
+          <figcaption><strong>C#</strong> Waiting for startup from one question, simplified</figcaption>
+          <pre tabindex="0"><code>async Task WaitForStartup(Task startup, CancellationToken token)
+{
+    token.ThrowIfCancellationRequested();
+    var cancelled = new TaskCompletionSource&lt;bool&gt;();
+    using (token.Register(() =&gt; cancelled.TrySetResult(true)))
+    {
+        if (await Task.WhenAny(startup, cancelled.Task) != startup)
+            throw new OperationCanceledException(token);
+    }
+    await startup;
+}</code></pre>
+        </figure>
+        <p>
+          The final <code>await</code> is important. <code>WhenAny</code> tells me which task
+          finished first. Awaiting the startup task itself lets a build failure reach the caller.
+          I tested what happens when two questions share startup, one stops waiting, or the build
+          fails and the next request has to retry.
+        </p>
+        <aside class="callout">
+          <p>
+            <strong>One recovery test.</strong> After excluding a PDF that was blocking conversion,
+            the remaining 15 documents took 76.2 seconds to ingest. Two simultaneous requests shared
+            one worker. A later request for the unchanged index took 4.49 seconds. Those figures
+            measure document preparation, before anyone asks a question.
+          </p>
+        </aside>
+      </section>
+
+      <section class="post-section" id="steps">
+        <h2>Turning a response into training steps</h2>
+        <p>
+          The most useful design decision was to make each step a piece of data that several parts of Unity
+          could use. The assistant returns an ordered list, with a description, warnings, component names
+          and references for each entry.
+        </p>
+        <ul>
+          <li>The step panel shows one instruction at a time and lets the trainee move forwards or backwards.</li>
+          <li>A caution control becomes available when the step contains a warning.</li>
+          <li>A citation can open a matching local PDF at the referenced page, so the trainee can check the wording in context.</li>
+        </ul>
+        <p>
+          I use Pydantic to check the shape of the model’s reply before Unity sees it. If the
+          returned text fails validation, I keep the text as an introduction and send an empty step
+          list. That lets the panel show the reply without interpreting a stray numbered paragraph
+          as a command to highlight a part.
+        </p>
+        <figure class="code-sample">
+          <figcaption><strong>Python</strong> Handling an unstructured reply, simplified</figcaption>
+          <pre tabindex="0"><code>try:
+    answer = LLMResponse.model_validate_json(content)
+except ValidationError:
+    answer = LLMResponse(intro=content.strip(), steps=[], outro="")</code></pre>
+        </figure>
+        <figure>
+          <video controls playsinline preload="none" width="1920" height="1080" poster="../images/preview/S3Gif.webp" aria-label="Opening a caution alongside a training step">
+            <source src="../images/S3.mp4" type="video/mp4">
+            <a href="../images/S3.mp4">Watch the caution panel demo</a>
+          </video>
+          <figcaption>Opening the caution for step seven leaves the instruction and highlighted part in view. <a href="../images/S3Gif.gif">View as GIF</a></figcaption>
+        </figure>
+      </section>
+
+      <section class="post-section" id="citations">
+        <h2>Following one step back to the PDF</h2>
+        <p>
+          Here’s how the status indicator example
+          could look as one entry in the <code>steps</code> array, using a fictional manual.
+        </p>
+        <pre class="step-example"><code>{
+  "step_number": 1,
+  "description": "Locate the status indicator.",
+  "warnings": "",
+  "components": ["Status indicator"],
+  "references": [
+    {
+      "documentname": "Panel guide.pdf",
+      "pagenumber": 14
+    }
+  ]
+}</code></pre>
+        <p>
+          Unity sorts the steps by number and removes duplicate references within each step. If two
+          instructions both cite page 14, each still gets its own link. The PDF viewer can match
+          <code>Panel guide.pdf</code> to <code>Panel_Guide.pdf</code> by ignoring case and separators.
+        </p>
+        <p>
+          Page 14 maps to index 13 in the viewer because it counts from zero. If the PDF has two
+          unnumbered cover pages, a configurable offset moves that target to index 15. I tested the
+          page arithmetic separately from the language model. A link can open exactly where the model
+          said to look and still lead to a passage that doesn’t support the instruction.
+        </p>
+      </section>
+
+      <section class="post-section" id="viewer">
+        <h2>What if page 14 arrives after I’ve turned to page 15?</h2>
+        <p>
+          In VR I wanted to keep the instruction and the source page side by side. Rendering a whole
+          manual up front would spend memory on pages most trainees would never see. I render pages
+          on demand, with the native PDF work off the main thread and the Unity texture upload back
+          on it.
+        </p>
+        <figure>
+          <a href="../images/UICitation.png" data-lightbox>
+            <img src="../images/preview/UICitation.webp" width="840" height="525" loading="lazy" alt="The step panel beside an open PDF in the headset, with the 3D assembly still visible on the left.">
+          </a>
+          <figcaption>The PDF has its own zoom and page controls. Turning a page leaves the training step in place.</figcaption>
+        </figure>
+        <p>
+          A cached page can appear while the previous page is still rendering. I give each display
+          request a version number and check it again after the await. An older request can still
+          populate the cache, but it loses permission to change the panel.
+        </p>
+        <figure class="code-sample">
+          <figcaption><strong>C#</strong> Deciding which page may update the viewer, simplified</figcaption>
+          <pre tabindex="0"><code>int request = ++displayVersion;
+document.SetDisplayedPage(index);
+Texture2D page = await document.GetPageAsync(index, lifetime.Token);
+
+if (this == null || document == null || request != displayVersion)
+    return;
+
+Display(page);
+Prefetch(index);</code></pre>
+        </figure>
+        <p>
+          The viewer shares work when two requests ask for the same page. I configured a five-page
+          cache and prefetch the next page first, then the previous one. The displayed page stays
+          protected when the cache needs to make room.
+        </p>
+      </section>
+
+      <section class="post-section" id="model">
+        <h2>Matching words to parts of the model</h2>
+        <p>
+          The name a manual gives a part can be quite different from the name it acquires during a CAD import.
+          I built an index of the Unity hierarchy that gives manually assigned identifiers and aliases priority,
+          then checks display names and finally the names of the GameObjects themselves.
+        </p>
+        <p>
+          On each step, Unity outlines the matching parts. I used the XR Interaction Toolkit to let the
+          controller ray pass through other geometry, so a casing in front of a target cannot intercept
+          the selection. Selecting a part changes its outline colour. Leaving the step restores the original
+          interaction settings.
+        </p>
+        <p>
+          A missing match triggers a notice. Duplicate names are trickier. The first match in hierarchy order
+          wins, which makes the result repeatable but can still point to the wrong instance. Giving repeated
+          parts distinct aliases became an important part of preparing the model.
+        </p>
+        <figure>
+          <video controls playsinline preload="none" width="1920" height="1080" poster="../images/preview/S1Gif.webp" aria-label="Inspecting a component and opening its information panel">
+            <source src="../images/S1.mp4" type="video/mp4">
+            <a href="../images/S1.mp4">Watch the inspection demo</a>
+          </video>
+          <figcaption>The information button opens a separate panel. Here the part has a name but no description yet. <a href="../images/S1Gif.gif">View as GIF</a></figcaption>
+        </figure>
+      </section>
+
+      <section class="post-section" id="layers">
+        <h2>Selecting a part through the casing</h2>
+        <p>
+          An outline can show where a part is, yet the controller ray can still hit the casing
+          first. Hiding the casing would remove a useful landmark. I needed the model to stay visible
+          while changing which of its colliders could receive a selection.
+        </p>
+        <p>
+          At the start of a step I save the model’s original physics layers and the masks used by
+          the near and far interactors. I temporarily put the relevant colliders on a target layer
+          and the rest of the model on a passive layer. Here’s the change for one far ray.
+        </p>
+        <figure class="code-sample">
+          <figcaption><strong>C#</strong> Limiting a ray to the active model parts, simplified</figcaption>
+          <pre tabindex="0"><code>int targetBit = 1 &lt;&lt; targetLayer;
+int passiveBit = 1 &lt;&lt; passiveLayer;
+int originalMask = caster.raycastMask;
+
+caster.raycastMask = (originalMask | targetBit) &amp; ~passiveBit;</code></pre>
+        </figure>
+        <p>
+          The bitwise operations leave unrelated layers alone. The harder part was undoing the
+          change. I restore the saved values when the step changes, the application pauses or the
+          controller is disabled. One test enters step A, switches to B, then exits twice. It catches
+          the case where I accidentally save A’s temporary settings as B’s starting point.
+        </p>
+        <p>
+          Selecting a target changes its outline to green. I leave the trainee in control of
+          moving on. A selection tells me they found the virtual object. It tells me very little
+          about whether they understood the instruction.
+        </p>
+      </section>
+
+      <section class="post-section" id="narration">
+        <h2>Keeping narration in step</h2>
+        <p>
+          Reading a panel and examining a small part compete for the same attention. I used local text-to-speech
+          so the trainee can listen while looking at the assembly. The current step gets first priority for
+          audio generation, followed by the next and previous steps.
+        </p>
+        <p>
+          Moving to another step stops the old narration. Keeping those three clips in memory means the trainee
+          can revisit a nearby instruction without keeping an entire long procedure loaded as audio.
+        </p>
+        <p>
+          Opening a caution introduces a second voice competing for the same moment. I pause the
+          step, play the caution and rewind the suspended clip by up to 0.75 seconds when it resumes.
+          That gives the listener the start of a word they might have missed. If they change steps
+          in the meantime, the old clip stays stopped.
+        </p>
+      </section>
+
+      <section class="post-section" id="audio">
+        <h2>What was making narration expensive?</h2>
+        <p>
+          I separated the time Piper spent generating a voice from the work Unity did to turn that
+          result into an <code>AudioClip</code>. The original path copied a whole utterance into a
+          floating-point array and handed it to Unity on the main thread. A half-minute explanation
+          meant allocating and copying samples well ahead of playback.
+        </p>
+        <p>
+          I now collect 16-bit PCM samples in pooled 64 KiB segments on a worker thread. Once
+          synthesis finishes, I seal the buffer and create a streaming clip. Unity asks the reader
+          for a small range of samples at a time, and the reader converts just that range to floats.
+        </p>
+        <figure class="code-sample">
+          <figcaption><strong>C#</strong> Creating a mono clip from a completed buffer, simplified</figcaption>
+          <pre tabindex="0"><code>var reader = new Reader(buffer);
+AudioClip clip = AudioClip.Create(
+    name, buffer.SampleCount, 1, buffer.SampleRate,
+    true, reader.OnRead, reader.OnSetPosition);</code></pre>
+        </figure>
+        <p>
+          In a Windows Editor test with 15–29 second clips, main-thread clip creation went from
+          <strong>0.78 ms to 0.13 ms</strong>. A new utterance still took 4.3–6.7 seconds to
+          synthesise. Streaming here describes playback from memory. The trainee still has to wait
+          for the first synthesis, which is why I also cache speech on disk and prepare nearby steps
+          in advance.
+        </p>
+      </section>
+
+      <section class="post-section" id="benchmark">
+        <h2>Three answers to the same question</h2>
+        <p>
+          In November 2026 I sent the same procedural question to an isolated copy of the backend
+          three times. I reset the conversation each time and kept the same index, retrieval limit
+          of ten passages and local models (<code>embeddinggemma:300m</code> and <code>gemma4:e4b</code>).
+          I timed the full HTTP response, including retrieval and generation.
+          Index loading, Unity’s interface and headset rendering were outside the timer.
+        </p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Local AI response times and coverage in three trials">
+          <table>
+            <thead>
+              <tr><th scope="col">Models already in memory</th><th scope="col">Response</th><th scope="col">Steps</th><th scope="col">Final checks mentioned?</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Neither</td><td>60.36 s</td><td>13</td><td>No</td></tr>
+              <tr><td>Chat</td><td>45.19 s</td><td>17</td><td>Yes, grouped together</td></tr>
+              <tr><td>Chat and embedding</td><td>45.28 s</td><td>17</td><td>No</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The last two replies looked almost identical by the numbers. Each had 17 steps and
+          17 reference entries. Only one mentioned the final checks in the indexed chapter.
+          All three replies passed the format check. I hadn’t independently verified every page
+          reference, and the timings alone can’t tell me which passages reached the model.
+        </p>
+        <aside class="callout">
+          <p>
+            <strong>What I’d measure next.</strong> I’d mark the required passages in a small set of
+            reference questions, then record which ones appeared in the top ten results and which
+            made it into the answer. That would distinguish a retrieval miss from an omission during
+            generation. These three trials are a snapshot of the prototype on one machine.
+          </p>
+        </aside>
+      </section>
+
+      <section class="post-section" id="reflection">
+        <h2>Lessons learned</h2>
+        <p>
+          I ended up treating two questions separately. Does the cited passage support the instruction?
+          And does the highlighted object correspond to the part the author meant? A perfectly good passage
+          can still lead to a poor training experience if an alias points to the wrong mesh.
+        </p>
+        <p>
+          That distinction shaped how I tested the prototype. I could check citation matching, duplicate
+          component names and the restoration of interaction settings independently. It also gave me a
+          practical way to investigate a confusing step, starting with the source page and following the
+          component name all the way to the object in the scene.
+        </p>
+      </section>
+
+      <div class="post-nav">
+        <a href="#top">Back to top</a>
+        <a class="btn" href="../case-studies.html">Back to case studies</a>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer"></footer>
+</body>
+</html>

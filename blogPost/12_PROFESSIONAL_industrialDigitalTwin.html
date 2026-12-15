@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="../images/logo.svg">
+  <title>Industrial Digital Twin | 9TH BEDROOM</title>
+  <meta name="description" content="How I built a Unity desktop prototype for exploring an industrial site, inspecting equipment with simulated data and planning layout changes in 3D.">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../article.css">
+  <script defer src="../js/site.js"></script>
+  <script defer src="../js/blogpost.js"></script>
+</head>
+<body class="blog-post-page" data-page="studies">
+  <header class="site-header"><a href="../index.html">9TH BEDROOM</a></header>
+  <main id="main">
+    <article id="top" class="post-container">
+      <section class="blog-post-hero post-section band">
+        <div class="post-kicker"><span class="category professional">Professional</span> Unity · 3D visualisation · Simulation</div>
+        <h1 class="post-title">Industrial Digital Twin</h1>
+        <p class="post-subtitle">
+          How do you go from a 360° view of a room to a reading on a pump motor, then find your way back?
+          I built a Unity desktop prototype around that journey, using a synthetic site and simulated equipment data.
+        </p>
+        <div class="post-actions">
+          <a class="btn" href="#profiling">See the profiling results</a>
+        </div>
+        <figure>
+          <img src="../images/digital-twin-placeholder.svg" alt="Concept illustration of an industrial building and its wireframe twin">
+          <figcaption>Concept illustration of the digital twin.</figcaption>
+        </figure>
+        <div class="meta-grid">
+          <div class="meta-tile">
+            <p class="k">Author</p>
+            <p class="v">Joshua J. Davies</p>
+          </div>
+          <div class="meta-tile">
+            <p class="k">Platform</p>
+            <p class="v">Windows desktop</p>
+          </div>
+          <div class="meta-tile">
+            <p class="k">Tools</p>
+            <p class="v">Unity 6, C#, UI Toolkit, Cinemachine</p>
+          </div>
+          <div class="meta-tile">
+            <p class="k">Stage</p>
+            <p class="v">Proof of concept</p>
+          </div>
+        </div>
+        <nav class="post-toc" aria-label="In this article">
+          <a href="#walkthrough">Walkthrough</a>
+          <a href="#panoramas">Panorama rendering</a>
+          <a href="#coordinates">Survey coordinates</a>
+          <a href="#inspection">Inspection</a>
+          <a href="#labels">Stable labels</a>
+          <a href="#model-import">Model import</a>
+          <a href="#telemetry">Device messages</a>
+          <a href="#readings">Equipment readings</a>
+          <a href="#simulation">Simulation playback</a>
+          <a href="#planning">Layout planning</a>
+          <a href="#area">Measuring a surface</a>
+          <a href="#destinations">Moving destinations</a>
+          <a href="#routing">Cable routing</a>
+          <a href="#profiling">Profiling the scene</a>
+          <a href="#handover">From sample to site</a>
+        </nav>
+      </section>
+
+      <section class="post-section" id="walkthrough">
+        <h2>Stepping out of a panorama</h2>
+        <p>
+          A panorama is a good way to recognise a room. It becomes limiting as soon as you want to look behind a
+          machine or measure the gap between two pieces of equipment. I wanted engineers and planners to be able
+          to do both in the same session.
+        </p>
+        <p>
+          Each viewpoint has a position and orientation in the 3D site. When you switch to free exploration, the
+          camera starts where you were standing, facing the same way. You can walk through the room, fly above it
+          or select a machine and ask for a route. Unity’s navigation mesh traces a walkable path through doorways
+          and up stairs, with a ribbon on the floor to follow.
+        </p>
+      </section>
+
+      <section class="post-section" id="panoramas">
+        <h2>Where the two ends of a photograph meet</h2>
+        <p>
+          I wanted to be able to add a viewpoint without opening the Unity Editor to import another
+          texture. The prototype can take a flat, equirectangular panorama at runtime and draw it onto
+          the six faces of a cube on the GPU. For each pixel on a face, the shader works backwards
+          from a direction in the room to a position in the photograph.
+        </p>
+        <figure class="code-sample">
+          <figcaption><strong>HLSL</strong> Panorama lookup, simplified</figcaption>
+          <pre tabindex="0"><code>// d is the normalised direction through a pixel on the cube.
+float u = 0.5 + atan2(d.x, d.z) / (2.0 * PI);
+float v = 0.5 + asin(clamp(d.y, -1.0, 1.0)) / PI;
+float2 uv = float2(u, v);
+return SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, uv, 0);</code></pre>
+        </figure>
+        <p>
+          The last zero matters. Look directly behind you and two neighbouring pixels can sit at
+          opposite ends of the source image. Automatic texture filtering can interpret that jump
+          as a reason to use a much smaller, blurrier copy of the image. I sample the full-resolution
+          source during conversion, then generate the smaller mip levels on the finished cube.
+          My tests compare samples either side of the seam at −177° and +177°, as well as near the poles.
+        </p>
+        <p>
+          Keeping every view would get expensive. Six 1,024 × 1,024 faces at four bytes per pixel
+          take 24 MiB, or roughly 32 MiB with the mip levels. The cache tracks both the number of
+          views and their estimated memory cost. It evicts the least recently used views first and
+          protects the one currently on screen.
+        </p>
+      </section>
+
+      <section class="post-section" id="coordinates">
+        <h2>Bringing a survey into Unity</h2>
+        <p>
+          Two points on a pump might be only a few centimetres apart, even if their survey coordinates
+          are hundreds of kilometres from the grid origin. At that scale, converting both positions
+          directly to Unity’s single-precision <code>Vector3</code> can lose the distance between them.
+        </p>
+        <p>
+          I chose a local origin on the site and kept the maths in double precision. I subtract the
+          origin from each survey point, rotate the horizontal offset to match the site’s heading and
+          use the height difference for Unity’s Y axis. Only then do I convert the result to a
+          <code>Vector3</code>.
+        </p>
+        <figure class="code-sample">
+          <figcaption><strong>C#</strong> Survey metres to Unity coordinates, simplified</figcaption>
+          <pre tabindex="0"><code>Vector3 ToLocal(double east, double north, double height)
+{
+    double angle = headingDegrees * Math.PI / 180.0;
+    double e = east - originEast;
+    double n = north - originNorth;
+    double x = e * Math.Cos(angle) - n * Math.Sin(angle);
+    double z = e * Math.Sin(angle) + n * Math.Cos(angle);
+    return new Vector3((float)x, (float)(height - originHeight), (float)z);
+}</code></pre>
+        </figure>
+        <p>
+          Take an easting of 500,000.01 metres and an origin of 500,000.00. If I cast both to
+          <code>float</code> first, they round to the same value. Subtracting first gives me the
+          centimetre I need to position the part. This assumes both points already use the same survey grid.
+        </p>
+        <aside class="callout">
+          <p>
+            <strong>How I checked the maths.</strong> One test turns the site 90° so east points
+            forwards and north points left. Another converts a sample point into Unity coordinates
+            and back again, allowing 0.5&nbsp;mm of rounding error on each axis. That tolerance
+            measures the conversion alone. The accuracy of a survey is a separate question.
+          </p>
+        </aside>
+      </section>
+
+      <section class="post-section" id="inspection">
+        <h2>Keeping the pump in context</h2>
+        <p>
+          Selecting the sample pump isolates it for inspection. Click the motor and the camera moves closer,
+          highlighting the part and its points of interest. Open a reading and the camera frames its panel.
+          Pressing <kbd>Esc</kbd> steps back through those same views, all the way to the original spot in the room.
+        </p>
+        <p>
+          Isolation made small components easier to see, but it also hid the answer to a simple question.
+          Which side of the pump faces the wall? In the latest iteration, <strong>Show site</strong> brings the
+          room back into view while the camera stays focused on the chosen part.
+        </p>
+        <p>
+          I keep the inspection model at the machine’s site coordinates. When the room is visible, I hide the
+          original machine so the two models never overlap. A separate camera draws the information panels and
+          their connecting lines over the scene, keeping them readable as you orbit.
+        </p>
+      </section>
+
+      <section class="post-section" id="labels">
+        <h2>Why the labels slipped as I orbited the pump</h2>
+        <p>
+          A label could look perfectly aligned in a still frame and wobble as soon as I moved the
+          camera. The line had one end fixed to the motor and the other attached to a panel whose
+          position depended on the camera. If the camera moved after I placed the panel, those two
+          ends were effectively drawn from different viewpoints.
+        </p>
+        <p>
+          I took control of the Cinemachine update. Late in the frame I move the camera first,
+          project the motor’s anchor into screen space, then offset the panel and clamp it inside
+          the viewport. I keep it on its current side until the anchor has crossed a small band
+          around the centre. That stops it flicking left and right when I’m looking straight at it.
+        </p>
+        <figure class="code-sample">
+          <figcaption><strong>C#</strong> Moving a screen position back into the scene, simplified</figcaption>
+          <pre tabindex="0"><code>float depth = Mathf.Max(camera.nearClipPlane + 0.3f, anchor.z * 0.85f);
+float halfFov = camera.fieldOfView * 0.5f * Mathf.Deg2Rad;
+float viewHeight = 2f * depth * Mathf.Tan(halfFov);
+float metresPerPixel = viewHeight / Mathf.Max(1, camera.pixelHeight);
+
+Vector3 attachment = camera.ScreenToWorldPoint(
+    new Vector3(clampedX, clampedY, depth));</code></pre>
+        </figure>
+        <p>
+          Here <code>anchor.z</code> is the depth returned by <code>WorldToScreenPoint</code>.
+          At twice the depth, a pixel covers twice as much of the scene. Scaling the panel by
+          <code>metresPerPixel</code> keeps its text readable as I zoom. A 60-frame orbit test
+          checks the moving line ends and the direction each panel faces.
+        </p>
+      </section>
+
+      <section class="post-section" id="model-import">
+        <h2>What if two parts are both called “Valve”?</h2>
+        <p>
+          A model can look right and still put a reading on the wrong part. To test that case, I built
+          a small assembly in Unity with one pump and two objects named <code>Valve</code>. I exported
+          it as a binary glTF file and loaded it back through the same glTFast importer the prototype uses.
+        </p>
+        <p>
+          For each equipment ID, the importer looks for an exact match between the expected name
+          and an object in the model. The test covers three outcomes.
+        </p>
+        <ul>
+          <li><strong>One match.</strong> The pump gets its equipment ID. The test also checks that its
+            2 × 1 × 0.5 metre dimensions and position survive the export and import.</li>
+          <li><strong>Two matches.</strong> The importer flags <code>Valve</code> as ambiguous and
+            leaves both valves unassigned.</li>
+          <li><strong>No match.</strong> A deliberately absent part appears in a separate list of
+            missing objects.</li>
+        </ul>
+        <p>
+          That distinction tells me whether to give two parts unique names in the model or look for
+          a part missing from the export.
+        </p>
+      </section>
+
+      <section class="post-section" id="telemetry">
+        <h2>How does a message find the right motor?</h2>
+        <p>
+          Imagine two pumps, each with a sensor reporting <code>motor_temp</code>. The metric name
+          tells me what was measured. To find <em>which</em> motor, I look up the device ID in the
+          site’s device map. That gives me the same equipment ID that the inspection view uses,
+          even if someone renames the model in Unity.
+        </p>
+        <p>
+          I put a C# adapter between the message source and the rest of the application. It accepts
+          either a JSON payload or readings that a provider has already parsed. It checks the device,
+          records the source and quality, then stores each observation under its equipment ID and
+          metric. Unknown devices and malformed messages have separate counters. That distinction
+          helps me decide whether to check the site mapping or the incoming data.
+        </p>
+        <aside class="callout">
+          <p>
+            <strong>Two clocks.</strong> Suppose a sensor samples at 10:00:00 and the message arrives
+            at 10:00:08. For a metric with a five-second threshold, the reading is already stale.
+            I keep the sample time and ingestion time separately. During simulation I measure age
+            against the playback cursor, so pausing to inspect a bearing also pauses the age of its reading.
+          </p>
+        </aside>
+      </section>
+
+      <section class="post-section" id="readings">
+        <h2>What does a missing reading look like?</h2>
+        <p>
+          A zero flow rate and a missing reading tell very different stories. The measurement panel labels
+          values as fresh, stale, missing, invalid or disconnected. I used simulated devices and recorded
+          sample readings to test how those states appear beside the equipment.
+        </p>
+        <p>
+          The distinction matters when calculating averages, too. In one test a temperature sensor
+          reports 10&nbsp;°C, misses a reading, then reports 20&nbsp;°C. The test checks that the
+          calculator returns an average of 15&nbsp;°C from two samples. Substituting zero for the gap
+          would bring the average down to 10&nbsp;°C.
+        </p>
+      </section>
+
+      <section class="post-section" id="simulation">
+        <h2>From a CSV file to a heat map</h2>
+        <p>
+          I wanted to scrub through a pump run and see how the casing temperature, motor current
+          and flow changed together. My ten-minute example uses synthetic data. The importer reads
+          the timestamps from the first column of a CSV file and stores each remaining column as a
+          channel in a Unity <code>ScriptableObject</code>. As I drag the playback cursor, the player
+          interpolates between samples at the same instant across all channels.
+        </p>
+        <p>
+          On the pump prefab, I linked temperature to the casing’s heat map, current to the strength
+          of the motor’s vibration effect and flow to the moving stripes on the nozzles. The vibration
+          is a visual cue for current draw. The file contains no vibration measurements.
+        </p>
+        <p>
+          For the casing I mapped 40–90&nbsp;°C onto the shader’s colour scale. At 65&nbsp;°C the value
+          is halfway along the scale, or <code>(65 − 40) / (90 − 40) = 0.5</code>. I pack that value
+          into 16 bits and pass it to the shader through <code>MeshRenderer.SetShaderUserValue</code>.
+          This lets several parts share a material while each displays its own value. Hiding the
+          simulation restores the original materials.
+        </p>
+        <figure class="code-sample">
+          <figcaption><strong>C#</strong> Packing the heat channel, simplified</figcaption>
+          <pre tabindex="0"><code>float t = Mathf.InverseLerp(40f, 90f, temperature);
+uint sample = (uint)Mathf.RoundToInt(t * 65535f);
+mesh.SetShaderUserValue(0x80000000u | sample);</code></pre>
+        </figure>
+        <p>
+          There’s a subtle problem at the cold end. A valid 40&nbsp;°C reading encodes to zero, and
+          clearing the visualisation also writes zero. I use the top bit as a validity flag. The shader
+          reads the lower 16 bits with <code>(packed &amp; 0xFFFFu) / 65535.0</code> and checks bit 31
+          separately. That lets the casing show its coldest colour without confusing it with an inactive effect.
+        </p>
+      </section>
+
+      <section class="post-section" id="planning">
+        <h2>Trying a new layout</h2>
+        <p>
+          In Edit Mode, you can drag a machine from the catalogue onto the floor. A translucent preview changes
+          colour when it overlaps another machine. Once placed, you can move or rotate it, measure the space
+          around it and attach a note or a PDF to the relevant spot.
+        </p>
+        <p>
+          One small interaction mattered here. A drag can generate dozens of position updates, but a planner
+          thinks of it as a single move. I group those updates into one undo step and save the proposed layout
+          in a local layer over the original site. That makes it easy to try a position and take it back.
+        </p>
+      </section>
+
+      <section class="post-section" id="area">
+        <h2>Measuring a surface that slopes</h2>
+        <p>
+          I used a 2 × 3 metre rectangle to test the area tool. It’s easy to get six square metres
+          when the rectangle lies flat. Tilt it towards a wall and a calculation using only Unity’s X
+          and Z axes starts measuring the shrinking shadow on the floor.
+        </p>
+        <p>
+          I use Newell’s method to estimate the normal of the boundary, then construct two perpendicular
+          axes in that plane. A pair of dot products gives each corner a 2D position relative to the
+          centre. From there I can use the shoelace formula, including the edge from the last point
+          back to the first.
+        </p>
+        <figure class="code-sample">
+          <figcaption><strong>C#</strong> Area of the projected boundary, simplified</figcaption>
+          <pre tabindex="0"><code>double twiceArea = 0;
+for (int i = 0; i &lt; points.Count; i++)
+{
+    Vector2 a = points[i];
+    Vector2 b = points[(i + 1) % points.Count];
+    twiceArea += (double)a.x * b.y - (double)b.x * a.y;
+}
+double area = Math.Abs(twiceArea) * 0.5;</code></pre>
+        </figure>
+        <p>
+          The test rotates and translates the rectangle and still expects 6 m². I also tested a
+          bow-tie shape. Its two lobes can cancel in the signed sum, so I check for crossing edges
+          separately. For a warped boundary, the result describes the projection onto the fitted plane.
+        </p>
+      </section>
+
+      <section class="post-section" id="destinations">
+        <h2>What happens if I move the destination?</h2>
+        <p>
+          I could ask for directions to a machine, delete the machine and still follow the ribbon
+          to an empty patch of floor. Saving its position was enough to draw the path once. It also
+          meant the navigation tool had no way to find out what happened to the machine afterwards.
+        </p>
+        <p>
+          I now pass the navigation tool a function that looks up the current position by ID. It
+          returns a nullable <code>Vector3</code>. That makes a deleted destination distinguishable
+          from a perfectly valid destination at the origin.
+        </p>
+        <figure class="code-sample">
+          <figcaption><strong>C#</strong> Checking an active route, simplified</figcaption>
+          <pre tabindex="0"><code>Vector3? position = resolveTarget();
+if (!position.HasValue)
+{
+    ClearPath();
+    return;
+}
+
+const float threshold = 0.5f;
+if ((position.Value - lastTarget).sqrMagnitude &gt; threshold * threshold)
+{
+    lastTarget = position.Value;
+    Repath();
+}</code></pre>
+        </figure>
+        <p>
+          I compare against the position used for the last route. Six small moves of ten centimetres
+          in the same direction will eventually trigger a new path, even though none of those moves
+          would do so alone. I tested removal both by deleting a machine and by undoing a marker placement.
+        </p>
+      </section>
+
+      <section class="post-section" id="routing">
+        <h2>Finding a route around obstacles</h2>
+        <p>
+          The first cable tool lets a planner draw a path by hand, check its length and spot tight bends.
+          I’m now prototyping a way to choose a few anchor points and let the twin suggest a route between them.
+        </p>
+        <p>
+          The router first checks whether a straight run has room for the cable and its clearance. If an
+          obstacle blocks the way, it divides the nearby space into a 3D grid and uses an A* search to find
+          a path through the free cells. Each turn adds a small cost, favouring longer straight sections over
+          a zigzag. When the search fails, the router flags the blocked section for review.
+        </p>
+        <p>
+          Unlike the walking route, a cable can travel vertically. The search considers six
+          axis-aligned neighbours per cell and estimates the remaining distance by adding the offsets
+          along the three axes. I increase cell size when the search volume would exceed the grid
+          budget. That saves memory, but a narrow gap may disappear at the coarser resolution.
+          I also report when the search runs out of iterations, so a planner can distinguish that
+          case from exhausting the available paths.
+        </p>
+        <p>
+          The sample site gives me a repeatable way to test what happens when a machine blocks the shortest
+          path. The open question is how closely those suggestions would match a planner’s choices on a real site.
+        </p>
+      </section>
+
+      <section class="post-section" id="profiling">
+        <h2>Would 500 markers justify changing the architecture?</h2>
+        <p>
+          To decide whether to move the scene to Unity’s Entity Component System, I measured what
+          happened when the room filled up. I added 500 points of interest in a grid, then placed 200 sample
+          machines in the same scene. For each stage I let ten frames settle and recorded the next 240.
+        </p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Digital twin frame times and allocations">
+          <table>
+            <thead>
+              <tr><th scope="col">Mock site in Play Mode</th><th scope="col">Mean frame</th><th scope="col">Slowest frame</th><th scope="col">Managed allocation per frame</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Free exploration</td><td>2.53 ms</td><td>19.6 ms</td><td>10.1 KiB</td></tr>
+              <tr><td>With 500 markers</td><td>3.24 ms</td><td>30.5 ms</td><td>24.9 KiB</td></tr>
+              <tr><td>With 500 markers and 200 machines</td><td>3.05 ms</td><td>13.4 ms</td><td>12.9 KiB</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The marker pass added 0.71 ms to the average frame, but the amount of managed memory
+          allocated per frame more than doubled. That made label layout and text updates my first
+          candidates for profiling. I kept the existing architecture. One experiment I’d try next is
+          skipping layout for labels whose text and screen position haven’t changed.
+        </p>
+        <p>
+          These figures come from a December 2026 Unity Editor stress run on an i7-14700HX
+          and an RTX 4060 Laptop GPU. The last row illustrates why I’d repeat the run before drawing conclusions.
+          Adding machines didn’t necessarily make rendering faster. The models were placeholders,
+          and a short sample can miss a slow frame.
+        </p>
+      </section>
+
+      <section class="post-section" id="handover">
+        <h2>What I’d check with a captured site</h2>
+        <p>
+          The next test I’d like to run starts at a doorway shared by two independently captured
+          rooms. Each reconstruction has its own origin and scale. The proposed import pipeline
+          separates aligning each capture to metres from placing the room within the building.
+          That would let me adjust the second room without editing every viewpoint inside it.
+        </p>
+        <p>
+          I’d compare known points and headings on both sides of the doorway, walk through it and
+          switch back to the panorama. Does the pump stay on the same side? Does selecting it still
+          open the same record after the capture is replaced? Those are the checks I’d want to pass
+          before treating the sample walkthrough as evidence for a real site.
+        </p>
+      </section>
+
+      <div class="post-nav">
+        <a href="#top">Back to top</a>
+        <a class="btn" href="../case-studies.html">Back to case studies</a>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer"></footer>
+</body>
+</html>

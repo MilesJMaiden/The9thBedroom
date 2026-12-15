@@ -1,10 +1,12 @@
 <?php
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $name = strip_tags(trim($_POST["name"]));
-    $email = filter_var(trim($_POST["email"]), FILTER_SANITIZE_EMAIL);
-    $message = strip_tags(trim($_POST["message"]));
+header("Content-Type: text/plain; charset=UTF-8");
 
-    if (empty($name) || empty($message) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name = trim((string) filter_input(INPUT_POST, "name"));
+    $email = trim((string) filter_input(INPUT_POST, "email"));
+    $message = trim((string) filter_input(INPUT_POST, "message"));
+
+    if ($name === "" || $message === "" || preg_match('/[\r\n]/', $name) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         http_response_code(400);
         echo "Please complete the form and try again.";
         exit;
@@ -16,7 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email_content .= "Email: $email\n\n";
     $email_content .= "Message:\n$message\n";
 
-    $email_headers = "From: $name <$email>";
+    $email_headers = "From: 9TH BEDROOM <$recipient>\r\nReply-To: $email\r\nContent-Type: text/plain; charset=UTF-8";
 
     if (mail($recipient, $subject, $email_content, $email_headers)) {
         http_response_code(200);

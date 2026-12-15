@@ -1,296 +1,131 @@
-<!--
-  File: blog-post-influx.html
-  Goal:
-  - Navbar + footer markup matches your index.html EXACTLY (same classes/ids/ARIA).
-  - Blog post styling is GENERIC (blog-post), so ALL posts share one look.
-  - Uses your shared styles.css + blogpost.js (no Influx-specific JS/CSS).
-  - IMPROVEMENT:
-    - Alternating section background colours (like index.html).
-    - Full-width alternating backgrounds (sections span viewport; content stays in .post-container).
-    - Cards keep hover gradient behaviour (handled in styles.css blog-post block).
-    - DOES NOT remove or change existing CONTENT.
--->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <title>Games Programming 2: Influx</title>
-  <meta
-    name="description"
-    content="Influx: a procedural multi-agent maintenance-and-sabotage simulation built in Unity (URP), featuring dungeon-style generation, prioritized FSM agents, and alien sabotage."
-  />
-
-  <!-- inline critical CSS for skip-link & minimal nav paint -->
-  <style>
-    .skip-link {
-      position: absolute;
-      left: -999px;
-      top: auto;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      background: #000;
-      color: #fff;
-      padding: 8px;
-      z-index: 1000;
-    }
-    .skip-link:focus {
-      position: static;
-      width: auto;
-      height: auto;
-    }
-
-    /* Keep minimal nav paint while CSS loads (do not fight styles.css) */
-    header, .navbar {
-      background-color: #666;
-      color: #fff;
-    }
-
-    /* BLOG: alternate section backgrounds like index.html
-       (sections must be full-width; we wrap content with .post-container inside each section) */
-    body.blog-post-page main#main > section:nth-of-type(odd)  { background-color: #e0e0e0; }
-    body.blog-post-page main#main > section:nth-of-type(even) { background-color: #f5f5f5; }
-
-    /* Keep section padding like homepage rhythm (cards sit inside) */
-    body.blog-post-page main#main > section {
-      padding: var(--space-5) 0;
-      border-top: 1px solid #ccc;
-      border-bottom: 1px solid #ccc;
-      scroll-margin-top: calc(var(--nav-h) + var(--space-2));
-    }
-
-    /* Ensure first section doesn't hide under navbar (extra breathing room) */
-    body.blog-post-page main#main > section:first-of-type {
-      padding-top: calc(var(--space-5) + var(--nav-h));
-    }
-
-    /* Ensure a clear gap before footer (space after last card area) */
-    body.blog-post-page main#main > section:last-of-type {
-      padding-bottom: var(--space-5);
-    }
-  </style>
-
-  <!-- preload main stylesheet -->
-  <link rel="preload" href="../styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="../styles.css"></noscript>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap"
-    rel="stylesheet"
-    crossorigin="anonymous"
-  >
-
-  <!-- Font Awesome -->
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
-    crossorigin="anonymous"
-  >
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="../images/logo.svg">
+  <title>Games Programming 2: Influx | 9TH BEDROOM</title>
+  <meta name="description" content="Influx: a procedural multi-agent maintenance-and-sabotage simulation built in Unity (URP), featuring dungeon-style generation, prioritized FSM agents, and alien sabotage.">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../article.css">
+  <script defer src="../js/site.js"></script>
+  <script defer src="../js/blogpost.js"></script>
 </head>
-
-<body class="blog-post-page">
-  <a href="#main" class="skip-link">Skip to content</a>
-
-  <!-- =========================================================
-       HEADER / NAVBAR (MATCHES YOUR INDEX EXACTLY)
-       ========================================================= -->
-  <header>
-    <nav class="navbar" role="navigation">
-      <a href="index.html" class="brand-logo" aria-label="9TH BEDROOM home">
-        <img src="../images/logo.svg" alt="9th Bedroom logo" class="logo-icon">
-        <span class="logo-text">9TH BEDROOM</span>
-      </a>
-
-      <div class="navbar-links">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#gallery">Portfolio</a>
-        <a href="#blog" class="active">Blog</a>
-        <a href="cv.html">Contact</a>
-      </div>
-
-      <button
-        class="hamburger"
-        type="button"
-        aria-label="Toggle menu"
-        aria-expanded="false"
-        aria-controls="navbar-menu"
-      >
-        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-          <rect y="2"  width="24" height="2" rx="1"/>
-          <rect y="11" width="24" height="2" rx="1"/>
-          <rect y="20" width="24" height="2" rx="1"/>
-        </svg>
-      </button>
-
-      <div id="navbar-menu" class="navbar-menu" role="menu" aria-hidden="true">
-        <a role="menuitem" href="#home">Home</a>
-        <a role="menuitem" href="#about">About</a>
-        <a role="menuitem" href="#projects">Projects</a>
-        <a role="menuitem" href="#gallery">Portfolio</a>
-        <a role="menuitem" href="#blog">Blog</a>
-        <a role="menuitem" href="cv.html">Contact</a>
-        <button class="close-menu-btn" type="button" aria-label="Close menu">&times;</button>
-      </div>
-    </nav>
-  </header>
-
-  <!-- =========================================================
-       BLOG POST PAGE
-       IMPORTANT:
-       - Sections are full-width (so alternating backgrounds work)
-       - Each section contains a .post-container for consistent margins
-       ========================================================= -->
+<body class="blog-post-page" data-page="studies">
+  <header class="site-header"><a href="../index.html">9TH BEDROOM</a></header>
   <main id="main">
+    <article id="top" class="post-container">
+      <section class="blog-post-hero post-section band">
+        <div class="post-kicker"><span class="category academic">Academic</span> MSc VR/AR · Games Programming 2 (2024–25)</div>
+        <h1 class="post-title">Influx: Simulating a Crew Under Pressure</h1>
+        <p class="post-subtitle">
+          <strong>Influx</strong> is a procedural, dungeon-style <em>maintenance vs. sabotage</em> simulation built in Unity.
+          Agents keep power (<em>Computers</em>) and fuel (<em>Bins</em>) online while hostile Aliens exploit weak points.
+        </p>
 
-    <!-- HERO -->
-    <section class="blog-post-hero post-section" id="top">
-      <div class="post-container">
-        <div class="blog-post-wrap">
-          <article class="blog-post-card">
-            <p class="post-kicker">MSc VR/AR • Games Programming 2 (2024–25)</p>
-            <h1 class="post-title">Games Programming 2: Influx</h1>
-            <p class="post-subtitle">
-              <strong>Influx</strong> is a procedural, dungeon-style <em>maintenance vs. sabotage</em> simulation built in Unity.
-              Agents keep power (<em>Computers</em>) and fuel (<em>Bins</em>) online while hostile Aliens exploit weak points.
-            </p>
-
-            <div class="post-actions">
-              <a class="btn" href="https://www.youtube.com/watch?v=tKH-TE7bzyk&t=4s" target="_blank" rel="noopener">YouTube Demo</a>
-              <a class="btn" href="https://milesjmaiden.itch.io/influx" target="_blank" rel="noopener">Itch.io Build</a>
-              <a class="btn" href="https://github.com/MilesJMaiden/Influx" target="_blank" rel="noopener">Project Files</a>
-            </div>
-
-            <div class="post-meta">
-              <div class="meta-box">
-                <p class="meta-label">Author(s)</p>
-                <p class="meta-value">Joshua J. Davies, Miles J. Maiden</p>
-              </div>
-              <div class="meta-box">
-                <p class="meta-label">Engine / Pipeline</p>
-                <p class="meta-value">Unity 2022.3.56f1 (URP)</p>
-              </div>
-              <div class="meta-box">
-                <p class="meta-label">Focus</p>
-                <p class="meta-value">Procedural generation, NavMesh + links, FSM agents, coroutines</p>
-              </div>
-            </div>
-
-            <div class="post-banner">
-              <img src="../images/SQBanner.png" alt="Influx square title banner" loading="lazy" />
-            </div>
-            <p class="post-caption">Square title banner for the Influx application (SQBanner.png).</p>
-
-            <div class="post-toc" aria-label="Table of contents">
-              <div class="filter-container">
-                <a class="filter-btn" href="#abstract">ABSTRACT</a>
-                <a class="filter-btn" href="#contributions">CONTRIBUTIONS</a>
-                <a class="filter-btn" href="#level-settings">LEVEL SETTINGS</a>
-                <a class="filter-btn" href="#interactables">INTERACTABLES</a>
-                <a class="filter-btn" href="#ai">AI</a>
-                <a class="filter-btn" href="#generation">GENERATION</a>
-                <a class="filter-btn" href="#hud">HUD</a>
-                <a class="filter-btn" href="#camera">CAMERA</a>
-                <a class="filter-btn" href="#principles">PRINCIPLES</a>
-                <a class="filter-btn" href="#future">FUTURE</a>
-                <a class="filter-btn" href="#conclusion">CONCLUSION</a>
-              </div>
-            </div>
-          </article>
+        <div class="post-actions">
+          <a class="btn" href="https://www.youtube.com/watch?v=tKH-TE7bzyk&t=4s" target="_blank" rel="noopener">YouTube Demo</a>
+          <a class="btn" href="https://milesjmaiden.itch.io/influx" target="_blank" rel="noopener">Itch.io Build</a>
+          <a class="btn" href="https://github.com/MilesJMaiden/Influx" target="_blank" rel="noopener">Project Files</a>
         </div>
-      </div>
-    </section>
 
-    <!-- ABSTRACT -->
-    <section id="abstract" class="post-section">
-      <div class="post-container">
-        <div class="blog-post-wrap">
-          <article class="blog-post-card fade-in-slide">
-            <h2 class="post-section-title">Abstract</h2>
-            <p>
-              Influx is a maintenance-and-sabotage simulation built in Unity 2022.3.56f1 (URP) where dungeon-style levels are procedurally generated via
-              frontier-based room placement and NavMesh linking. Autonomous Agents sustain two interdependent resource systems—power (<em>Computers</em>) and fuel
-              (<em>Bins</em>)—while hostile Aliens opportunistically sabotage the most vulnerable component. Agents use a prioritized finite-state machine (FSM) for
-              repair, refuel, and alien capture, but remain fully interruptible via direct player commands. Interactables rely on coroutines for gradual depletion and
-              sabotage; the HUD aggregates system health in real time; and a unified pause manager cleanly suspends both simulation and UI updates. The architecture
-              emphasizes modularity and extensibility via DRY and SOLID design principles.
-            </p>
-
-            <div class="post-figure">
-              <img src="../images/Hard.png" alt="Example of a procedurally generated hard level" loading="lazy" />
-              <div class="cap">Example of a procedurally generated “Hard” level (Hard.png).</div>
-            </div>
-
-            <div class="post-nav">
-              <a class="view-all-btn" href="#top">Back to top</a>
-            </div>
-          </article>
+        <div class="meta-grid">
+          <div class="meta-tile">
+            <p class="k">Author(s)</p>
+            <p class="v">Joshua J. Davies, Miles J. Maiden</p>
+          </div>
+          <div class="meta-tile">
+            <p class="k">Engine / Pipeline</p>
+            <p class="v">Unity 2022.3.56f1 (URP)</p>
+          </div>
+          <div class="meta-tile">
+            <p class="k">Submission date</p>
+            <p class="v">27 April 2025</p>
+          </div>
+          <div class="meta-tile">
+            <p class="k">Focus</p>
+            <p class="v">Procedural generation, NavMesh + links, FSM agents, coroutines</p>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <!-- CONTRIBUTIONS -->
-    <section id="contributions" class="post-section">
-      <div class="post-container">
-        <div class="blog-post-wrap">
-          <article class="blog-post-card fade-in-slide">
-            <h2 class="post-section-title">Key Contributions</h2>
+        <figure>
+          <a href="../images/SQBanner.png" data-lightbox><img src="../images/SQBanner.png" alt="Influx square title banner" width="2165" height="1595"></a>
+          <figcaption>Square title banner for the Influx application.</figcaption>
+        </figure>
 
-            <div class="grid-layout">
-              <div class="mini">
-                <h4>Procedural Level Generation</h4>
-                <p>Frontier-based room placement, corridor stitching, NavMesh baking, and NavMeshLinks for seamless traversal.</p>
-              </div>
-              <div class="mini">
-                <h4>Performance &amp; Stability</h4>
-                <p>Object pooling for static geometry and robust “retry on failure” generation when spawn validation fails.</p>
-              </div>
-              <div class="mini">
-                <h4>Safe-Area Spawning</h4>
-                <p>Inset spawn regions plus physics overlap checks to prevent collisions and wall proximity issues.</p>
-              </div>
-              <div class="mini">
-                <h4>Emergent Multi-Agent Loop</h4>
-                <p>Agents repair, refuel, chase, trap, and respond to player overrides—while Aliens sabotage and flee.</p>
-              </div>
-              <div class="mini">
-                <h4>Room-Level Alerting</h4>
-                <p>Per-room monitoring triggers alarms + alien spawns when all computers in a room fail; HashSets avoid duplicates.</p>
-              </div>
-              <div class="mini">
-                <h4>Unified HUD &amp; Pause</h4>
-                <p>Aggregated system health with pause/game-over handling that freezes simulation and UI updates coherently.</p>
-              </div>
-            </div>
+        <nav class="post-toc" aria-label="Table of contents">
+          <a href="#abstract">Abstract</a>
+          <a href="#contributions">Contributions</a>
+          <a href="#level-settings">Level settings</a>
+          <a href="#interactables">Interactables</a>
+          <a href="#ai">AI</a>
+          <a href="#generation">Generation</a>
+          <a href="#hud">HUD</a>
+          <a href="#camera">Camera</a>
+          <a href="#principles">Principles</a>
+          <a href="#playtesting">Playtesting</a>
+          <a href="#future">Future</a>
+          <a href="#conclusion">Conclusion</a>
+        </nav>
+      </section>
 
-            <div class="post-nav">
-              <a class="view-all-btn" href="#top">Back to top</a>
-            </div>
-          </article>
+      <section id="abstract" class="post-section">
+        <h2>Abstract</h2>
+        <p>
+          Influx is a maintenance-and-sabotage simulation built in Unity 2022.3.56f1 (URP) where dungeon-style levels are procedurally generated via
+          frontier-based room placement and NavMesh linking. Autonomous Agents sustain two interdependent resource systems—power (<em>Computers</em>) and fuel
+          (<em>Bins</em>)—while hostile Aliens opportunistically sabotage the most vulnerable component. Agents use a prioritized finite-state machine (FSM) for
+          repair, refuel, and alien capture, but remain fully interruptible via direct player commands. Interactables rely on coroutines for gradual depletion and
+          sabotage; the HUD aggregates system health in real time; and a unified pause manager cleanly suspends both simulation and UI updates. The architecture
+          emphasizes modularity and extensibility via DRY and SOLID design principles.
+        </p>
+
+        <figure>
+          <a href="../images/Hard.png" data-lightbox><img src="../images/Hard.png" alt="Example of a procedurally generated hard level" width="1900" height="1726" loading="lazy"></a>
+          <figcaption>Example of a procedurally generated “Hard” level.</figcaption>
+        </figure>
+      </section>
+
+      <section id="contributions" class="post-section">
+        <h2>Key Contributions</h2>
+
+        <div class="grid-layout">
+          <div class="mini">
+            <h4>Procedural Level Generation</h4>
+            <p>Frontier-based room placement, corridor stitching, NavMesh baking, and NavMeshLinks for seamless traversal.</p>
+          </div>
+          <div class="mini">
+            <h4>Performance &amp; Stability</h4>
+            <p>Object pooling for static geometry and robust “retry on failure” generation when spawn validation fails.</p>
+          </div>
+          <div class="mini">
+            <h4>Safe-Area Spawning</h4>
+            <p>Inset spawn regions plus physics overlap checks to prevent collisions and wall proximity issues.</p>
+          </div>
+          <div class="mini">
+            <h4>Emergent Multi-Agent Loop</h4>
+            <p>Agents repair, refuel, chase, trap, and respond to player overrides—while Aliens sabotage and flee.</p>
+          </div>
+          <div class="mini">
+            <h4>Room-Level Alerting</h4>
+            <p>Per-room monitoring triggers alarms + alien spawns when all computers in a room fail; HashSets avoid duplicates.</p>
+          </div>
+          <div class="mini">
+            <h4>Unified HUD &amp; Pause</h4>
+            <p>Aggregated system health with pause/game-over handling that freezes simulation and UI updates coherently.</p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- LEVEL SETTINGS -->
-    <section id="level-settings" class="post-section">
-      <div class="post-container">
-        <div class="blog-post-wrap">
-          <article class="blog-post-card fade-in-slide">
-            <h2 class="post-section-title">Level Design Settings</h2>
-            <p>
-              The procedural generator is driven by a ScriptableObject, enabling rapid iteration without code edits.
-              Room shapes, room sizes, corridor connectivity, and per-room spawn quotas are authored as data.
-            </p>
+      <section id="level-settings" class="post-section">
+        <h2>Level Design Settings</h2>
+        <p>
+          The procedural generator is driven by a ScriptableObject, enabling rapid iteration without code edits.
+          Room shapes, room sizes, corridor connectivity, and per-room spawn quotas are authored as data.
+        </p>
 
-            <h3>Data-driven room shapes and spawn quotas</h3>
-            <pre><code>// LevelDesignSettings (ScriptableObject)
+        <h3>Data-driven room shapes and spawn quotas</h3>
+        <pre tabindex="0"><code>// LevelDesignSettings (ScriptableObject)
 [CreateAssetMenu(fileName="LevelDesignSettings", menuName="Level/Design Settings")]
 public class LevelDesignSettings : ScriptableObject {
   [Header("Room Shape Distribution")]
@@ -312,32 +147,21 @@ public class LevelDesignSettings : ScriptableObject {
   public RoomSpawnSettings[] roomSpawnSettings;
 }</code></pre>
 
-            <div class="post-figure">
-              <img src="../images/SOMed.png" alt="Inspector view of LevelDesignSettings" loading="lazy" />
-              <div class="cap">Inspector view: tuning probabilities, size ranges, connectivity, and per-room spawn quotas (SOMed.png).</div>
-            </div>
+        <figure>
+          <a href="../images/SOMed.png" data-lightbox><img src="../images/SOMed.png" alt="Inspector view of LevelDesignSettings" width="606" height="843" loading="lazy"></a>
+          <figcaption>Inspector view: tuning probabilities, size ranges, connectivity, and per-room spawn quotas.</figcaption>
+        </figure>
+      </section>
 
-            <div class="post-nav">
-              <a class="view-all-btn" href="#top">Back to top</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+      <section id="interactables" class="post-section">
+        <h2>Interactables</h2>
+        <p>
+          All clickable world objects inherit from a single <code>Interactable</code> base class that encapsulates hover highlighting,
+          cursor changes, and click dispatch. This enforces a consistent interaction contract and removes duplicated input logic across object types.
+        </p>
 
-    <!-- INTERACTABLES -->
-    <section id="interactables" class="post-section">
-      <div class="post-container">
-        <div class="blog-post-wrap">
-          <article class="blog-post-card fade-in-slide">
-            <h2 class="post-section-title">Interactables</h2>
-            <p>
-              All clickable world objects inherit from a single <code>Interactable</code> base class that encapsulates hover highlighting,
-              cursor changes, and click dispatch. This enforces a consistent interaction contract and removes duplicated input logic across object types.
-            </p>
-
-            <h3>Base interaction: hover + click dispatch</h3>
-            <pre><code>[RequireComponent(typeof(Collider))]
+        <h3>Base interaction: hover + click dispatch</h3>
+        <pre tabindex="0"><code>[RequireComponent(typeof(Collider))]
 public abstract class Interactable : MonoBehaviour {
   protected GameObject _highlight;
 
@@ -356,36 +180,25 @@ public abstract class Interactable : MonoBehaviour {
   protected virtual void OnClicked() { }
 }</code></pre>
 
-            <h3>Derived behaviors</h3>
-            <ul>
-              <li><strong>Bin</strong>: fuel storage; depletes slowly normally, but drains rapidly during sabotage; accepts refined rock deposits via Agent commands.</li>
-              <li><strong>Computer</strong>: power system; degrades randomly over time; repair pauses depletion; sabotage overrides and drains at a fixed rate.</li>
-              <li><strong>Container</strong>: drop-off for captured Aliens; Agents can deposit carried Aliens at a defined spawn point.</li>
-              <li><strong>RockBin</strong>: provides raw rock; begins the Rock → Table → Bin refueling pipeline.</li>
-              <li><strong>Table</strong>: refines rock over time (coroutine) with UI progress feedback.</li>
-            </ul>
+        <h3>Derived behaviors</h3>
+        <ul>
+          <li><strong>Bin</strong>: fuel storage; depletes slowly normally, but drains rapidly during sabotage; accepts refined rock deposits via Agent commands.</li>
+          <li><strong>Computer</strong>: power system; degrades randomly over time; repair pauses depletion; sabotage overrides and drains at a fixed rate.</li>
+          <li><strong>Container</strong>: drop-off for captured Aliens; Agents can deposit carried Aliens at a defined spawn point.</li>
+          <li><strong>RockBin</strong>: provides raw rock; begins the Rock → Table → Bin refueling pipeline.</li>
+          <li><strong>Table</strong>: refines rock over time (coroutine) with UI progress feedback.</li>
+        </ul>
+      </section>
 
-            <div class="post-nav">
-              <a class="view-all-btn" href="#top">Back to top</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+      <section id="ai" class="post-section">
+        <h2>Agents &amp; Aliens AI</h2>
+        <p>
+          Influx is driven by two interacting AI systems: a prioritized multi-state Agent FSM for repair/refuel/capture,
+          and an Alien FSM that seeks sabotage targets, attacks, flees when threatened, and wanders when idle.
+        </p>
 
-    <!-- AI -->
-    <section id="ai" class="post-section">
-      <div class="post-container">
-        <div class="blog-post-wrap">
-          <article class="blog-post-card fade-in-slide">
-            <h2 class="post-section-title">Agents &amp; Aliens AI</h2>
-            <p>
-              Influx is driven by two interacting AI systems: a prioritized multi-state Agent FSM for repair/refuel/capture,
-              and an Alien FSM that seeks sabotage targets, attacks, flees when threatened, and wanders when idle.
-            </p>
-
-            <h3>Agent FSM: priority-driven decision loop</h3>
-            <pre><code>// Example of priority ordering (conceptual)
+        <h3>Agent FSM: priority-driven decision loop</h3>
+        <pre tabindex="0"><code>// Example of priority ordering (conceptual)
 1) Deselect shortcut
 2) Fuel depletion tick
 3) Player override (only if selected and Idle/Wander)
@@ -397,13 +210,13 @@ public abstract class Interactable : MonoBehaviour {
 9) Fallback auto behaviors
 10) Idle/Wander</code></pre>
 
-            <div class="post-figure">
-              <img src="../images/RockRefining.png" alt="Agents in Rock to Table to Fuel pipeline" loading="lazy" />
-              <div class="cap">Agents executing the Rock → Table → Fuel pipeline (RockRefining.png).</div>
-            </div>
+        <figure>
+          <a href="../images/RockRefining.png" data-lightbox><img src="../images/RockRefining.png" alt="Agents in Rock to Table to Fuel pipeline" width="1917" height="1078" loading="lazy"></a>
+          <figcaption>Agents executing the Rock → Table → Fuel pipeline.</figcaption>
+        </figure>
 
-            <h3>Alien FSM: seek → attack → flee → wander</h3>
-            <pre><code>// Core structure (conceptual)
+        <h3>Alien FSM: seek → attack → flee → wander</h3>
+        <pre tabindex="0"><code>// Core structure (conceptual)
 enum State { Seek, Attack, Flee, Wander }
 
 Update():
@@ -415,41 +228,30 @@ Update():
       Flee: run away if Agent is nearby
       Wander: patrol random NavMesh points</code></pre>
 
-            <div class="post-figure">
-              <img src="../images/AlienCapture1.png" alt="Alien being captured by an agent and carried to a container" loading="lazy" />
-              <div class="cap">Capture loop: Agent intercepts an Alien and carries it to a Container (AlienCapture1.png).</div>
-            </div>
+        <figure>
+          <a href="../images/AlienCapture1.png" data-lightbox><img src="../images/AlienCapture1.png" alt="Alien being captured by an agent and carried to a container" width="1918" height="1078" loading="lazy"></a>
+          <figcaption>Capture loop: Agent intercepts an Alien and carries it to a Container.</figcaption>
+        </figure>
+      </section>
 
-            <div class="post-nav">
-              <a class="view-all-btn" href="#top">Back to top</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+      <section id="generation" class="post-section">
+        <h2>Level Generation &amp; Room Alerts</h2>
+        <p>
+          The level generator constructs a tiled dungeon layout, spawns interactables per room, and connects rooms via corridors.
+          Navigation reliability is enforced via local NavMeshes, corridor NavMeshLinks, and a final bake.
+        </p>
 
-    <!-- GENERATION -->
-    <section id="generation" class="post-section">
-      <div class="post-container">
-        <div class="blog-post-wrap">
-          <article class="blog-post-card fade-in-slide">
-            <h2 class="post-section-title">Level Generation &amp; Room Alerts</h2>
-            <p>
-              The level generator constructs a tiled dungeon layout, spawns interactables per room, and connects rooms via corridors.
-              Navigation reliability is enforced via local NavMeshes, corridor NavMeshLinks, and a final bake.
-            </p>
+        <h3>Build pipeline overview</h3>
+        <ol>
+          <li><strong>Layout:</strong> frontier-based room placement and grid positioning.</li>
+          <li><strong>Room GameObjects:</strong> create containers for each room and place them in world space.</li>
+          <li><strong>Geometry:</strong> generate floors and perimeter walls/doors; pool geometry for performance.</li>
+          <li><strong>Object spawning:</strong> place Computers/Bins/Containers/Displays within safe areas; abort+retry if validation fails.</li>
+          <li><strong>Alerts &amp; Agents:</strong> attach per-room alert controllers, connect rooms via NavMeshLinks, bake NavMeshes, then spawn Agents.</li>
+        </ol>
 
-            <h3>Build pipeline overview</h3>
-            <ol>
-              <li><strong>Layout:</strong> frontier-based room placement and grid positioning.</li>
-              <li><strong>Room GameObjects:</strong> create containers for each room and place them in world space.</li>
-              <li><strong>Geometry:</strong> generate floors and perimeter walls/doors; pool geometry for performance.</li>
-              <li><strong>Object spawning:</strong> place Computers/Bins/Containers/Displays within safe areas; abort+retry if validation fails.</li>
-              <li><strong>Alerts &amp; Agents:</strong> attach per-room alert controllers, connect rooms via NavMeshLinks, bake NavMeshes, then spawn Agents.</li>
-            </ol>
-
-            <h3>Safe-area spawning (collision + margin validation)</h3>
-            <pre><code>// Safe area inset (conceptual)
+        <h3>Safe-area spawning (collision + margin validation)</h3>
+        <pre tabindex="0"><code>// Safe area inset (conceptual)
 SafeArea ComputeSafeArea(float margin) {
   float totalOffset = margin + defaultSafeOffset + wallMargin;
   return new SafeArea(
@@ -463,44 +265,33 @@ SafeArea ComputeSafeArea(float margin) {
 - Keep distance from Walls (OverlapSphere)
 - Enforce spacing between large objects / Computers / Containers</code></pre>
 
-            <h3>Room alerts: spawn Aliens when all Computers fail</h3>
-            <p>
-              Each room monitors its Computer sliders. If all hit zero, the room enters an alert state:
-              a red light flashes, an alarm loops, and Aliens spawn at Containers (tracked by a HashSet to prevent duplicates).
-              The alert ends when any Computer is repaired above zero.
-            </p>
+        <h3>Room alerts: spawn Aliens when all Computers fail</h3>
+        <p>
+          Each room monitors its Computer sliders. If all hit zero, the room enters an alert state:
+          a red light flashes, an alarm loops, and Aliens spawn at Containers (tracked by a HashSet to prevent duplicates).
+          The alert ends when any Computer is repaired above zero.
+        </p>
 
-            <div class="post-figure">
-              <img src="../images/InfluxAlarmRepair.png" alt="Alert triggered by all computers depleted to 0 in a room" loading="lazy" />
-              <div class="cap">Alert triggered when all computers in a room are depleted (AlarmRepair.png).</div>
-            </div>
+        <figure>
+          <a href="../images/InfluxAlarmRepair.png" data-lightbox><img src="../images/preview/InfluxAlarmRepair.webp" alt="Alert triggered by all computers depleted to 0 in a room" width="1918" height="1077" loading="lazy"></a>
+          <figcaption>Alert triggered when all computers in a room are depleted.</figcaption>
+        </figure>
+      </section>
 
-            <div class="post-nav">
-              <a class="view-all-btn" href="#top">Back to top</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+      <section id="hud" class="post-section">
+        <h2>HUD &amp; Pause Management</h2>
+        <p>
+          The HUD aggregates system health into three values: average Computer health, average Bin fuel, and an overall status.
+          This keeps the player’s attention on macro-level stability rather than micromanaging individual sliders.
+        </p>
 
-    <!-- HUD -->
-    <section id="hud" class="post-section">
-      <div class="post-container">
-        <div class="blog-post-wrap">
-          <article class="blog-post-card fade-in-slide">
-            <h2 class="post-section-title">HUD &amp; Pause Management</h2>
-            <p>
-              The HUD aggregates system health into three values: average Computer health, average Bin fuel, and an overall status.
-              This keeps the player’s attention on macro-level stability rather than micromanaging individual sliders.
-            </p>
+        <figure>
+          <a href="../images/hud.png" data-lightbox><img src="../images/hud.png" alt="Ship systems display below the simulated rooms" width="1478" height="822" loading="lazy"></a>
+          <figcaption>Ship systems display below the simulated rooms.</figcaption>
+        </figure>
 
-            <div class="post-figure">
-              <img src="../images/PauseMenu.png" alt="Global HUD layout with computer health, bin fuel, overall status, and pause overlay" loading="lazy" />
-              <div class="cap">Global HUD: Computers, Bins, Overall system status, plus pause/menu overlay (hud.png).</div>
-            </div>
-
-            <h3>Aggregation logic (conceptual)</h3>
-            <pre><code>// Each frame:
+        <h3>Aggregation logic (conceptual)</h3>
+        <pre tabindex="0"><code>// Each frame:
 computersAvg = Average(Computer sliders)
 binsAvg      = Average(Bin sliders)
 overallAvg   = Average(computers + bins)
@@ -510,199 +301,128 @@ overallAvg   = Average(computers + bins)
 - HUD hidden while paused
 - Pause menu displayed by UIManager</code></pre>
 
-            <div class="post-figure">
-              <img src="../images/Difficulty.png" alt="Pause menu overlay" loading="lazy" />
-              <div class="cap">Pause overlay: coherent UI state + frozen simulation (PauseMenu.png).</div>
-            </div>
+        <figure>
+          <a href="../images/Difficulty.png" data-lightbox><img src="../images/Difficulty.png" alt="Difficulty selection showing three procedurally generated layouts" width="1918" height="1078" loading="lazy"></a>
+          <figcaption>Difficulty selection showing three procedurally generated layouts.</figcaption>
+        </figure>
+      </section>
 
-            <div class="post-nav">
-              <a class="view-all-btn" href="#top">Back to top</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+      <section id="camera" class="post-section">
+        <h2>Camera Management</h2>
+        <p>
+          A dedicated <code>CameraManager</code> singleton drives an orthographic top-down rig with pan, zoom, tilt/yaw rotation (RMB),
+          and auto-focus that frames the generated bounds after generation completes.
+        </p>
 
-    <!-- CAMERA -->
-    <section id="camera" class="post-section">
-      <div class="post-container">
-        <div class="blog-post-wrap">
-          <article class="blog-post-card fade-in-slide">
-            <h2 class="post-section-title">Camera Management</h2>
-            <p>
-              A dedicated <code>CameraManager</code> singleton drives an orthographic top-down rig with pan, zoom, tilt/yaw rotation (RMB),
-              and auto-focus that frames the generated bounds after generation completes.
-            </p>
-
-            <div class="post-figure">
-              <div class="cap">Orthographic camera rig with panning, zoom, rotation, and bounds clamping (OrthographicCam.png).</div>
-            </div>
-
-            <h3>Auto-focus on generated bounds (conceptual)</h3>
-            <pre><code>// After generation:
+        <h3>Auto-focus on generated bounds (conceptual)</h3>
+        <pre tabindex="0"><code>// After generation:
 bounds = Encapsulate(all renderers under Level root)
 FocusOnLevel():
   position = (bounds.center.x, fixedY, bounds.center.z)
   requiredSize = max(bounds.extents.z, bounds.extents.x / aspect) + padding
   cam.orthographicSize = clamp(requiredSize)</code></pre>
+      </section>
 
-            <div class="post-nav">
-              <a class="view-all-btn" href="#top">Back to top</a>
-            </div>
-          </article>
+      <section id="principles" class="post-section">
+        <h2>Design Principles &amp; Challenges</h2>
+
+        <h3>Principles applied</h3>
+        <ul>
+          <li><strong>SRP:</strong> isolate responsibilities (spawning, generation, UI, AI states) into dedicated classes.</li>
+          <li><strong>Dependency inversion:</strong> systems depend on abstractions (e.g., pools/spawners) rather than concrete implementations.</li>
+          <li><strong>DRY:</strong> shared operations like safe-area computation and validation are reusable utilities.</li>
+          <li><strong>Coroutine encapsulation:</strong> time-based behaviors live in coroutines rather than bloating Update loops.</li>
+        </ul>
+
+        <h3>Key challenges solved</h3>
+        <ul>
+          <li><strong>Procedural layout consistency:</strong> grid alignment + corridor stitching + NavMeshLinks without navigation dead-ends.</li>
+          <li><strong>Safe-area spawn validation:</strong> balancing randomness with strict no-overlap and minimum wall margins.</li>
+          <li><strong>Repeatable room alerts:</strong> spawning Aliens once-per-container per alert cycle, then resetting cleanly.</li>
+          <li><strong>UI state coherence:</strong> multiple canvases coordinated by a single manager.</li>
+        </ul>
+      </section>
+
+      <section id="playtesting" class="post-section">
+        <h2>Playtesting</h2>
+        <p>
+          I ran informal playtesting with 8 participants (10–15 minutes each), followed by a short questionnaire covering procedural variety,
+          controls, AI clarity, balance, UI readability, and enjoyment.
+        </p>
+
+        <div class="grid-layout">
+          <div class="mini">
+            <h4>Positive highlights</h4>
+            <p>Emergent chaos, procedural variety, smooth camera controls, and room-level alerts creating tension spikes.</p>
+          </div>
+          <div class="mini">
+            <h4>Areas for improvement</h4>
+            <p>Visual polish, deeper AI tuning/consistency, and stronger audio cues + optional background music.</p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- PRINCIPLES -->
-    <section id="principles" class="post-section">
-      <div class="post-container">
-        <div class="blog-post-wrap">
-          <article class="blog-post-card fade-in-slide">
-            <h2 class="post-section-title">Design Principles &amp; Challenges</h2>
+      <section id="future" class="post-section">
+        <h2>Future Work</h2>
+        <p>
+          Based on playtester feedback and the project roadmap, the next iteration focuses on reliability and richer feedback,
+          then expands into adaptive difficulty and broader content.
+        </p>
 
-            <h3>Principles applied</h3>
+        <ul>
+          <li><strong>Bug fixes &amp; AI tuning</strong>
             <ul>
-              <li><strong>SRP:</strong> isolate responsibilities (spawning, generation, UI, AI states) into dedicated classes.</li>
-              <li><strong>Dependency inversion:</strong> systems depend on abstractions (e.g., pools/spawners) rather than concrete implementations.</li>
-              <li><strong>DRY:</strong> shared operations like safe-area computation and validation are reusable utilities.</li>
-              <li><strong>Coroutine encapsulation:</strong> time-based behaviors live in coroutines rather than bloating Update loops.</li>
+              <li>Fix alert looping-sound issues when multiple alerts reset simultaneously.</li>
+              <li>Ensure sabotage consistently depletes Computer progress as intended.</li>
+              <li>Improve Agent transitions and scale Alien behavior in higher difficulty modes.</li>
+              <li>Ensure Bin “fast depletion” only occurs while actively sabotaged.</li>
+              <li>Improve player-initiated refueling pipeline reliability.</li>
             </ul>
-
-            <h3>Key challenges solved</h3>
+          </li>
+          <li><strong>Adaptive emergent difficulty</strong>
             <ul>
-              <li><strong>Procedural layout consistency:</strong> grid alignment + corridor stitching + NavMeshLinks without navigation dead-ends.</li>
-              <li><strong>Safe-area spawn validation:</strong> balancing randomness with strict no-overlap and minimum wall margins.</li>
-              <li><strong>Repeatable room alerts:</strong> spawning Aliens once-per-container per alert cycle, then resetting cleanly.</li>
-              <li><strong>UI state coherence:</strong> multiple canvases coordinated by a single manager.</li>
+              <li>Scale Alien spawn/sabotage intensity based on player performance metrics.</li>
             </ul>
-
-            <div class="post-nav">
-              <a class="view-all-btn" href="#top">Back to top</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- FUTURE -->
-    <section id="future" class="post-section">
-      <div class="post-container">
-        <div class="blog-post-wrap">
-          <article class="blog-post-card fade-in-slide">
-            <h2 class="post-section-title">Future Work</h2>
-            <p>
-              Based on playtester feedback and the project roadmap, the next iteration focuses on reliability and richer feedback,
-              then expands into adaptive difficulty and broader content.
-            </p>
-
+          </li>
+          <li><strong>Expanded content &amp; interactables</strong>
             <ul>
-              <li><strong>Bug fixes &amp; AI tuning</strong>
-                <ul>
-                  <li>Fix alert looping-sound issues when multiple alerts reset simultaneously.</li>
-                  <li>Ensure sabotage consistently depletes Computer progress as intended.</li>
-                  <li>Improve Agent transitions and scale Alien behavior in higher difficulty modes.</li>
-                  <li>Ensure Bin “fast depletion” only occurs while actively sabotaged.</li>
-                  <li>Improve player-initiated refueling pipeline reliability.</li>
-                </ul>
-              </li>
-              <li><strong>Adaptive emergent difficulty</strong>
-                <ul>
-                  <li>Scale Alien spawn/sabotage intensity based on player performance metrics.</li>
-                </ul>
-              </li>
-              <li><strong>Expanded content &amp; interactables</strong>
-                <ul>
-                  <li>Add new systems (hazards, terminals, emitters) with bespoke sabotage/repair loops.</li>
-                  <li>Increase prop variety per room to improve visual identity across seeds.</li>
-                </ul>
-              </li>
-              <li><strong>Enhanced visual &amp; audio feedback</strong>
-                <ul>
-                  <li>URP upgrades + contextual VFX and clearer audio cues.</li>
-                </ul>
-              </li>
-              <li><strong>Multiplayer co-op</strong>
-                <ul>
-                  <li>Multiple players controlling Agents concurrently with synchronized commands.</li>
-                </ul>
-              </li>
-              <li><strong>Data-driven hot-reload</strong>
-                <ul>
-                  <li>Externalize configuration to JSON/CSV and support runtime hot-reloading for rapid tuning.</li>
-                </ul>
-              </li>
+              <li>Add new systems (hazards, terminals, emitters) with bespoke sabotage/repair loops.</li>
+              <li>Increase prop variety per room to improve visual identity across seeds.</li>
             </ul>
+          </li>
+          <li><strong>Enhanced visual &amp; audio feedback</strong>
+            <ul>
+              <li>URP upgrades + contextual VFX and clearer audio cues.</li>
+            </ul>
+          </li>
+          <li><strong>Multiplayer co-op</strong>
+            <ul>
+              <li>Multiple players controlling Agents concurrently with synchronized commands.</li>
+            </ul>
+          </li>
+          <li><strong>Data-driven hot-reload</strong>
+            <ul>
+              <li>Externalize configuration to JSON/CSV and support runtime hot-reloading for rapid tuning.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
 
-            <div class="post-nav">
-              <a class="view-all-btn" href="#top">Back to top</a>
-            </div>
-          </article>
-        </div>
+      <section id="conclusion" class="post-section">
+        <h2>Conclusion</h2>
+        <p>
+          Influx demonstrates a modular Unity framework that combines procedural generation, coroutine-driven interactables, and prioritized AI state machines to produce
+          an emergent “maintenance vs. sabotage” simulation. A data-driven generator enables rapid iteration, safe-area spawning improves robustness, room-level alerts
+          create tension spikes, and the HUD + pause systems maintain UI clarity during chaos. The design supports extension: new interactables, richer content, adaptive
+          difficulty, and multiplayer can be added with minimal friction while preserving the emergent behavior players found most compelling.
+        </p>
+      </section>
+      <div class="post-nav">
+        <a href="#top">Back to top</a>
+        <a class="btn" href="../case-studies.html">Back to case studies</a>
       </div>
-    </section>
-
-    <!-- CONCLUSION -->
-    <section id="conclusion" class="post-section">
-      <div class="post-container">
-        <div class="blog-post-wrap">
-          <article class="blog-post-card fade-in-slide">
-            <h2 class="post-section-title">Conclusion</h2>
-            <p>
-              Influx demonstrates a modular Unity framework that combines procedural generation, coroutine-driven interactables, and prioritized AI state machines to produce
-              an emergent “maintenance vs. sabotage” simulation. A data-driven generator enables rapid iteration, safe-area spawning improves robustness, room-level alerts
-              create tension spikes, and the HUD + pause systems maintain UI clarity during chaos. The design supports extension: new interactables, richer content, adaptive
-              difficulty, and multiplayer can be added with minimal friction while preserving the emergent behavior players found most compelling.
-            </p>
-
-            <div class="post-nav">
-              <a class="view-all-btn" href="#top">Back to top</a>
-              <a class="view-all-btn" href="../blog.html">Back to blog</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
+    </article>
   </main>
-
-  <!-- =========================================================
-       FOOTER (MATCHES YOUR INDEX EXACTLY)
-       ========================================================= -->
-  <footer>
-    <div class="container">
-      <p>&copy; 2024 Joshua Davies. All rights reserved.</p>
-      <ul class="social-media-links">
-        <li>
-          <a href="https://www.linkedin.com/in/joshuajdavies/" target="_blank" class="linkedin" rel="noopener">
-            <i class="fab fa-linkedin"></i>
-          </a>
-        </li>
-        <li>
-          <a href="https://github.com/MilesJMaiden" target="_blank" class="github" rel="noopener">
-            <i class="fab fa-github"></i>
-          </a>
-        </li>
-        <li>
-          <a href="https://twitter.com/MilesJMaiden" target="_blank" class="twitter" rel="noopener">
-            <i class="fab fa-twitter"></i>
-          </a>
-        </li>
-        <li>
-          <a href="#" target="_blank" class="instagram" rel="noopener">
-            <i class="fab fa-instagram"></i>
-          </a>
-        </li>
-        <li>
-          <a href="#" target="_blank" class="facebook" rel="noopener">
-            <i class="fab fa-facebook"></i>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </footer>
-
-  <!-- Blog-post JS (dedicated) -->
-  <script defer src="js/blogpost.js"></script>
+  <footer class="site-footer"></footer>
 </body>
 </html>
