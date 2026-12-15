@@ -66,17 +66,21 @@
     link.className = "gallery-image";
     link.href = "images/" + entry.file;
     link.dataset.lightbox = "gallery";
-    const animated = entry.file.endsWith(".gif");
+    const animated = /\.gif$/i.test(entry.file);
     const label = entry.detail ? entry.title + " · " + entry.detail : entry.title;
     link.dataset.title = label;
     if (animated) link.dataset.animated = "true";
     if (entry.project === "grounded-xr") link.classList.add("training-image");
-    const preview = previews.has(entry.file)
+    const preview = animated || previews.has(entry.file)
       ? "images/preview/" + entry.file.replace(/\.\w+$/, ".webp")
       : link.href;
     link.innerHTML = `<img src="${preview}" alt="${label}${animated ? " (GIF)" : ""}" loading="lazy">
       <span aria-hidden="true">${entry.detail && !track ? entry.detail : entry.title}</span>`;
-    return link;
+    if (!animated) return link;
+    // Keep the playback button and image link in a single grid or reel cell.
+    const tile = document.createElement("div");
+    tile.append(link);
+    return tile;
   }
 
   // Mix projects in the first rows while preserving the full series in each collection.
@@ -97,8 +101,13 @@
   const ordered = [...featured, ...images.filter(entry => !highlights.includes(entry.file))];
   const project = new URL(location.href).searchParams.get("project");
   const series = project && images.filter(entry => entry.project === project);
+  // Keep the same elements and each GIF's playback choice across category changes.
+  const collectionImages = series?.length ? series : ordered;
+  const tiles = collectionImages.map(thumbnail);
+  grid.append(...tiles);
   function render(entries) {
-    grid.replaceChildren(...entries.map(thumbnail));
+    const selected = new Set(entries);
+    tiles.forEach((tile, i) => { tile.hidden = !selected.has(collectionImages[i]); });
     document.querySelector('[role="status"]').textContent = entries.length + " images";
   }
 

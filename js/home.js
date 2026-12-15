@@ -144,7 +144,7 @@ const motion = matchMedia("(prefers-reduced-motion: reduce)");
 (() => {
   const reel = document.querySelector(".reel");
   const track = reel.querySelector(".reel-track");
-  const frames = [...track.children];
+  const frames = [...track.querySelectorAll(".gallery-image")];
   const back = reel.querySelector(".prev");
   const forward = reel.querySelector(".next");
   const seek = reel.querySelector(".reel-seek");
@@ -229,6 +229,7 @@ const motion = matchMedia("(prefers-reduced-motion: reduce)");
 
   track.addEventListener("keydown", event => {
     const current = frames.indexOf(event.target);
+    if (current === -1) return;
     const target = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: frames.length - 1 }[event.key];
     if (target === undefined) return;
     event.preventDefault();

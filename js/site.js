@@ -159,13 +159,78 @@
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let items = [];
   let index = 0;
+  let viewerPlaying = false;
 
   function playGif(play) {
     const item = items[index];
-    image.src = play ? item.href : item.querySelector("img").src;
+    viewerPlaying = play;
+    image.src = play && !document.hidden ? item.href : item.querySelector("img").src;
     gifToggle.textContent = play ? "Stop GIF" : "Play GIF";
   }
-  gifToggle.addEventListener("click", () => playGif(image.src !== items[index].href));
+  gifToggle.addEventListener("click", () => playGif(!viewerPlaying));
+
+  // Wait for the gallery, reel and article navigation to be built by their deferred scripts.
+  document.addEventListener("DOMContentLoaded", () => {
+    const links = document.querySelectorAll("a[data-lightbox][data-animated]");
+    if (!links.length) return;
+
+    const gifs = new Map();
+    function sync(gif) {
+      const play = gif.enabled && gif.visible && !document.hidden && !viewer.open;
+      // Preserve the WebP in src so the viewer can always retrieve the still frame.
+      if (play === gif.img.hasAttribute("srcset")) return;
+      if (play) gif.img.srcset = gif.link.href;
+      else gif.img.removeAttribute("srcset");
+    }
+
+    for (const link of links) {
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "gif-toggle";
+      link.parentElement.classList.add("gif-demo");
+      link.before(toggle);
+      const gif = { link, img: link.querySelector("img"), visible: false, enabled: !reducedMotion.matches };
+      gifs.set(link, gif);
+      function setEnabled(enabled) {
+        gif.enabled = enabled;
+        toggle.textContent = enabled ? "Stop GIF" : "Play GIF";
+        sync(gif);
+      }
+      setEnabled(gif.enabled);
+      toggle.addEventListener("click", () => setEnabled(!gif.enabled));
+      reducedMotion.addEventListener("change", () => setEnabled(!reducedMotion.matches));
+    }
+
+    // Exclude the sticky bars and let the browser account for clipping and hidden tiles.
+    const reader = document.querySelector(".reading-bar");
+    let observer;
+    let inset;
+    const resize = new ResizeObserver(() => {
+      const top = header.offsetHeight + (reader?.offsetHeight || 0);
+      if (inset === top) return;
+      inset = top;
+      observer?.disconnect();
+      observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const gif = gifs.get(entry.target);
+          gif.visible = entry.isIntersecting && entry.intersectionRatio > 0;
+          sync(gif);
+        }
+      }, { rootMargin: `-${top}px 0px 0px`, threshold: .001 });
+      for (const link of links) observer.observe(link);
+    });
+    resize.observe(header);
+    if (reader) resize.observe(reader);
+
+    viewer.addEventListener("toggle", () => gifs.forEach(sync));
+    document.addEventListener("visibilitychange", () => {
+      gifs.forEach(sync);
+      if (viewer.open && !gifToggle.hidden) playGif(viewerPlaying);
+    });
+    reducedMotion.addEventListener("change", () => {
+      if (viewer.open && !gifToggle.hidden) playGif(!reducedMotion.matches);
+    });
+  });
 
   function showImage(position) {
     index = (position + items.length) % items.length;

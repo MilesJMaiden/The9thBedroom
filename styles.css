@@ -626,7 +626,7 @@ span.social-icon {
 .gallery-grid .training-image { background: #1d2a2c; }
 .gallery-grid .training-image img { object-fit: contain; }
 .gallery-grid .training-image:is(:hover, :focus-visible) img { transform: none; }
-.gallery-image[data-animated]::before {
+.gallery-image[data-animated]:not(.gif-demo > *)::before {
   content: "GIF";
   position: absolute;
   z-index: 1;
@@ -746,16 +746,24 @@ html:has(.viewer[open]) { overflow: hidden; }
 .viewer img { max-height: 79dvh; max-width: 85vw; margin-inline: auto; object-fit: contain; }
 .viewer figcaption { margin: 1rem auto 0; max-width: 75vw; }
 .viewer .dismiss { right: 2%; top: 1rem; font-size: 1.7rem; line-height: 1; }
-.viewer .gif-toggle {
+.gif-toggle {
   position: absolute;
-  left: 2%;
-  top: 1rem;
-  padding: .6rem 1rem;
   background: #101112ed;
+  color: white;
   border: 1px solid #fff9;
   border-radius: 5px;
 }
-.viewer .gif-toggle:hover { background: white; color: var(--ink); }
+.gif-toggle:is(:hover, :focus-visible) { background: white; color: var(--ink); }
+.viewer .gif-toggle { left: 2%; top: 1rem; padding: .6rem 1rem; }
+.gif-demo { position: relative; }
+.gif-demo .gif-toggle {
+  z-index: 1;
+  top: .65rem;
+  left: .65rem;
+  padding: .4rem .7rem;
+  font-size: .8rem;
+  font-weight: 700;
+}
 .viewer .prev { left: 2%; }
 .viewer .next { right: 2%; }
 
@@ -936,7 +944,7 @@ html:has(.viewer[open]) { overflow: hidden; }
     line-height: 1.25;
     background: linear-gradient(transparent, #000d 1.15rem);
   }
-  .gallery-image[data-animated]:is(:hover, :focus-visible)::before { opacity: 0; }
+  .gallery-grid .gif-toggle { top: .35rem; left: .35rem; padding: .3rem .5rem; font-size: .75rem; }
   .reel-track { grid-auto-columns: 100%; }
   .reel-controls { gap: .5rem; margin-top: .65rem; }
   .reel-seek { margin-inline: .25rem; }
