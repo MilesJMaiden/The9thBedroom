@@ -1,4 +1,150 @@
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const frameNumber = n => String(n).padStart(2, "0");
+
+// Draw both sets once per visit. The original filename identifies a photo
+// across its full-size, slideshow and thumbnail versions.
+function selectHomeMedia(groups, studies) {
+  const photoKey = file => file.split("/").pop().replace(/\.\w+$/, "");
+  const used = new Set(studies.filter(study => study.image).map(study => photoKey(study.image)));
+  const shownProjects = new Set();
+  const key = "9thBedroom.homeMedia";
+  let previous = [];
+  try {
+    previous = (sessionStorage.getItem(key) || "").split(",");
+  } catch { /* Storage is optional on local previews and in private browsing. */ }
+
+  const pick = list => list[Math.floor(Math.random() * list.length)];
+
+  function select(kind, count, previousFirst, openingProjects = new Set()) {
+    const pools = new Map();
+    for (const group of groups.values()) {
+      const available = group.entries.filter(entry => entry[kind] && !used.has(photoKey(entry.file)));
+      if (!available.length) continue;
+      // One candidate per project, even for large collections. Prefer fresh shots.
+      const fresh = available.filter(entry => !previous.includes(entry.file));
+      const entry = pick(fresh.length ? fresh : available);
+      // A dual-tagged project gets one place in the draw and keeps both labels.
+      const category = group.categories[0];
+      if (!pools.has(category)) pools.set(category, []);
+      pools.get(category).push(entry);
+    }
+
+    const result = [];
+    while (result.length < count && pools.size) {
+      const round = [...pools.keys()];
+      while (round.length && result.length < count) {
+        const [category] = round.splice(Math.floor(Math.random() * round.length), 1);
+        const pool = pools.get(category);
+        // Vary the two opening rows, then favour projects not yet shown anywhere.
+        const avoid = result.length < 3 ? openingProjects : shownProjects;
+        const preferred = pool.filter(item => !avoid.has(item.project));
+        const entry = pick(preferred.length ? preferred : pool);
+        pool.splice(pool.indexOf(entry), 1);
+        result.push(entry);
+        used.add(photoKey(entry.file));
+        shownProjects.add(entry.project);
+        if (!pool.length) pools.delete(category);
+      }
+    }
+    if (result.length > 1 && result[0].file === previousFirst) {
+      [result[0], result[1]] = [result[1], result[0]];
+    }
+    return result;
+  }
+
+  const slides = select("slide", 10, previous[0]);
+  const openingProjects = new Set(slides.slice(0, 3).map(entry => entry.project));
+  const reel = select("reel", 15, previous[slides.length], openingProjects);
+  try {
+    sessionStorage.setItem(key, [...slides, ...reel].map(entry => entry.file).join(","));
+  } catch { /* Selection still works without remembering the last visit. */ }
+  return { slides, reel };
+}
+
+// Keep autoplay independent of visible controls. On phones the progress bars can be hidden.
+function setupPlayback(root, { name, duration, advance, live, hoverAreas, progress }) {
+  const toggle = root.querySelector(".playback");
+  const viewer = document.querySelector(".viewer");
+  let paused = motion.matches;
+  let visible = false;
+  let hovered = false;
+  let remaining = duration;
+  let deadline;
+  let timer;
+
+  const running = () => !paused && visible && !hovered && !document.hidden && !viewer.open;
+
+  function sync() {
+    const stopped = !running();
+    progress?.classList.toggle("stopped", stopped);
+    if (stopped && timer) {
+      remaining = Math.max(0, deadline - performance.now());
+      clearTimeout(timer);
+      timer = null;
+    } else if (!stopped && !timer) {
+      deadline = performance.now() + remaining;
+      timer = setTimeout(() => {
+        timer = null;
+        remaining = duration;
+        if (running()) advance();
+      }, remaining);
+    }
+  }
+
+  function restart() {
+    clearTimeout(timer);
+    timer = null;
+    remaining = duration;
+    sync();
+  }
+
+  function setPaused(value) {
+    paused = value;
+    toggle.classList.toggle("is-paused", paused);
+    toggle.setAttribute("aria-label", (paused ? "Play " : "Pause ") + name);
+    live.setAttribute("aria-live", paused ? "polite" : "off");
+    sync();
+  }
+
+  // Keyboard focus and manual browsing stop rotation until the visitor chooses Play.
+  const pause = () => { if (!paused) setPaused(true); };
+  root.addEventListener("focusin", event => {
+    if (event.target.matches(":focus-visible")) pause();
+  });
+  toggle.addEventListener("click", () => {
+    hovered = false;
+    setPaused(!paused);
+  });
+  for (const area of hoverAreas) {
+    area.addEventListener("pointerenter", event => {
+      if (event.pointerType !== "mouse") return;
+      hovered = true;
+      sync();
+    });
+    area.addEventListener("pointerleave", () => {
+      hovered = false;
+      sync();
+    });
+  }
+  motion.addEventListener("change", () => { if (motion.matches) pause(); });
+  document.addEventListener("visibilitychange", sync);
+  viewer.addEventListener("toggle", sync);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .25;
+    sync();
+  }, { threshold: .25 }).observe(root);
+  if (progress) {
+    // Restoring a hidden indicator on resize restarts its CSS animation from zero.
+    new ResizeObserver(([entry]) => {
+      if (!entry.contentRect.width) return;
+      const elapsed = duration - (timer ? deadline - performance.now() : remaining);
+      const bar = progress.getAnimations({ subtree: true }).find(a => a.animationName === "progress");
+      if (bar) bar.currentTime = Math.max(0, elapsed);
+    }).observe(progress);
+  }
+  setPaused(paused);
+  return { pause, restart, running };
+}
 
 (() => {
   const studio = document.querySelector(".studio-view");
@@ -16,15 +162,18 @@ const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const stage = hero.querySelector(".hero-art");
   const controls = hero.querySelector(".slider-controls");
   const indicators = hero.querySelector(".indicators");
-  const toggle = hero.querySelector(".playback");
   const title = hero.querySelector(".feature a");
   const copy = hero.querySelector(".feature-copy");
+  const category = copy.querySelector(".feature-category");
+  const topic = copy.querySelector(".feature-topic");
+  const count = controls.querySelector(".feature-count");
   const description = copy.querySelector("p");
-  const slides = catalogue.filter(project => project.slide).sort((a, b) => a.slide - b.slide);
+  const selection = selectHomeMedia(homeGallery.groups, featuredStudies);
+  const slides = selection.slides.map(homeGallery.slideFor);
+  homeGallery.renderReel(selection.reel);
   let current = 0;
-  let paused = motion.matches;
-  let visible = true;
-  let held = false;
+  let requested = 0;
+  let pending;
 
   // Runs once per document load, independently of slide changes and navigation.
   if (!motion.matches) {
@@ -42,17 +191,23 @@ const motion = matchMedia("(prefers-reduced-motion: reduce)");
     typeLetter();
   }
 
-  function updateCaption(project) {
+  function updateCaption(index) {
+    const project = slides[index];
+    category.textContent = project.categories.join(" + ");
+    topic.textContent = project.topic;
+    count.textContent = frameNumber(index + 1) + " / " + frameNumber(slides.length);
     title.textContent = project.name;
     title.href = project.href;
     description.textContent = project.caption;
   }
 
-  // The static cover paints immediately. Keep it in sync when the featured order changes.
-  const cover = stage.querySelector("img");
-  const firstImage = "images/" + slides[0].image;
-  if (cover.getAttribute("src") !== firstImage) cover.src = firstImage;
-  updateCaption(slides[0]);
+  // Only request the chosen opening shot. The static cover is for no-script visits.
+  const cover = new Image();
+  cover.alt = "";
+  cover.fetchPriority = "high";
+  cover.src = slides[0].src;
+  stage.replaceChildren(cover);
+  updateCaption(0);
 
   const markers = slides.map((slide, index) => {
     const marker = document.createElement("button");
@@ -63,29 +218,39 @@ const motion = matchMedia("(prefers-reduced-motion: reduce)");
     return marker;
   });
 
-  function syncPlayback() {
-    toggle.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
-    toggle.classList.toggle("is-paused", paused);
-    const stopped = paused || !visible || held || document.hidden;
-    indicators.classList.toggle("stopped", stopped);
-    copy.setAttribute("aria-live", stopped ? "polite" : "off");
-  }
+  const playback = setupPlayback(hero, {
+    name: "slideshow", duration: 9000, advance: () => select(current + 1, true),
+    live: copy, hoverAreas: [copy, controls], progress: indicators
+  });
 
-  function select(position) {
+  function select(position, automatic = false) {
     const index = (position + slides.length) % slides.length;
+    if (!automatic) playback.pause();
+    pending?.removeAttribute("src");
+    pending = null;
+    requested = index;
     if (index === current) return;
-    const project = slides[index];
-    current = index;
-    markers.forEach((marker, i) => marker.setAttribute("aria-current", String(i === index)));
     const incoming = new Image();
+    pending = incoming;
     incoming.alt = "";
-    incoming.onload = () => {
-      if (current !== index) return;
+    incoming.decoding = "async";
+
+    // Commit the image, link, metadata and marker together. A slow request can be superseded.
+    function show(loaded) {
+      if (pending !== incoming) return;
+      pending = null;
+      if (automatic && !playback.running()) {
+        requested = current;
+        return;
+      }
+      current = index;
+      markers.forEach((marker, i) => marker.setAttribute("aria-current", String(i === index)));
+      updateCaption(index);
+      playback.restart();
       const scene = document.createElement("div");
       scene.className = "hero-scene";
-      scene.append(incoming);
-      updateCaption(project);
-      if (motion.matches) {
+      if (loaded) scene.append(incoming);
+      if (!loaded || motion.matches) {
         stage.replaceChildren(scene);
         return;
       }
@@ -102,42 +267,21 @@ const motion = matchMedia("(prefers-reduced-motion: reduce)");
         { opacity: 0, transform: "translateY(8px)" },
         { opacity: 1, transform: "translateY(0)" }
       ], { duration: 350, easing: "ease-out" });
-    };
-    incoming.src = "images/" + project.image;
+    }
+    incoming.onload = () => show(true);
+    incoming.onerror = () => show(false);
+    incoming.src = slides[index].src;
   }
 
   controls.hidden = false;
   markers[0].setAttribute("aria-current", "true");
-  indicators.addEventListener("animationiteration", event => {
-    if (event.target === markers[current]) select(current + 1);
-  });
-  controls.querySelector(".prev").addEventListener("click", () => select(current - 1));
-  controls.querySelector(".next").addEventListener("click", () => select(current + 1));
-  toggle.addEventListener("click", () => {
-    paused = !paused;
-    syncPlayback();
-  });
+  controls.querySelector(".prev").addEventListener("click", () => select(requested - 1));
+  controls.querySelector(".next").addEventListener("click", () => select(requested + 1));
   hero.addEventListener("keydown", event => {
-    if (event.key === "ArrowRight") select(current + 1);
-    if (event.key === "ArrowLeft") select(current - 1);
+    if (event.key === "ArrowRight") select(requested + 1);
+    if (event.key === "ArrowLeft") select(requested - 1);
   });
-  enableSwipe(hero, direction => select(current + direction));
-  function holdFeature() {
-    held = copy.matches(":focus-within") || (matchMedia("(hover: hover)").matches && copy.matches(":hover"));
-    syncPlayback();
-  }
-  ["pointerenter", "pointerleave", "focusin", "focusout"].forEach(type =>
-    copy.addEventListener(type, holdFeature));
-  motion.addEventListener("change", () => {
-    paused = motion.matches;
-    syncPlayback();
-  });
-  document.addEventListener("visibilitychange", syncPlayback);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    syncPlayback();
-  }).observe(hero);
-  syncPlayback();
+  enableSwipe(hero, direction => select(requested + direction));
 })();
 
 // The strip itself scrolls, so touch and trackpad gestures keep their native momentum.
@@ -149,40 +293,22 @@ const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const forward = reel.querySelector(".next");
   const seek = reel.querySelector(".reel-seek");
   const count = reel.querySelector(".reel-count");
-  const toggle = reel.querySelector(".playback");
-  const viewer = document.querySelector(".viewer");
-  const hover = matchMedia("(hover: hover)");
-  const number = n => String(n).padStart(2, "0");
   let step, visible, last, start;
-  let paused = motion.matches;
-  let inView = false;
-  let timer;
   let direction = 1;
 
+  const playback = setupPlayback(reel, {
+    name: "portfolio reel", duration: 5000, live: count,
+    hoverAreas: [track, reel.querySelector(".reel-controls")],
+    advance() {
+      if (!last) return;
+      // Reverse at either end so the reel never races back across every image.
+      if (start === last) direction = -1;
+      if (start === 0) direction = 1;
+      moveTo(start + direction);
+    }
+  });
+
   // Keep the native scroll position authoritative for autoplay and manual input.
-  function scheduleAdvance() {
-    clearTimeout(timer);
-    if (paused || !inView || document.hidden || last <= 0) return;
-    timer = setTimeout(() => {
-      if (!viewer.open && !reel.matches(":active") && !track.matches(":focus-within") &&
-          !(hover.matches && track.matches(":hover"))) {
-        // Reverse at either end so the reel never races back across every image.
-        if (start === last) direction = -1;
-        if (start === 0) direction = 1;
-        moveTo(start + direction);
-      }
-      scheduleAdvance();
-    }, 5000);
-  }
-
-  function setPaused(value) {
-    paused = value;
-    toggle.classList.toggle("is-paused", paused);
-    toggle.setAttribute("aria-label", paused ? "Play portfolio reel" : "Pause portfolio reel");
-    count.setAttribute("aria-live", paused ? "polite" : "off");
-    scheduleAdvance();
-  }
-
   function sync() {
     const first = Math.max(0, Math.min(last, Math.round(track.scrollLeft / step)));
     if (first === start) return;
@@ -190,11 +316,12 @@ const motion = matchMedia("(prefers-reduced-motion: reduce)");
     back.disabled = first === 0;
     forward.disabled = first === last;
     seek.value = first + 1;
-    const range = visible === 1 ? number(first + 1) : number(first + 1) + "–" + number(first + visible);
-    count.textContent = range + " / " + number(frames.length);
+    const range = visible === 1 ? frameNumber(first + 1) :
+      frameNumber(first + 1) + "–" + frameNumber(first + visible);
+    count.textContent = range + " / " + frameNumber(frames.length);
     seek.setAttribute("aria-valuetext", range + " of " + frames.length);
     seek.style.setProperty("--progress", (last ? first / last : 1) * 100 + "%");
-    scheduleAdvance();
+    playback.restart();
   }
 
   function measure() {
@@ -207,25 +334,27 @@ const motion = matchMedia("(prefers-reduced-motion: reduce)");
   }
 
   const moveTo = (index, behavior = "auto") => track.scrollTo({ left: index * step, behavior });
-  back.addEventListener("click", () => moveTo(start - 1));
-  forward.addEventListener("click", () => moveTo(start + 1));
-  seek.addEventListener("input", () => moveTo(seek.valueAsNumber - 1, "instant"));
+  function browse(index, behavior) {
+    playback.pause();
+    moveTo(index, behavior);
+  }
+  back.addEventListener("click", () => browse(start - 1));
+  forward.addEventListener("click", () => browse(start + 1));
+  seek.addEventListener("input", () => browse(seek.valueAsNumber - 1, "instant"));
   track.addEventListener("scroll", sync, { passive: true });
   measure();
   new ResizeObserver(measure).observe(track);
-  toggle.addEventListener("click", () => setPaused(!paused));
-  motion.addEventListener("change", () => {
-    if (motion.matches) setPaused(true);
-  });
-  document.addEventListener("visibilitychange", scheduleAdvance);
-  viewer.addEventListener("close", scheduleAdvance);
-  track.addEventListener("pointerleave", scheduleAdvance);
-  track.addEventListener("focusout", scheduleAdvance);
-  new IntersectionObserver(([entry]) => {
-    inView = entry.intersectionRatio >= .25;
-    scheduleAdvance();
-  }, { threshold: .25 }).observe(track);
-  setPaused(paused);
+  track.addEventListener("wheel", event => {
+    if (event.deltaX || event.shiftKey) playback.pause();
+  }, { passive: true });
+  let touch;
+  track.addEventListener("touchstart", event => { touch = event.touches[0]; }, { passive: true });
+  track.addEventListener("touchmove", event => {
+    if (!touch) return;
+    const dx = Math.abs(event.touches[0].clientX - touch.clientX);
+    const dy = Math.abs(event.touches[0].clientY - touch.clientY);
+    if (dx > 6 && dx > dy) playback.pause();
+  }, { passive: true });
 
   track.addEventListener("keydown", event => {
     const current = frames.indexOf(event.target);
@@ -251,6 +380,7 @@ const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const distance = drag.x - event.clientX;
     if (!track.hasPointerCapture(event.pointerId)) {
       if (Math.abs(distance) < 6) return;
+      playback.pause();
       track.setPointerCapture(event.pointerId);
       track.classList.add("dragging");
     }

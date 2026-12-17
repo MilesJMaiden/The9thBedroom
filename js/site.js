@@ -9,13 +9,13 @@
     ["about", "About", "index.html#about"],
     ["studies", "Case Studies", "case-studies.html"],
     ["gallery", "Portfolio", "gallery.html"],
-    ["contact", "Contact", "cv.html"]
+    ["contact", "Contact & CV", "cv.html"]
   ];
 
   header.innerHTML = `
     <a class="skip-link" href="#main">Skip to content</a>
     <nav class="navbar container" aria-label="Main">
-      <a class="brand-logo" href="${base}index.html" aria-label="9TH BEDROOM home">
+      <a class="brand-logo" href="${page === "home" ? "#home" : base + "index.html"}" aria-label="9TH BEDROOM home">
         <img width="40" height="40" src="${base}images/logo.svg" alt="">
         9TH BEDROOM
       </a>
@@ -31,7 +31,7 @@
       </div>
     </nav>`;
 
-  // An empty profile keeps the icon visible without linking to an unverified account.
+  // A profile becomes visible when its URL is supplied.
   const socials = [
     ["LinkedIn", "linkedin", "#238bee", "https://www.linkedin.com/in/joshuajdavies/"],
     ["GitHub", "github", "#181717", "https://github.com/MilesJMaiden"],
@@ -52,11 +52,10 @@
   }
   footer.innerHTML = `
     <div class="container footer-content">
-      <p>© ${new Date().getFullYear()} Joshua Davies</p>
+      <p>© ${new Date().getFullYear()} Joshua Davies <a class="text-link" href="#main">Back to top ↑</a></p>
       <nav aria-label="Social links">
-        ${socials.map(([name, icon, color, url]) => `
-          <a ${url ? `href="${url}"` : 'role="link" aria-disabled="true"'}
-             style="--brand:${color}" aria-label="${name}" title="${name}${url ? "" : " profile unavailable"}">
+        ${socials.filter(([, , , url]) => url).map(([name, icon, color, url]) => `
+          <a href="${url}" style="--brand:${color}" aria-label="${name}" title="${name}">
             ${socialIcon(icon)}
           </a>`).join("")}
       </nav>
@@ -120,7 +119,7 @@
     pointerFrame = null;
     const { target, clientX, clientY } = pointer;
     const field = target.closest(".band, .directory-page");
-    const surface = target.closest(".circle, .project-card, .post-row, .gallery-image, a.btn, button.btn");
+    const surface = target.closest(".circle, .project-card, .project-cover, .post-row, .gallery-image, a.btn, button.btn");
     const fieldRect = field?.classList.contains("band") ? field.getBoundingClientRect() : null;
     const surfaceRect = surface?.getBoundingClientRect();
     if (field) {
@@ -143,23 +142,62 @@
   viewer.setAttribute("aria-label", "Image viewer");
   viewer.innerHTML = `
     <button type="button" class="circle dismiss" aria-label="Close image" autofocus>×</button>
-    <button type="button" class="gif-toggle" hidden></button>
+    <div class="viewer-tools">
+      <button type="button" class="gif-toggle" hidden></button>
+      <button type="button" class="viewer-zoom">Zoom in</button>
+    </div>
     <figure>
-      <img alt="">
-      <figcaption aria-live="polite"></figcaption>
+      <div class="viewer-media" role="group" aria-label="Image"><img alt="" draggable="false"></div>
+      <figcaption>
+        <span aria-live="polite"></span>
+        <a class="viewer-study" hidden>Read case study ↗</a>
+      </figcaption>
     </figure>
     <button type="button" class="circle prev" aria-label="Previous image"></button>
     <button type="button" class="circle next" aria-label="Next image"></button>`;
   document.body.append(viewer);
   const image = viewer.querySelector("img");
-  const caption = viewer.querySelector("figcaption");
+  const caption = viewer.querySelector("figcaption span");
   const previous = viewer.querySelector(".prev");
   const next = viewer.querySelector(".next");
   const gifToggle = viewer.querySelector(".gif-toggle");
+  const media = viewer.querySelector(".viewer-media");
+  const zoom = viewer.querySelector(".viewer-zoom");
+  const study = viewer.querySelector(".viewer-study");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let items = [];
   let index = 0;
   let viewerPlaying = false;
+
+  // Zoom into the original file. Native scrolling also supports touch and keyboard panning.
+  function setZoom(enlarge) {
+    const width = enlarge ? image.getBoundingClientRect().width : 0;
+    zoom.textContent = enlarge ? "Fit image" : "Zoom in";
+    media.classList.toggle("enlarged", enlarge);
+    image.style.width = enlarge ? Math.round(width * 2.5) + "px" : "";
+    if (enlarge) {
+      media.tabIndex = 0;
+      media.scrollLeft = (media.scrollWidth - media.clientWidth) / 2;
+      media.scrollTop = (media.scrollHeight - media.clientHeight) / 2;
+      media.focus({ preventScroll: true });
+    } else {
+      media.removeAttribute("tabindex");
+    }
+  }
+  zoom.addEventListener("click", () => setZoom(!media.classList.contains("enlarged")));
+  image.addEventListener("load", () => { zoom.disabled = false; });
+  let drag;
+  media.addEventListener("pointerdown", event => {
+    if (!media.classList.contains("enlarged") || event.pointerType !== "mouse" || event.button !== 0) return;
+    media.setPointerCapture(event.pointerId);
+    drag = { x: event.clientX + media.scrollLeft, y: event.clientY + media.scrollTop };
+  });
+  media.addEventListener("pointermove", event => {
+    if (!drag) return;
+    media.scrollLeft = drag.x - event.clientX;
+    media.scrollTop = drag.y - event.clientY;
+  });
+  media.addEventListener("lostpointercapture", () => { drag = null; });
 
   function playGif(play) {
     const item = items[index];
@@ -179,7 +217,7 @@
       const play = gif.enabled && gif.visible && !document.hidden && !viewer.open;
       // Preserve the WebP in src so the viewer can always retrieve the still frame.
       if (play === gif.img.hasAttribute("srcset")) return;
-      if (play) gif.img.srcset = gif.link.href;
+      if (play) gif.img.srcset = gif.link.dataset.motion || gif.link.href;
       else gif.img.removeAttribute("srcset");
     }
 
@@ -194,6 +232,9 @@
       function setEnabled(enabled) {
         gif.enabled = enabled;
         toggle.textContent = enabled ? "Stop GIF" : "Play GIF";
+        toggle.classList.toggle("is-stopped", !enabled);
+        toggle.title = toggle.textContent;
+        toggle.setAttribute("aria-label", toggle.textContent + " — " + (link.dataset.title || gif.img.alt));
         sync(gif);
       }
       setEnabled(gif.enabled);
@@ -235,10 +276,16 @@
   function showImage(position) {
     index = (position + items.length) % items.length;
     const item = items[index];
+    setZoom(false);
+    zoom.disabled = true;
     image.alt = item.querySelector("img")?.alt || "";
     gifToggle.hidden = !item.dataset.animated;
     if (gifToggle.hidden) image.src = item.href;
     else playGif(!reducedMotion.matches);
+    if (image.complete && image.naturalWidth) zoom.disabled = false;
+    study.hidden = !item.dataset.study;
+    if (item.dataset.study) study.href = item.dataset.study;
+    else study.removeAttribute("href");
     const title = item.dataset.title || image.alt;
     caption.textContent = items.length > 1 ? `${title}  ·  ${index + 1} / ${items.length}` : title;
     previous.hidden = next.hidden = items.length < 2;
@@ -256,6 +303,7 @@
   previous.addEventListener("click", () => showImage(index - 1));
   next.addEventListener("click", () => showImage(index + 1));
   viewer.addEventListener("keydown", event => {
+    if (media.classList.contains("enlarged")) return;
     if (event.key === "ArrowLeft") showImage(index - 1);
     if (event.key === "ArrowRight") showImage(index + 1);
   });
@@ -266,7 +314,9 @@
     image.removeAttribute("src");
     items = [];
   });
-  enableSwipe(viewer, direction => showImage(index + direction));
+  enableSwipe(viewer, direction => {
+    if (!media.classList.contains("enlarged") && items.length > 1) showImage(index + direction);
+  });
 })();
 
 function enableSwipe(element, move) {
@@ -298,6 +348,7 @@ function setupFilters(entries, render) {
     button.textContent = category;
     button.addEventListener("click", () => {
       const current = new URL(location.href);
+      current.hash = "";
       current.searchParams.delete("project");
       if (category === "All") current.searchParams.delete("category");
       else current.searchParams.set("category", category.toLowerCase());
@@ -310,7 +361,7 @@ function setupFilters(entries, render) {
 
   function select(category) {
     buttons.forEach(button => button.setAttribute("aria-pressed", String(button.textContent === category)));
-    render(category === "All" ? entries : entries.filter(entry => entry.categories.includes(category)));
+    render(category === "All" ? entries : entries.filter(entry => entry.categories.includes(category)), category);
   }
 
   select(categories.find(value => value.toLowerCase() === initial) || "All");

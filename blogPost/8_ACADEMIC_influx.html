@@ -49,7 +49,7 @@
         </div>
 
         <figure>
-          <a href="../images/SQBanner.png" data-lightbox><img src="../images/SQBanner.png" alt="Influx square title banner" width="2165" height="1595"></a>
+          <a href="../images/influx-green-title-banner.png" data-lightbox><img src="../images/inline/influx-green-title-banner.webp" alt="Influx square title banner" width="2165" height="1595"></a>
           <figcaption>Square title banner for the Influx application.</figcaption>
         </figure>
 
@@ -81,7 +81,7 @@
         </p>
 
         <figure>
-          <a href="../images/Hard.png" data-lightbox><img src="../images/Hard.png" alt="Example of a procedurally generated hard level" width="1900" height="1726" loading="lazy"></a>
+          <a href="../images/influx-hard-layout-with-branching-corridors.png" data-lightbox><img src="../images/inline/influx-hard-layout-with-branching-corridors.webp" alt="Example of a procedurally generated hard level" width="1900" height="1726" loading="lazy"></a>
           <figcaption>Example of a procedurally generated “Hard” level.</figcaption>
         </figure>
       </section>
@@ -91,27 +91,27 @@
 
         <div class="grid-layout">
           <div class="mini">
-            <h4>Procedural Level Generation</h4>
+            <h3>Procedural Level Generation</h3>
             <p>Frontier-based room placement, corridor stitching, NavMesh baking, and NavMeshLinks for seamless traversal.</p>
           </div>
           <div class="mini">
-            <h4>Performance &amp; Stability</h4>
+            <h3>Performance &amp; Stability</h3>
             <p>Object pooling for static geometry and robust “retry on failure” generation when spawn validation fails.</p>
           </div>
           <div class="mini">
-            <h4>Safe-Area Spawning</h4>
+            <h3>Safe-Area Spawning</h3>
             <p>Inset spawn regions plus physics overlap checks to prevent collisions and wall proximity issues.</p>
           </div>
           <div class="mini">
-            <h4>Emergent Multi-Agent Loop</h4>
+            <h3>Emergent Multi-Agent Loop</h3>
             <p>Agents repair, refuel, chase, trap, and respond to player overrides—while Aliens sabotage and flee.</p>
           </div>
           <div class="mini">
-            <h4>Room-Level Alerting</h4>
+            <h3>Room-Level Alerting</h3>
             <p>Per-room monitoring triggers alarms + alien spawns when all computers in a room fail; HashSets avoid duplicates.</p>
           </div>
           <div class="mini">
-            <h4>Unified HUD &amp; Pause</h4>
+            <h3>Unified HUD &amp; Pause</h3>
             <p>Aggregated system health with pause/game-over handling that freezes simulation and UI updates coherently.</p>
           </div>
         </div>
@@ -148,7 +148,7 @@ public class LevelDesignSettings : ScriptableObject {
 }</code></pre>
 
         <figure>
-          <a href="../images/SOMed.png" data-lightbox><img src="../images/SOMed.png" alt="Inspector view of LevelDesignSettings" width="606" height="843" loading="lazy"></a>
+          <a href="../images/influx-level-settings-in-unity.png" data-lightbox><img src="../images/inline/influx-level-settings-in-unity.webp" alt="Inspector view of LevelDesignSettings" width="606" height="843" loading="lazy"></a>
           <figcaption>Inspector view: tuning probabilities, size ranges, connectivity, and per-room spawn quotas.</figcaption>
         </figure>
       </section>
@@ -211,7 +211,7 @@ public abstract class Interactable : MonoBehaviour {
 10) Idle/Wander</code></pre>
 
         <figure>
-          <a href="../images/RockRefining.png" data-lightbox><img src="../images/RockRefining.png" alt="Agents in Rock to Table to Fuel pipeline" width="1917" height="1078" loading="lazy"></a>
+          <a href="../images/influx-refining-rocks-on-board.png" data-lightbox><img src="../images/inline/influx-refining-rocks-on-board.webp" alt="Agents in Rock to Table to Fuel pipeline" width="1917" height="1078" loading="lazy"></a>
           <figcaption>Agents executing the Rock → Table → Fuel pipeline.</figcaption>
         </figure>
 
@@ -229,7 +229,7 @@ Update():
       Wander: patrol random NavMesh points</code></pre>
 
         <figure>
-          <a href="../images/AlienCapture1.png" data-lightbox><img src="../images/AlienCapture1.png" alt="Alien being captured by an agent and carried to a container" width="1918" height="1078" loading="lazy"></a>
+          <a href="../images/influx-alien-capture-among-the-machinery.png" data-lightbox><img src="../images/inline/influx-alien-capture-among-the-machinery.webp" alt="Alien being captured by an agent and carried to a container" width="1918" height="1078" loading="lazy"></a>
           <figcaption>Capture loop: Agent intercepts an Alien and carries it to a Container.</figcaption>
         </figure>
       </section>
@@ -273,7 +273,7 @@ SafeArea ComputeSafeArea(float margin) {
         </p>
 
         <figure>
-          <a href="../images/InfluxAlarmRepair.png" data-lightbox><img src="../images/preview/InfluxAlarmRepair.webp" alt="Alert triggered by all computers depleted to 0 in a room" width="1918" height="1077" loading="lazy"></a>
+          <a href="../images/influx-ship-system-alarm.png" data-lightbox><img src="../images/preview/influx-ship-system-alarm.webp" alt="Alert triggered by all computers depleted to 0 in a room" width="1918" height="1077" loading="lazy"></a>
           <figcaption>Alert triggered when all computers in a room are depleted.</figcaption>
         </figure>
       </section>
@@ -286,7 +286,7 @@ SafeArea ComputeSafeArea(float margin) {
         </p>
 
         <figure>
-          <a href="../images/hud.png" data-lightbox><img src="../images/hud.png" alt="Ship systems display below the simulated rooms" width="1478" height="822" loading="lazy"></a>
+          <a href="../images/influx-ship-system-status-bars.png" data-lightbox><img src="../images/inline/influx-ship-system-status-bars.webp" alt="Ship systems display below the simulated rooms" width="1478" height="822" loading="lazy"></a>
           <figcaption>Ship systems display below the simulated rooms.</figcaption>
         </figure>
 
@@ -302,7 +302,7 @@ overallAvg   = Average(computers + bins)
 - Pause menu displayed by UIManager</code></pre>
 
         <figure>
-          <a href="../images/Difficulty.png" data-lightbox><img src="../images/Difficulty.png" alt="Difficulty selection showing three procedurally generated layouts" width="1918" height="1078" loading="lazy"></a>
+          <a href="../images/influx-difficulty-selection.png" data-lightbox><img src="../images/inline/influx-difficulty-selection.webp" alt="Difficulty selection showing three procedurally generated layouts" width="1918" height="1078" loading="lazy"></a>
           <figcaption>Difficulty selection showing three procedurally generated layouts.</figcaption>
         </figure>
       </section>
@@ -352,11 +352,11 @@ FocusOnLevel():
 
         <div class="grid-layout">
           <div class="mini">
-            <h4>Positive highlights</h4>
+            <h3>Positive highlights</h3>
             <p>Emergent chaos, procedural variety, smooth camera controls, and room-level alerts creating tension spikes.</p>
           </div>
           <div class="mini">
-            <h4>Areas for improvement</h4>
+            <h3>Areas for improvement</h3>
             <p>Visual polish, deeper AI tuning/consistency, and stronger audio cues + optional background music.</p>
           </div>
         </div>
@@ -417,10 +417,11 @@ FocusOnLevel():
           difficulty, and multiplayer can be added with minimal friction while preserving the emergent behavior players found most compelling.
         </p>
       </section>
-      <div class="post-nav">
+      <nav class="post-nav" aria-label="Case study navigation">
         <a href="#top">Back to top</a>
+        <a class="related-study" href="10_PROFESSIONAL_saimeWarehouseSimulation.html"><span>Related</span> SAIME</a>
         <a class="btn" href="../case-studies.html">Back to case studies</a>
-      </div>
+      </nav>
     </article>
   </main>
   <footer class="site-footer"></footer>

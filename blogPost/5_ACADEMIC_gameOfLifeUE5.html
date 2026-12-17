@@ -45,7 +45,7 @@
         </div>
 
         <figure>
-          <a href="../images/CASim.png" data-lightbox><img src="../images/CASim.png" alt="Example screenshot of a running cellular automaton in Unreal Engine 5.5" width="2483" height="1848"></a>
+          <a href="../images/game-of-life-patterns-on-the-simulation-board.png" data-lightbox><img src="../images/inline/game-of-life-patterns-on-the-simulation-board.webp" alt="Example screenshot of a running cellular automaton in Unreal Engine 5.5" width="2483" height="1848"></a>
           <figcaption>Example screenshot of a running cellular automaton in Unreal Engine 5.5.</figcaption>
         </figure>
 
@@ -111,25 +111,25 @@
 
         <div class="grid-layout">
           <div class="mini">
-            <h4>ACellularAutomataManager</h4>
+            <h3>ACellularAutomataManager</h3>
             <p>
               Owns grid state, rules, timing, and cell actor lifecycle. Exposes initialization, tick-driven update, and pattern application to Blueprints.
             </p>
           </div>
           <div class="mini">
-            <h4>Pattern actors</h4>
+            <h3>Pattern actors</h3>
             <p>
               Pattern classes seed grid indices using offsets (Block, Beehive, Loaf, Blinker, Toad, Beacon, Glider, LWSS, MWSS).
             </p>
           </div>
           <div class="mini">
-            <h4>Blueprint hooks</h4>
+            <h3>Blueprint hooks</h3>
             <p>
               Pattern selection, counts, and simulation parameters are editable in Blueprint for rapid iteration without recompiling.
             </p>
           </div>
           <div class="mini">
-            <h4>Dynamic visuals</h4>
+            <h3>Dynamic visuals</h3>
             <p>
               Cells are rendered via mesh + material. Opacity, colour, and optional transforms update smoothly to communicate births/deaths and motion.
             </p>
@@ -141,7 +141,7 @@
         <h2>Class Overview</h2>
 
         <figure>
-          <a href="../images/CAPatterns.png" data-lightbox><img src="../images/CAPatterns.png" alt="All patterns available in the application" width="1933" height="1674" loading="lazy"></a>
+          <a href="../images/game-of-life-key-to-nine-cell-patterns.png" data-lightbox><img src="../images/inline/game-of-life-key-to-nine-cell-patterns.webp" alt="All patterns available in the application" width="1933" height="1674" loading="lazy"></a>
           <figcaption>All patterns available in the application.</figcaption>
         </figure>
 
@@ -296,7 +296,7 @@ protected:
         <h2>Implementation Details</h2>
 
         <figure>
-          <a href="../images/CAFadingPatterns.png" data-lightbox><img src="../images/CAFadingPatterns.png" alt="Cells fading in and out as the pattern evolves" width="2993" height="1844" loading="lazy"></a>
+          <a href="../images/game-of-life-fading-trails-of-past-generations.png" data-lightbox><img src="../images/inline/game-of-life-fading-trails-of-past-generations.webp" alt="Cells fading in and out as the pattern evolves" width="2993" height="1844" loading="lazy"></a>
           <figcaption>Cells fading in and out as the pattern evolves.</figcaption>
         </figure>
 
@@ -409,10 +409,11 @@ protected:
           <li>A. Zucconi. “Conway’s Game of Life,” Oct. 13, 2020.</li>
         </ul>
       </section>
-      <div class="post-nav">
+      <nav class="post-nav" aria-label="Case study navigation">
         <a href="#top">Back to top</a>
+        <a class="related-study" href="1_ACADEMIC_lSystemRenderer.html"><span>Related</span> Persephone - L-System Renderer</a>
         <a class="btn" href="../case-studies.html">Back to case studies</a>
-      </div>
+      </nav>
     </article>
   </main>
   <footer class="site-footer"></footer>

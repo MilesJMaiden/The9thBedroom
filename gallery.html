@@ -8,6 +8,7 @@
   <meta name="description" content="A gallery of game environments, immersive simulations, art and prototypes by Joshua Davies.">
   <link rel="stylesheet" href="styles.css">
   <script defer src="js/site.js"></script>
+  <script defer src="js/catalogue.js"></script>
   <script defer src="js/gallery.js"></script>
 </head>
 <body data-page="gallery">
@@ -18,10 +19,19 @@
         <h1>Portfolio</h1>
         <p class="listing-count" role="status"></p>
       </div>
-      <div class="filter-bar" role="group" aria-label="Filter images"></div>
+      <div class="gallery-controls">
+        <nav class="gallery-views" aria-label="Portfolio views">
+          <a href="gallery.html">By project</a>
+          <a href="gallery.html?view=media">All media</a>
+        </nav>
+        <div class="filter-bar" role="group" aria-label="Filter by category"></div>
+      </div>
       <div class="collection" hidden>
-        <h2></h2>
-        <a class="text-link" href="gallery.html">Show all images</a>
+        <div>
+          <h2></h2>
+          <p hidden></p>
+        </div>
+        <a class="btn" hidden>Read case study</a>
       </div>
       <div class="gallery-grid"></div>
       <noscript>Enable JavaScript to browse the gallery.</noscript>

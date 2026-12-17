@@ -27,8 +27,8 @@
           <a class="btn" href="#benchmark">Compare AI responses</a>
         </div>
         <figure>
-          <a href="../images/HighlightComponent.png" data-lightbox>
-            <img src="../images/preview/HighlightComponent.webp" width="2000" height="1250" alt="A cyan outline picks out one part of a virtual cabinet beside a floating information panel.">
+          <a href="../images/grounded-xr-selecting-a-component.png" data-lightbox>
+            <img src="../images/preview/grounded-xr-selecting-a-component.webp" width="2000" height="1250" alt="A cyan outline picks out one part of a virtual cabinet beside a floating information panel.">
           </a>
           <figcaption>Inspecting a component in the Unity XR prototype.</figcaption>
         </figure>
@@ -82,8 +82,8 @@
           able to move back a step, listen again or check the original page without leaving VR.
         </p>
         <figure>
-          <a href="../images/UIKeyboard.png" data-lightbox>
-            <img src="../images/preview/UIKeyboard.webp" width="1280" height="800" loading="lazy" alt="The virtual keyboard opens below the question field, with a list of selected parts underneath.">
+          <a href="../images/grounded-xr-asking-a-question-in-vr.png" data-lightbox>
+            <img src="../images/preview/grounded-xr-asking-a-question-in-vr.webp" width="1280" height="800" loading="lazy" alt="The virtual keyboard opens below the question field, with a list of selected parts underneath.">
           </a>
           <figcaption>The question and the parts it refers to share one panel. I can check both before submitting.</figcaption>
         </figure>
@@ -103,8 +103,8 @@
           selection adds a name to the question.
         </p>
         <figure>
-          <a class="gallery-image" href="../images/S4Gif.gif" data-lightbox data-animated="true">
-            <img src="../images/preview/S4Gif.webp" width="800" height="450" loading="lazy" alt="Selecting a component for a question in VR (GIF)">
+          <a class="gallery-image" href="../images/grounded-xr-adding-a-part-to-a-question.gif" data-lightbox data-animated="true">
+            <img src="../images/preview/grounded-xr-adding-a-part-to-a-question.webp" width="800" height="450" loading="lazy" alt="Selecting a component for a question in VR (GIF)">
           </a>
           <figcaption>The controller ray picks out a part. Its name appears in the list beneath the question.</figcaption>
         </figure>
@@ -191,8 +191,8 @@ context = "\n\n---\n\n".join(passages)</code></pre>
           submitted during startup waits for the work already in progress.
         </p>
         <figure>
-          <a href="../images/UIResponseWaiting.png" data-lightbox>
-            <img src="../images/preview/UIResponseWaiting.webp" width="1280" height="800" loading="lazy" alt="A highlighted part and a waiting indicator with a Cancel button in the step panel.">
+          <a href="../images/grounded-xr-waiting-for-a-reply.png" data-lightbox>
+            <img src="../images/preview/grounded-xr-waiting-for-a-reply.webp" width="1280" height="800" loading="lazy" alt="A highlighted part and a waiting indicator with a Cancel button in the step panel.">
           </a>
           <figcaption>While the local model prepares a reply, the selected part stays visible and the trainee can cancel the request.</figcaption>
         </figure>
@@ -295,8 +295,8 @@ except ValidationError:
     answer = LLMResponse(intro=content.strip(), steps=[], outro="")</code></pre>
         </figure>
         <figure>
-          <a class="gallery-image" href="../images/S3Gif.gif" data-lightbox data-animated="true">
-            <img src="../images/preview/S3Gif.webp" width="800" height="450" loading="lazy" alt="Opening a caution alongside a training step (GIF)">
+          <a class="gallery-image" href="../images/grounded-xr-opening-the-caution-for-step-seven.gif" data-lightbox data-animated="true">
+            <img src="../images/preview/grounded-xr-opening-the-caution-for-step-seven.webp" width="800" height="450" loading="lazy" alt="Opening a caution alongside a training step (GIF)">
           </a>
           <figcaption>Opening the caution for step seven leaves the instruction and highlighted part in view.</figcaption>
         </figure>
@@ -342,8 +342,8 @@ except ValidationError:
           on it.
         </p>
         <figure>
-          <a href="../images/UICitation.png" data-lightbox>
-            <img src="../images/preview/UICitation.webp" width="840" height="525" loading="lazy" alt="The step panel beside an open PDF in the headset, with the 3D assembly still visible on the left.">
+          <a href="../images/grounded-xr-training-step-and-source-page.png" data-lightbox>
+            <img src="../images/preview/grounded-xr-training-step-and-source-page.webp" width="840" height="525" loading="lazy" alt="The step panel beside an open PDF in the headset, with the 3D assembly still visible on the left.">
           </a>
           <figcaption>The PDF has its own zoom and page controls. Turning a page leaves the training step in place.</figcaption>
         </figure>
@@ -390,8 +390,8 @@ Prefetch(index);</code></pre>
           parts distinct aliases became an important part of preparing the model.
         </p>
         <figure>
-          <a class="gallery-image" href="../images/S1Gif.gif" data-lightbox data-animated="true">
-            <img src="../images/preview/S1Gif.webp" width="800" height="450" loading="lazy" alt="Inspecting a component and opening its information panel (GIF)">
+          <a class="gallery-image" href="../images/grounded-xr-inspecting-a-part.gif" data-lightbox data-animated="true">
+            <img src="../images/preview/grounded-xr-inspecting-a-part.webp" width="800" height="450" loading="lazy" alt="Inspecting a component and opening its information panel (GIF)">
           </a>
           <figcaption>The information button opens a separate panel. Here the part has a name but no description yet.</figcaption>
         </figure>
@@ -530,10 +530,11 @@ AudioClip clip = AudioClip.Create(
         </p>
       </section>
 
-      <div class="post-nav">
+      <nav class="post-nav" aria-label="Case study navigation">
         <a href="#top">Back to top</a>
+        <a class="related-study" href="12_PROFESSIONAL_industrialDigitalTwin.html"><span>Related</span> Industrial Digital Twin</a>
         <a class="btn" href="../case-studies.html">Back to case studies</a>
-      </div>
+      </nav>
     </article>
   </main>
   <footer class="site-footer"></footer>

@@ -1,5 +1,14 @@
-// Keep the original section links usable as a plain contents list without JavaScript.
 const article = document.querySelector(".post-container");
+
+// A directory visit carries the chosen category and sort order. Keep article URLs shareable.
+const directoryLink = article.querySelector('.post-nav [href="../case-studies.html"]');
+const source = document.referrer && new URL(document.referrer);
+if (directoryLink && source && source.origin === location.origin && source.pathname === directoryLink.pathname) {
+  directoryLink.search = source.search;
+  directoryLink.hash = "study-" + parseInt(location.pathname.split("/").pop(), 10);
+}
+
+// Keep the original section links usable as a plain contents list without JavaScript.
 const contents = article.querySelector(".post-toc");
 const chapters = Array.from(contents.querySelectorAll("a"), link => ({
   link,
