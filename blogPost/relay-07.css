@@ -1,0 +1,358 @@
+/* Relay 07 uses the same wide column and chapter navigation as the article. */
+#relay-07 {
+  --aqua: #6ae3cd;
+  --gold: #ffca72;
+  --ice: #bdd9ec;
+  --edge: #2a4355;
+  --panel: #11202c;
+  --space: clamp(.85rem, 1.2vw, 1.25rem);
+  --inset: clamp(1rem, 1.45vw, 1.65rem);
+  padding: clamp(1.6rem, 3vw, 3rem) var(--page-inset);
+  color: #eff8ff;
+  background: #0b121a;
+  font-size: clamp(.96rem, 1.1vw, 1.125rem);
+  line-height: 1.45;
+}
+
+#relay-07 :is(p, h2, h3, h4) { margin: 0; }
+#relay-07 p { text-wrap: pretty; }
+#relay-07 :focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.relay-strip, .relay-legend, .relay-plot small, .relay-steps h3 {
+  font: 700 .76rem/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .055em;
+  color: var(--aqua);
+}
+.relay-strip {
+  display: flex;
+  gap: .5rem 1rem;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-bottom: .9rem;
+  border-bottom: 1px solid var(--edge);
+}
+.relay-strip b { margin-right: 1rem; font-size: 1.15em; }
+.relay-strip span + span { color: var(--gold); }
+.relay-intro {
+  display: grid;
+  grid-template-columns: 48fr 52fr;
+  align-items: center;
+  gap: 1rem;
+  padding-block: clamp(1.25rem, 1.8vw, 2rem);
+}
+#relay-07 h2 {
+  display: block;
+  font-size: clamp(3.1rem, 4.55vw, 5.25rem);
+  line-height: 1.05;
+  letter-spacing: -.05em;
+}
+#relay-07 h2::before { content: none; }
+.relay-intro h2 span { color: var(--aqua); }
+.relay-intro p { color: #d5e6f0; font-size: 1.15em; max-width: 66ch; }
+.relay-layout, .relay-steps { display: grid; gap: var(--space); }
+.relay-layout { grid-template-columns: minmax(0, 1.7fr) minmax(23.5rem, 1fr); }
+.relay-map, .relay-keys, .relay-steps > div {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: calc(var(--radius) + 6px);
+  padding: var(--inset);
+}
+
+/* Map geometry follows the supplied floor plan. Each station is a native radio. */
+.relay-map {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.relay-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem clamp(.7rem, 2.7cqi, 1.8rem);
+  font-size: clamp(.68rem, 1.52cqi, .85rem);
+  letter-spacing: .02em;
+}
+.relay-legend span { display: inline-flex; align-items: center; gap: .55rem; }
+.relay-legend span:nth-child(2) { color: var(--gold); }
+.relay-legend span:nth-child(3) { color: var(--ice); }
+.relay-legend span:not(:last-child)::before {
+  content: "";
+  width: 1.2rem;
+  border-top: 2px solid;
+}
+.relay-legend span:nth-child(2)::before { border-top-style: dashed; }
+.relay-legend span:nth-child(3)::before { border-top-style: dotted; }
+#relay-help {
+  margin-left: auto;
+  font: 400 .86rem/1.35 Roboto, Arial, sans-serif;
+  text-transform: none;
+  color: #c4d7e3;
+}
+.relay-plot {
+  width: 100%;
+  aspect-ratio: 754 / 462;
+  min-height: 24rem;
+  flex: 1 0 auto;
+  background:
+    linear-gradient(#21354566 1px, transparent 1px) 0 0 / 1.6rem 1.6rem,
+    linear-gradient(90deg, #21354566 1px, transparent 1px) 0 0 / 1.6rem 1.6rem,
+    #0d1924;
+  border-radius: var(--radius);
+  font-size: clamp(.88rem, 2.12cqi, 1.2rem);
+  line-height: 1.2;
+  text-align: center;
+}
+.relay-paths { position: absolute; inset: 0; width: 100%; height: 100%; }
+.relay-plot label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .28em;
+  cursor: pointer;
+  color: #d6e7ef;
+  border-radius: .72em;
+  border: 2px solid transparent;
+  transition: background-color .18s, border-color .18s, box-shadow .18s;
+}
+.relay-plot :is(.relay-room, .relay-bay, .relay-scale) {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.relay-plot label:has(:focus-visible) { outline: 3px solid white; outline-offset: 3px; }
+.relay-plot label:has(:checked) {
+  border-color: var(--tone);
+  box-shadow: inset 0 0 1.2em #8ef8ec12, 0 0 .8em #65e2cf26;
+}
+.relay-plot label:has(:checked)::before {
+  content: "";
+  position: absolute;
+  top: .5em;
+  right: .5em;
+  width: .42em;
+  height: .42em;
+  border-radius: 50%;
+  background: var(--tone);
+  box-shadow: 0 0 .55em var(--tone);
+}
+.relay-plot label:hover { border-color: var(--tone); background-color: #1a3841; }
+.relay-plot label svg {
+  width: 4.2em;
+  height: 40%;
+  margin: .15em 0;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  fill: none;
+  color: var(--tone);
+}
+.relay-plot small { font-size: .82em; color: var(--tone, var(--ice)); }
+.relay-room strong { color: white; font-size: 1.14em; }
+.relay-plot .relay-room {
+  --tone: var(--aqua);
+  top: 55.2%;
+  background: #143538;
+  border-color: #358d85;
+}
+.relay-pad { left: 15.4%; width: 24.5%; height: 39%; }
+.relay-junction { left: 47.2%; width: 19.5%; height: 26.5%; }
+.relay-plot .relay-junction {
+  background:
+    linear-gradient(#426868 0 0) 14% 14% / 27% 12% no-repeat,
+    linear-gradient(#426868 0 0) 86% 86% / 27% 12% no-repeat,
+    #133234;
+}
+.relay-hall { left: 82.4%; width: 28.2%; height: 42%; }
+.relay-bay {
+  --tone: var(--gold);
+  top: 17.3%;
+  left: 49.6%;
+  width: 42%;
+  height: 28%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: .3em;
+  padding: .5em;
+  background: #302a22;
+  border: 2px solid #a4783a;
+  border-radius: .7em;
+}
+.relay-bay small { grid-column: 1 / -1; align-self: center; }
+.relay-bay label { position: relative; border-radius: .45em; gap: .38em; }
+.relay-bay label svg { width: 2.85em; height: 52%; margin: 0; }
+.relay-bay label:has(:checked), .relay-bay label:hover { background-color: #493721; }
+.relay-switch::after {
+  content: "";
+  position: absolute;
+  top: 6%;
+  bottom: 6%;
+  left: calc(100% + .15em + 2px);
+  border-right: 1px solid #645038;
+}
+.relay-plot :is(.relay-sample, .relay-cctv, .relay-scale) { top: 88.7%; --tone: var(--ice); }
+.relay-plot .relay-sample {
+  left: 47.2%;
+  width: 34%;
+  height: 16%;
+  background: #192e3f;
+  border-color: #526f83;
+}
+.relay-plot .relay-cctv {
+  left: 15.4%;
+  width: 24.5%;
+  height: 16%;
+  background: transparent;
+  border-color: transparent;
+}
+.relay-scale { left: 82.4%; width: 30%; }
+.relay-notes { display: grid; color: #d7e7f1; min-height: 2.9em; font-size: .95em; }
+.relay-notes p { grid-area: 1 / 1; }
+.relay-map:not(:has([value="pad"]:checked)) #pad-note,
+.relay-map:not(:has([value="junction"]:checked)) #junction-note,
+.relay-map:not(:has([value="hall"]:checked)) #hall-note,
+.relay-map:not(:has([value="radio"]:checked)) #radio-note,
+.relay-map:not(:has([value="locker"]:checked)) #locker-note,
+.relay-map:not(:has([value="sample"]:checked)) #sample-note,
+.relay-map:not(:has([value="cctv"]:checked)) #cctv-note { visibility: hidden; }
+
+/* Keep the diagram in sync with the card trial. */
+.relay-plot[data-result="radio"] .relay-switch,
+.relay-plot[data-result="shared"] .relay-locker { --tone: var(--aqua); color: var(--tone); }
+.relay-plot:is([data-result="open"], [data-result="shared"]) .relay-lid {
+  transform: translate(-1px, -3px) rotate(-10deg);
+  transform-origin: 4px 15px;
+}
+.relay-plot[data-result="open"] .relay-locker path:first-child { fill: #ffbe4a60; }
+
+/* Card rules remain comparable without scripting. */
+.relay-keys { display: flex; flex-direction: column; gap: .85em; }
+#relay-07 .relay-keys h3 { font-size: 1.34em; }
+#relay-07 .relay-keys > p { color: #d7e7f1; font-size: .95em; }
+#relay-07 .relay-keys h3 + p { margin-top: -.55em; }
+.relay-options { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+.relay-options label {
+  display: flex;
+  align-items: center;
+  gap: .65em;
+  padding: .55em .78em;
+  min-height: 2.95em;
+  border: 1px solid #365466;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 700;
+}
+.relay-options label:hover { border-color: var(--aqua); }
+.relay-options label:has(:checked) { background: #103636; border-color: var(--aqua); }
+.relay-options input { margin: 0; width: 1.1em; height: 1.1em; flex: none; accent-color: var(--aqua); color-scheme: dark; }
+.relay-options small { margin-left: auto; color: var(--aqua); font-size: .76em; }
+.relay-rule {
+  grid-area: 4 / 1;
+  margin-top: .3em;
+  padding: .95em;
+  background: #0a141e;
+  border-radius: var(--radius);
+}
+.relay-options label:has(input:not(:checked)) + .relay-rule { visibility: hidden; }
+#relay-07 .relay-rule h4 { color: var(--gold); font-size: 1.1em; line-height: 1.3; }
+#relay-07 .relay-rule p { margin-top: .5em; font-size: .96em; }
+#relay-07 .relay-rule p + p { color: #c4dded; }
+.relay-trial { display: flex; align-items: center; gap: .8em; }
+.relay-trial .btn {
+  flex: none;
+  color: #0b181d;
+  background: var(--aqua);
+  border-color: transparent;
+  gap: .5em;
+  padding-inline: 1em;
+}
+.relay-trial .btn:hover { background: white; }
+.relay-trial span { font: 600 .86em/1.4 var(--mono); color: var(--aqua); }
+.relay-guarantee strong { color: var(--aqua); margin-right: .55em; }
+.relay-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space); }
+.relay-steps > div { padding-block: 1.1em; }
+#relay-07 .relay-steps h3 { font-size: .81em; }
+#relay-07 .relay-steps p { margin-top: .5em; font-size: .98em; color: #d6e6f1; }
+.relay-strip.relay-foot {
+  padding: 0;
+  border: none;
+  margin-top: var(--space);
+  font-size: .73em;
+}
+.relay-foot span, .relay-foot span + span { color: var(--ice); }
+
+@media (max-width: 1090px) {
+  .relay-layout { grid-template-columns: minmax(0, 1fr); }
+  .relay-intro { grid-template-columns: 38fr 62fr; }
+  .relay-plot { min-height: 0; }
+  .relay-trial span { font-size: .94em; }
+}
+@media (max-width: 800px) {
+  .relay-intro, .relay-steps { grid-template-columns: minmax(0, 1fr); }
+  .relay-intro { gap: .7rem; }
+  .relay-strip { font-size: .7rem; }
+  .relay-strip b { margin-right: .5rem; }
+  .relay-steps > div { padding-block: var(--inset); }
+}
+
+/* Give small touch screens wider rooms while retaining the same route layout. */
+@container (max-width: 35rem) {
+  .relay-plot { aspect-ratio: 1.2; min-height: 23rem; }
+  .relay-plot label { font-size: clamp(.82rem, 3.4cqi, .94rem); }
+  .relay-plot .ai-mark { top: .45rem; right: .45rem; }
+  .relay-pad, .relay-plot .relay-cctv { width: 29%; }
+  .relay-junction { width: 25%; }
+  .relay-hall { width: 30%; }
+  .relay-bay { width: 56%; height: 30%; padding: .4rem; }
+  .relay-plot .relay-sample { width: 40%; left: 51%; height: 18%; }
+  .relay-plot .relay-cctv { height: 18%; }
+  .relay-scale { left: 85%; width: 24%; }
+  .relay-plot small { font-size: .72rem; }
+  .relay-room strong { font-size: 1.02em; }
+  .relay-room span { font-size: .94em; }
+  #relay-help { margin-left: 0; }
+}
+@container (max-width: 27rem) {
+  .relay-legend { gap: .6rem .85rem; }
+  .relay-legend span { gap: .35rem; }
+  .relay-legend span:not(:last-child)::before { width: .85rem; }
+  .relay-plot { aspect-ratio: .95; min-height: 22rem; }
+  #relay-detour { d: path("M70 255V80H684V255"); }
+  .relay-dashes, .relay-dots { stroke-width: 5; }
+  .relay-plot label { font-size: .82rem; gap: .22rem; }
+  .relay-plot .ai-mark { min-width: 1.8rem; padding-inline: .22rem; }
+  .relay-plot .ai-mark::before { display: none; }
+  .relay-room small, .relay-scale { font-size: .68rem; letter-spacing: 0; }
+  .relay-plot .relay-room { padding: .18rem; }
+  .relay-pad small, .relay-hall small, .relay-scale, .relay-junction span { display: none; }
+  .relay-room strong { font-size: clamp(.76rem, 4.25cqi, .92rem); }
+  .relay-plot .relay-junction { width: 27%; height: 20%; }
+  .relay-plot .relay-sample { width: 61%; left: 66%; }
+  .relay-bay { width: 67%; height: 31%; padding: .25rem; gap: .15rem; }
+  .relay-bay label svg { width: 2.25em; height: 43%; }
+  .relay-plot label:has(:checked)::before { top: .32em; right: .32em; width: .32em; height: .32em; }
+  .relay-plot .relay-cctv { left: 17%; width: 31%; }
+  .relay-bay small { font-size: clamp(.62rem, 3.6cqi, .72rem); letter-spacing: .015em; }
+  .relay-plot .relay-sample small { font-size: clamp(.61rem, 3.65cqi, .72rem); }
+  .relay-notes { min-height: 5.8em; }
+}
+@media (max-width: 480px) {
+  #relay-07 { --inset: .88rem; }
+  .relay-map { gap: .75rem; }
+  .relay-options label { font-size: .94em; gap: .48em; padding-inline: .58em; min-height: 44px; }
+  .relay-trial { gap: .6em; }
+  .relay-trial .btn { font-size: .9rem; padding-inline: .75em; }
+  .relay-trial span { font-size: .81em; }
+  .relay-foot span + span { display: none; }
+}
+@media (max-width: 375px) {
+  .relay-options label { display: grid; grid-template-columns: auto auto 1fr; row-gap: 0; }
+  .relay-options small { grid-column: 3; margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .relay-plot label { transition: none; }
+}
+@media (forced-colors: active) {
+  .relay-plot label:has(:checked) { outline: 3px solid Highlight; }
+}

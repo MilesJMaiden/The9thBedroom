@@ -411,13 +411,27 @@ const homeGallery = (() => {
       link.dataset.animated = "true";
       link.dataset.motion = pathFor(entry.file, "motion");
     }
-    const caption = track ? `<small>${entry.categories.join(" · ")}</small>${entry.title}` : entry.detail;
-    link.innerHTML = `<img src="${previewFor(entry.file)}" alt="${label}${animated ? " (GIF)" : ""}" loading="lazy" decoding="async">
-      <span aria-hidden="true">${caption}</span>`;
+    const image = `<img src="${previewFor(entry.file)}" alt="${label}${animated ? " (GIF)" : ""}" loading="lazy" decoding="async">`;
+    if (track) {
+      link.innerHTML = `<div class="cover">${image}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+        </div>
+        <div class="reel-caption" aria-hidden="true">
+          <div class="card-meta">${categoryTags(entry.categories)}</div>
+          <strong>${entry.title}</strong>
+          <small>${entry.detail}</small>
+        </div>`;
+    } else {
+      link.innerHTML = `${image}<span aria-hidden="true">${entry.detail}</span>`;
+    }
     if (!animated) return link;
     const tile = document.createElement("div");
     tile.append(link);
     return tile;
+  }
+
+  function categoryTags(categories) {
+    return categories.map(tag => `<span class="category ${tag.toLowerCase()}">${tag}</span>`).join("");
   }
 
   if (track) {
@@ -496,7 +510,7 @@ const homeGallery = (() => {
     link.className = "project-cover";
     link.id = "project-" + group.id;
     const cover = featured.find(entry => entry.project === group.id) || group.entries[0];
-    const tags = group.categories.map(tag => `<span class="category ${tag.toLowerCase()}">${tag}</span>`).join("");
+    const tags = categoryTags(group.categories);
     link.innerHTML = `<div class="cover"><img src="${previewFor(cover.file)}" alt="" loading="lazy" decoding="async">
         <span class="media-total">${countLabel(group.entries.length)}</span></div>
       <div class="collection-copy"><div class="card-meta">${tags}</div><h2>${group.title}</h2></div>`;

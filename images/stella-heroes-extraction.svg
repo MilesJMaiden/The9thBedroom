@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" fill="none">
+  <title>Stella Heroes extraction zone</title>
+  <desc>One player waits by the countdown terminal. A second player runs along the walkway towards the illuminated ring.</desc>
+  <defs>
+    <radialGradient id="space" cx=".36" cy=".45" r=".74">
+      <stop stop-color="#256370"/><stop offset=".65" stop-color="#102e40"/><stop offset="1" stop-color="#081827"/>
+    </radialGradient>
+    <pattern id="grid" width="112" height="56" patternUnits="userSpaceOnUse">
+      <path d="M0 0l112 56M112 0 0 56" stroke="#93e7e0" stroke-opacity=".13"/>
+    </pattern>
+    <linearGradient id="deck" x2=".2" y2="1">
+      <stop stop-color="#2d5664"/><stop offset="1" stop-color="#122638"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#294e5d"/><stop offset=".5" stop-color="#112535"/><stop offset="1" stop-color="#34616a"/>
+    </linearGradient>
+    <linearGradient id="beam" x2="0" y2="1">
+      <stop stop-color="#40ffd7" stop-opacity="0"/><stop offset="1" stop-color="#40ffd7" stop-opacity=".28"/>
+    </linearGradient>
+    <radialGradient id="pad">
+      <stop stop-color="#25646a"/><stop offset=".84" stop-color="#143642"/><stop offset="1" stop-color="#2c897e"/>
+    </radialGradient>
+    <linearGradient id="glass" x2=".7" y2="1">
+      <stop stop-color="#87eff9"/><stop offset=".35" stop-color="#24708b"/><stop offset=".36" stop-color="#194660"/><stop offset="1" stop-color="#081628"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <g id="beacon">
+      <path d="M-16 1v-36l16-8 16 8V1L0 9Z" fill="#102b39" stroke="#6da4af" stroke-width="2"/>
+      <path d="m-14-34 14-7 14 7-14 7Z" fill="#baffed"/>
+      <path d="M0-26v24" stroke="#70ffdc" stroke-width="7"/>
+      <path d="M-14-33h28l10-111h-48Z" fill="url(#beam)"/>
+    </g>
+    <g id="helmet" stroke="#0a2230" stroke-width="4" stroke-linejoin="round">
+      <path d="M-28 9q-12-44 25-47C26-41 38-17 34 9l-7 13q-25 16-50 0Z" fill="currentColor"/>
+      <path d="M-26-15q9-23 36-18" stroke="#fff" stroke-opacity=".8" stroke-linecap="round"/>
+      <path d="M-18 3q2 22 41 12c14-4 14-24 6-33-13 7-27 2-37 5Q-18-10-18 3Z" fill="url(#glass)"/>
+      <path d="M-5-6h14" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-21 18q10 10 33 5" stroke-opacity=".4"/>
+      <rect x="-34" y="-7" width="13" height="21" rx="5" fill="currentColor"/>
+    </g>
+    <g id="suit" stroke="#081e2c" stroke-linejoin="round" stroke-width="4">
+      <path d="M-20-5h37l9 25-7 37-40 1-7-44Z" fill="currentColor"/>
+      <path d="M-20 5h29l4 17h10M-20 41h39v12h-39Z" fill="#183647"/>
+      <path d="M-11 10H3M-5 46h9" stroke="#afefee"/>
+      <path d="M-24-3h-12l-6 9v36l15 6 8-8V4Z" fill="#2c5267"/>
+      <path d="M-37 8v19" stroke="currentColor" stroke-width="6"/>
+    </g>
+  </defs>
+
+  <path fill="url(#space)" d="M0 0h960v540H0z"/>
+  <path fill="url(#grid)" d="M0 0h960v540H0z"/>
+  <path d="M-40 176 284 14l238 119 173-86 324 162M-36 360l355 178 179-89" stroke="#72b6be" stroke-width="2" opacity=".34" stroke-dasharray="6 9"/>
+  <g fill="#9bdada">
+    <circle cx="695" cy="47" r="4"/><circle cx="284" cy="14" r="4"/><circle cx="98" cy="107" r="3"/>
+    <circle cx="862" cy="131" r="3"/><circle cx="119" cy="438" r="3"/><circle cx="568" cy="110" r="3"/>
+  </g>
+
+  <!-- The walkway approaches from outside the ring. -->
+  <path d="M415 314 986 599V393L630 215Z" fill="#0a1c2b" stroke="#407182" stroke-width="2"/>
+  <path d="M436 292 980 564V377L623 199Z" fill="url(#deck)" stroke="#6898a4" stroke-width="3"/>
+  <path d="m532 331 185-92m-98 136 186-93m-94 139 186-93m-94 139 186-93m-94 139 186-93" stroke="#0c2434" stroke-width="4"/>
+  <path d="m546 329 435 218M620 215l360 180" stroke="#92c5c6" stroke-width="4" stroke-dasharray="76 12"/>
+  <path d="m508 310 462 231M639 222l349 174" stroke="#f1a65b" stroke-width="6" stroke-dasharray="10 78"/>
+  <g stroke="#ffbf70" stroke-width="6" opacity=".8">
+    <path d="m671 305-61 4-7 31m92-23-61 4-7 31m272 66-61 4-7 31m92-23-61 4-7 31"/>
+  </g>
+
+  <!-- Recessed extraction pad and perimeter lights. -->
+  <ellipse cx="335" cy="337" rx="286" ry="145" fill="#061620" opacity=".55"/>
+  <path d="M47 283h576v37a288 144 0 0 1-576 0Z" fill="url(#edge)" stroke="#6194a2" stroke-width="3"/>
+  <path d="M55 328c20 171 542 171 560 0" stroke="#0b202f" stroke-width="14" stroke-dasharray="32 6"/>
+  <ellipse cx="335" cy="283" rx="288" ry="144" fill="url(#deck)" stroke="#8abbc4" stroke-width="3"/>
+  <ellipse cx="335" cy="283" rx="267" ry="132" stroke="#0c2433" stroke-width="19" stroke-dasharray="95 6"/>
+  <ellipse cx="335" cy="283" rx="266" ry="132" stroke="#628f9a" stroke-width="5" stroke-dasharray="67 34"/>
+  <ellipse cx="335" cy="283" rx="241" ry="118" fill="url(#pad)"/>
+  <ellipse cx="335" cy="283" rx="206" ry="100" stroke="#8bffe1" stroke-width="2" stroke-dasharray="10 13" opacity=".55"/>
+  <path d="m192 230 275 138m-264 0 275-138M154 284h362" stroke="#93e7e0" stroke-width="2" opacity=".18"/>
+  <path d="M94 28h482v255a241 118 0 0 1-482 0Z" fill="url(#beam)" opacity=".55"/>
+  <ellipse cx="335" cy="283" rx="241" ry="118" stroke="#47ffcd" stroke-width="16" filter="url(#glow)"/>
+  <ellipse cx="335" cy="283" rx="241" ry="118" stroke="#a0ffdf" stroke-width="6"/>
+  <use href="#beacon" x="118" y="205"/>
+  <use href="#beacon" x="552" y="205"/>
+  <use href="#beacon" x="118" y="363"/>
+  <use href="#beacon" x="552" y="363"/>
+
+  <!-- Countdown and terminal. -->
+  <g stroke-linejoin="round">
+    <path d="m162 299 62-31 88 44-62 31Z" fill="#0c2733" opacity=".7"/>
+    <path d="m165 283 52-26 52 26v15l-52 26-52-26Z" fill="#102a3b" stroke="#83b4c2" stroke-width="3"/>
+    <path d="m165 283 52 26 52-26-52-26Z" fill="#477583" stroke="#83b4c2" stroke-width="3"/>
+    <path d="m184 191 40 20v86l-40-20Z" fill="#2e5669" stroke="#a1cad4" stroke-width="3"/>
+    <path d="m224 211 27-13v85l-27 14Z" fill="#122e41" stroke="#85aabc" stroke-width="3"/>
+    <path d="m192 246 21 10m-21 0 21 10" stroke="#102b37" stroke-width="5"/>
+    <path d="m171 172 75-12 23 49-75 15Z" fill="#0a2938" stroke="#ade4e8" stroke-width="4"/>
+    <path d="m183 179 57-10 14 33-56 11Z" fill="#228f88"/>
+    <path d="m198 187 32-6m-27 16 18-3" stroke="#acffe3" stroke-width="5"/>
+    <path d="M183 112h64l-12 77h-32Z" fill="url(#beam)"/>
+    <circle cx="215" cy="102" r="47" fill="#0c2434" stroke="#69a2b0" stroke-width="3"/>
+    <path d="M215 55a47 47 0 1 1-46 57" stroke="#ffb55e" stroke-width="9" stroke-linecap="round"/>
+    <path d="M215 75v27l21 11" stroke="#fff0c8" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="215" cy="102" r="6" fill="#fff0c8"/>
+  </g>
+
+  <!-- One player holding the zone, one on the way back. -->
+  <g transform="translate(385 161) scale(1.15)" color="#c9f8ed">
+    <ellipse cx="16" cy="133" rx="65" ry="15" fill="#092633" opacity=".65"/>
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="m-13 77-8 48m34-48 13 50m-49 1h15m31 3h16" stroke="#0b2532" stroke-width="25"/>
+      <path d="m-13 80-5 15m-2 14-1 10m34-39 5 15m4 15 2 10" stroke="currentColor" stroke-width="17"/>
+      <path d="m19 41 32 16 21-13" stroke="#091e2d" stroke-width="22"/>
+      <path d="m19 41 26 13m12-1 6-4" stroke="currentColor" stroke-width="15"/>
+      <use href="#suit" y="26"/>
+      <path d="m-19 38-13 24 10 18" stroke="#0b2232" stroke-width="24"/>
+      <path d="m-19 38-10 19m0 10 3 5" stroke="currentColor" stroke-width="17"/>
+      <use href="#helmet"/>
+    </g>
+  </g>
+  <g transform="translate(763 210) scale(-1.16 1.16)" color="#ffad51">
+    <ellipse cx="-7" cy="144" rx="77" ry="13" fill="#071929" opacity=".8"/>
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="m-37 81-7 38-42-9m-5-3 5-12M-11 80l36 17 13 43m0 2 17-5" stroke="#071926" stroke-width="25"/>
+      <path d="m-37 81-5 27m-15 8-20-5m66-31 27 13m13 16 7 22" stroke="currentColor" stroke-width="17"/>
+      <path d="m4 42 29 20 21-18" stroke="#081f2e" stroke-width="21"/>
+      <path d="m4 42 24 17m11-2 8-7" stroke="currentColor" stroke-width="14"/>
+      <use href="#suit" transform="translate(-7 25) rotate(18)"/>
+      <path d="m-27 36-32 9-14 25" stroke="#0b2232" stroke-width="24"/>
+      <path d="m-27 36-26 7m-9 9-6 10" stroke="currentColor" stroke-width="16"/>
+      <use href="#helmet" transform="rotate(12)"/>
+    </g>
+  </g>
+</svg>

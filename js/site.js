@@ -6,6 +6,7 @@
   const footer = document.querySelector(".site-footer");
   const links = [
     ["home", "Home", "index.html#home"],
+    ["projects", "Projects", "projects.html"],
     ["about", "About", "index.html#about"],
     ["studies", "Case Studies", "case-studies.html"],
     ["gallery", "Portfolio", "gallery.html"],
@@ -31,7 +32,15 @@
       </div>
     </nav>`;
 
-  // A profile becomes visible when its URL is supplied.
+  // Set the creator URL here to enable the footer link and project support buttons.
+  const patreonUrl = "";
+  if (patreonUrl) {
+    document.querySelectorAll("a[data-patreon]").forEach(link => {
+      link.href = patreonUrl;
+      link.hidden = false;
+    });
+  }
+
   const socials = [
     ["LinkedIn", "linkedin", "#238bee", "https://www.linkedin.com/in/joshuajdavies/"],
     ["GitHub", "github", "#181717", "https://github.com/MilesJMaiden"],
@@ -40,7 +49,7 @@
     ["Bluesky", "bluesky", "#0285ff", ""],
     ["Facebook", "facebook", "#0866ff", ""],
     ["Fiverr", "fiverr", "#1dbf73", ""],
-    ["Patreon", "patreon", "#ff424d", ""],
+    ["Patreon", "patreon", "#ff424d", patreonUrl],
     ["YouTube", "youtube", "#ff0033", ""]
   ];
   // Browsers can block external SVG masks when previewing a page directly from disk.
@@ -58,8 +67,24 @@
           <a href="${url}" style="--brand:${color}" aria-label="${name}" title="${name}">
             ${socialIcon(icon)}
           </a>`).join("")}
+        ${patreonUrl ? "" : `
+          <button type="button" class="patreon-preview" style="--brand:#ff424d" aria-label="Patreon" title="Patreon coming soon">
+            ${socialIcon("patreon")}
+          </button>
+          <span class="patreon-notice" role="status"></span>`}
       </nav>
     </div>`;
+
+  const preview = footer.querySelector(".patreon-preview");
+  if (preview) {
+    const notice = footer.querySelector(".patreon-notice");
+    let dismiss;
+    preview.addEventListener("click", () => {
+      clearTimeout(dismiss);
+      notice.textContent = "Patreon coming soon";
+      dismiss = setTimeout(() => { notice.textContent = ""; }, 3000);
+    });
+  }
 
   const menu = header.querySelector(".hamburger");
   const navLinks = header.querySelectorAll("[data-section]");
@@ -147,7 +172,10 @@
       <button type="button" class="viewer-zoom">Zoom in</button>
     </div>
     <figure>
-      <div class="viewer-media" role="group" aria-label="Image"><img alt="" draggable="false"></div>
+      <div class="viewer-frame art-frame">
+        <div class="viewer-media" role="group" aria-label="Image"><img alt="" draggable="false"></div>
+        <button hidden type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
+      </div>
       <figcaption>
         <span aria-live="polite"></span>
         <a class="viewer-study" hidden>Read case study ↗</a>
@@ -162,6 +190,7 @@
   const next = viewer.querySelector(".next");
   const gifToggle = viewer.querySelector(".gif-toggle");
   const media = viewer.querySelector(".viewer-media");
+  const credit = viewer.querySelector(".ai-mark");
   const zoom = viewer.querySelector(".viewer-zoom");
   const study = viewer.querySelector(".viewer-study");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -278,6 +307,7 @@
     const item = items[index];
     setZoom(false);
     zoom.disabled = true;
+    credit.hidden = !item.parentElement.querySelector(":scope > .ai-mark");
     image.alt = item.querySelector("img")?.alt || "";
     gifToggle.hidden = !item.dataset.animated;
     if (gifToggle.hidden) image.src = item.href;
@@ -317,6 +347,75 @@
   enableSwipe(viewer, direction => {
     if (!media.classList.contains("enlarged") && items.length > 1) showImage(index + direction);
   });
+})();
+
+// One tooltip for the page, including freshly sorted cards and the modal viewer.
+(() => {
+  const tip = document.createElement("div");
+  tip.className = "ai-tooltip";
+  tip.id = "ai-tooltip";
+  tip.setAttribute("role", "tooltip");
+  tip.textContent = "This image was AI-generated.";
+  let active, pinned, leaveTimer;
+
+  function hide() {
+    clearTimeout(leaveTimer);
+    active?.removeAttribute("aria-describedby");
+    tip.remove();
+    active = null;
+    pinned = false;
+  }
+
+  function position() {
+    if (!active) return;
+    const box = active.getBoundingClientRect();
+    if (!box.width || box.bottom < 0 || box.top > innerHeight) return hide();
+    const left = Math.min(box.left + (box.width - tip.offsetWidth) / 2, innerWidth - tip.offsetWidth - 8);
+    tip.style.left = Math.max(8, left) + "px";
+    tip.style.top = (box.bottom + tip.offsetHeight + 12 < innerHeight
+      ? box.bottom + 6 : box.top - tip.offsetHeight - 6) + "px";
+  }
+
+  function show(button) {
+    clearTimeout(leaveTimer);
+    if (active === button) return;
+    hide();
+    active = button;
+    button.removeAttribute("title");
+    button.setAttribute("aria-describedby", tip.id);
+    (button.closest("dialog") || document.body).append(tip);
+    position();
+  }
+
+  document.addEventListener("pointerover", event => {
+    if (event.pointerType === "touch") return;
+    if (event.target === tip) clearTimeout(leaveTimer);
+    else if (event.target.matches(".ai-mark")) show(event.target);
+  });
+  document.addEventListener("pointerout", event => {
+    if (pinned || (event.target !== active && event.target !== tip)) return;
+    if (!active?.matches(":focus-visible")) leaveTimer = setTimeout(hide, 160);
+  });
+  document.addEventListener("focusin", event => {
+    if (event.target.matches(".ai-mark:focus-visible")) show(event.target);
+  });
+  document.addEventListener("focusout", event => {
+    if (event.target === active) hide();
+  });
+  document.addEventListener("click", event => {
+    const button = event.target.closest(".ai-mark");
+    if (!button || (active === button && pinned)) return hide();
+    show(button);
+    pinned = true;
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || !active) return;
+    event.preventDefault();
+    hide();
+  });
+  document.addEventListener("close", hide, true);
+  document.addEventListener("scroll", position, { passive: true, capture: true });
+  window.addEventListener("resize", position);
 })();
 
 function enableSwipe(element, move) {

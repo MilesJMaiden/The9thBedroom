@@ -160,6 +160,7 @@ function setupPlayback(root, { name, duration, advance, live, hoverAreas, progre
 
   const hero = document.querySelector(".hero");
   const stage = hero.querySelector(".hero-art");
+  const credit = hero.querySelector(".ai-mark");
   const controls = hero.querySelector(".slider-controls");
   const indicators = hero.querySelector(".indicators");
   const title = hero.querySelector(".feature a");
@@ -169,7 +170,17 @@ function setupPlayback(root, { name, duration, advance, live, hoverAreas, progre
   const count = controls.querySelector(".feature-count");
   const description = copy.querySelector("p");
   const selection = selectHomeMedia(homeGallery.groups, featuredStudies);
-  const slides = selection.slides.map(homeGallery.slideFor);
+  // Keep the studio's featured game first, including when JavaScript is off.
+  const spotlight = {
+    name: title.textContent,
+    href: title.getAttribute("href"),
+    categories: [category.textContent],
+    topic: topic.textContent,
+    caption: description.textContent,
+    aiGenerated: stage.querySelector("img").hasAttribute("data-ai"),
+    src: stage.querySelector("img").src
+  };
+  const slides = [spotlight, ...selection.slides.map(homeGallery.slideFor)];
   homeGallery.renderReel(selection.reel);
   let current = 0;
   let requested = 0;
@@ -201,13 +212,8 @@ function setupPlayback(root, { name, duration, advance, live, hoverAreas, progre
     description.textContent = project.caption;
   }
 
-  // Only request the chosen opening shot. The static cover is for no-script visits.
-  const cover = new Image();
-  cover.alt = "";
-  cover.fetchPriority = "high";
-  cover.src = slides[0].src;
-  stage.replaceChildren(cover);
-  updateCaption(0);
+  // The opening image and its caption are already in the document.
+  count.textContent = "01 / " + frameNumber(slides.length);
 
   const markers = slides.map((slide, index) => {
     const marker = document.createElement("button");
@@ -220,8 +226,10 @@ function setupPlayback(root, { name, duration, advance, live, hoverAreas, progre
 
   const playback = setupPlayback(hero, {
     name: "slideshow", duration: 9000, advance: () => select(current + 1, true),
-    live: copy, hoverAreas: [copy, controls], progress: indicators
+    live: copy, hoverAreas: [copy, controls, credit], progress: indicators
   });
+
+  credit.addEventListener("click", playback.pause);
 
   function select(position, automatic = false) {
     const index = (position + slides.length) % slides.length;
@@ -233,6 +241,7 @@ function setupPlayback(root, { name, duration, advance, live, hoverAreas, progre
     const incoming = new Image();
     pending = incoming;
     incoming.alt = "";
+    incoming.toggleAttribute("data-ai", !!slides[index].aiGenerated);
     incoming.decoding = "async";
 
     // Commit the image, link, metadata and marker together. A slow request can be superseded.
@@ -282,6 +291,39 @@ function setupPlayback(root, { name, duration, advance, live, hoverAreas, progre
     if (event.key === "ArrowLeft") select(requested - 1);
   });
   enableSwipe(hero, direction => select(requested + direction));
+})();
+
+// A single press also works with touch and keyboard. Only offer the rescue if both illustrations load.
+(() => {
+  const game = document.querySelector(".game-spotlight");
+  if (!game) return;
+  const action = game.querySelector(".rescue-action");
+  const label = action.querySelector("span");
+  const initialLabel = label.textContent;
+  const progress = action.querySelector(".rescue-progress");
+  const images = [...game.querySelectorAll(".rescue-scene img")];
+  function enableRescue() {
+    action.hidden = !images.every(image => image.complete && image.naturalWidth);
+  }
+  images.forEach(image => image.addEventListener("load", enableRescue, { once: true }));
+  enableRescue();
+
+  action.addEventListener("click", async () => {
+    if (action.hasAttribute("aria-disabled")) return;
+    if (game.classList.contains("revived")) {
+      game.classList.remove("revived");
+      label.textContent = initialLabel;
+      return;
+    }
+    if (!motion.matches && progress.animate) {
+      action.setAttribute("aria-disabled", "true");
+      label.textContent = "Reviving…";
+      await progress.animate({ strokeDashoffset: [1, 0] }, 850).finished;
+      action.removeAttribute("aria-disabled");
+    }
+    game.classList.add("revived");
+    label.textContent = "Reset scene";
+  });
 })();
 
 // The strip itself scrolls, so touch and trackpad gestures keep their native momentum.

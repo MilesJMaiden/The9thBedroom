@@ -2,9 +2,18 @@
 // Keep the numbered articles in publication order, newest first.
 const catalogue = [
   {
+    file: "13_PERSONAL_stellaHeroes",
+    name: "Designing Stella Heroes for VR and desktop",
+    image: "preview/stella-heroes-revived.webp",
+    aiGenerated: true,
+    topic: "Godot · Player input",
+    description: "How I compare six desktop actions with simulated VR inputs in C#, and what a lost controller signal could mean for a rescue."
+  },
+  {
     file: "12_PROFESSIONAL_industrialDigitalTwin",
     name: "Industrial Digital Twin",
     image: "digital-twin-placeholder.svg",
+    aiGenerated: true,
     topic: "Unity · Simulation",
     description: "Walk through a site in 360°, inspect a pump with simulated readings and try out new equipment layouts in 3D."
   },
@@ -196,46 +205,6 @@ const catalogue = [
   };
 });
 
-function selectFeaturedStudies(articles) {
-  const key = "9thBedroom.featuredStudies";
-  let previous = [];
-  try {
-    previous = (sessionStorage.getItem(key) || "").split(",");
-  } catch { /* Rotation also works when storage is disabled. */ }
-
-  const pick = list => list[Math.floor(Math.random() * list.length)];
-  const used = new Set();
-  function choose(category) {
-    const candidates = articles.filter(entry => entry.categories.includes(category) && !used.has(entry.file));
-    if (!candidates.length) return;
-    const fresh = candidates.filter(entry => !previous.includes(entry.file));
-    const entry = pick(fresh.length ? fresh : candidates);
-    used.add(entry.file);
-    // Label the slot on the homepage, preserving all tags in the catalogue.
-    const card = { ...entry, categories: [category] };
-    if (entry.homeCovers) {
-      const covers = entry.homeCovers.filter(image => !previous.includes(image));
-      card.image = pick(covers.length ? covers : entry.homeCovers);
-    }
-    return card;
-  }
-
-  // Reserve the smallest pool first so BeatBox VR can't be taken by Academic.
-  const personal = choose("Personal");
-  const cards = [choose("Professional"), choose("Academic")].filter(Boolean);
-  if (Math.random() < 0.5) cards.reverse();
-  if (personal) {
-    const slots = Array.from({ length: cards.length + 1 }, (_, i) => i);
-    const alternate = slots.filter(i => previous[i] !== personal.file);
-    cards.splice(pick(alternate.length ? alternate : slots), 0, personal);
-  }
-
-  try {
-    sessionStorage.setItem(key, [...cards.map(card => card.file), ...cards.map(card => card.image)].join(","));
-  } catch { /* No previous selection will be available on the next load. */ }
-  return cards;
-}
-
 const featuredStudies = (() => {
   if (document.body.dataset.page === "gallery") return;
   const home = document.body.dataset.page === "home";
@@ -262,11 +231,18 @@ const featuredStudies = (() => {
         ${!home && entry.resources ? `<span class="card-resources">${entry.resources.join(" · ")}</span>` : ""}
       </div>
       <span class="btn card-action">Read More</span>`;
-    return element;
+    if (!entry.aiGenerated) return element;
+
+    // Keep the disclosure outside the full-card link.
+    const frame = document.createElement("div");
+    frame.className = "art-frame";
+    frame.append(element);
+    frame.insertAdjacentHTML("beforeend", '<button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>');
+    return frame;
   }
 
   if (home) {
-    const featured = selectFeaturedStudies(articles);
+    const featured = articles.slice(0, 3);
     document.querySelector("#featured-studies").append(...featured.map(card));
     return featured;
   }

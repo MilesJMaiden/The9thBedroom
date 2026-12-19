@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="../images/logo.svg">
+  <title>Designing Stella Heroes for VR and desktop | 9TH BEDROOM</title>
+  <meta name="description" content="Compare six mouse and keyboard actions with simulated VR gestures in Stella Heroes. A look at my C# tests, Godot’s OpenXR setup and the design of a co-op rescue.">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../article.css">
+  <link rel="stylesheet" href="stella-heroes.css">
+  <link rel="stylesheet" href="relay-07.css">
+  <script defer src="../js/site.js"></script>
+  <script defer src="../js/blogpost.js"></script>
+  <script defer src="../js/relay-07.js"></script>
+</head>
+<body class="blog-post-page" data-page="studies">
+  <header class="site-header"><a href="../index.html">9TH BEDROOM</a></header>
+  <main id="main">
+    <article id="top" class="post-container">
+      <section class="blog-post-hero post-section band">
+        <div class="post-kicker"><span class="category personal">Personal</span> Godot · Player input</div>
+        <h1 class="post-title">Designing <em>Stella Heroes</em> for VR and desktop</h1>
+        <p class="post-subtitle">
+          You’re pulling a teammate to safety when your headset loses track of your controller.
+          How can the game tell whether you let go?
+        </p>
+        <div class="post-actions">
+          <a class="btn" href="#input">Compare inputs ↓</a>
+          <a class="btn" href="#relay-07">Relay 07 map ↓</a>
+          <a class="btn" href="../projects/stella-heroes.html">Explore the game ↗</a>
+        </div>
+        <figure class="art-frame">
+          <a href="../images/preview/stella-heroes-revived.webp" data-lightbox data-title="Stella Heroes · Holding on · Concept art">
+            <img src="../images/preview/stella-heroes-revived.webp" width="1672" height="941" fetchpriority="high" alt="Through a helmet visor, you see an orange-suited pilot clasp your glove as the lights on your forearm turn green.">
+            <span>Concept art ↗</span>
+          </a>
+          <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
+          <figcaption>I’m using AI-generated concept art to illustrate the mechanics. I plan to replace it with original artwork.</figcaption>
+        </figure>
+        <div class="meta-grid">
+          <div class="meta-tile">
+            <p class="k">Author</p>
+            <p class="v">Joshua J. Davies</p>
+          </div>
+          <div class="meta-tile">
+            <p class="k">Engine</p>
+            <p class="v">Godot 4.7.2 · C#</p>
+          </div>
+          <div class="meta-tile">
+            <p class="k">Headset target</p>
+            <p class="v">Steam Frame · OpenXR</p>
+          </div>
+          <div class="meta-tile">
+            <p class="k">Stage</p>
+            <p class="v">Early development</p>
+          </div>
+        </div>
+        <nav class="post-toc" aria-label="In this article">
+          <a href="#input">The input tests</a>
+          <a href="#rescue">The rescue</a>
+          <a href="#tracking">Tracking loss</a>
+          <a href="#extraction">The last reset</a>
+          <a href="#loot">Who keeps the loot?</a>
+          <a href="#playtest">Playtest plan</a>
+          <a href="#relay-07">Relay 07 mission map</a>
+        </nav>
+      </section>
+
+      <section class="post-section" id="input">
+        <h2>Six actions, two sets of controls</h2>
+        <p>
+          Stella Heroes is a VR-first extraction game I’m building in Godot. To revive a teammate in
+          VR, I want you to reach down and hold their hand. With a mouse and keyboard, you’d aim
+          at them and hold the revive control.
+        </p>
+        <p>
+          My C# test simulates both sets of controls and compares the commands in order,
+          without starting Godot. <strong>Choose an action</strong> to see the two inputs
+          and the command they share.
+        </p>
+        <fieldset class="input-test">
+          <legend class="sr-only">Compare desktop and simulated VR inputs</legend>
+          <div class="action-picker">
+            <label>
+              <input type="radio" name="action" value="move" aria-describedby="pair-move">
+              Move
+            </label>
+            <div class="action-pair" id="pair-move">
+              <p><strong>Desktop</strong> Press right and back together.</p>
+              <p><strong>Simulated VR</strong> Push the thumbstick back and right.</p>
+              <p><strong>Shared command</strong> <code>Move(1, -1)</code></p>
+            </div>
+            <label>
+              <input type="radio" name="action" value="terminal" aria-describedby="pair-terminal">
+              Terminal
+            </label>
+            <div class="action-pair" id="pair-terminal">
+              <p><strong>Desktop</strong> Start holding the mouse button over the terminal.</p>
+              <p><strong>Simulated VR</strong> Make first contact with the terminal.</p>
+              <p><strong>Shared command</strong> <code>Interact(<span>"terminal-1", Start)</span></code></p>
+            </div>
+            <label>
+              <input type="radio" name="action" value="slot" aria-describedby="pair-slot">
+              Slot 9
+            </label>
+            <div class="action-pair" id="pair-slot">
+              <p><strong>Desktop</strong> Press the 9 key.</p>
+              <p><strong>Simulated VR</strong> Select slot 9 with a grip.</p>
+              <p><strong>Shared command</strong> <code>InventorySlot(9)</code></p>
+            </div>
+            <label>
+              <input type="radio" name="action" value="socket" aria-describedby="pair-socket">
+              Place item
+            </label>
+            <div class="action-pair" id="pair-socket">
+              <p><strong>Desktop</strong> Choose a socket for the item.</p>
+              <p><strong>Simulated VR</strong> Drag the item into the socket.</p>
+              <p><strong>Shared command</strong> <code>InventorySocket(<span>"item-2", "socket-3", Complete)</span></code></p>
+            </div>
+            <label>
+              <input type="radio" name="action" value="revive" aria-describedby="pair-revive" checked>
+              Revive
+            </label>
+            <div class="action-pair" id="pair-revive">
+              <p><strong>Desktop</strong> Keep holding the revive control.</p>
+              <p><strong>Simulated VR</strong> Keep your hand against your teammate’s.</p>
+              <p><strong>Shared command</strong> <code>Revive(<span>"teammate-2", Update)</span></code></p>
+            </div>
+            <label>
+              <input type="radio" name="action" value="pause" aria-describedby="pair-pause">
+              Pause
+            </label>
+            <div class="action-pair" id="pair-pause">
+              <p><strong>Desktop</strong> Press Escape.</p>
+              <p><strong>Simulated VR</strong> Press the controller’s menu button.</p>
+              <p><strong>Shared command</strong> <code>Ui("pause", Complete)</code></p>
+            </div>
+          </div>
+        </fieldset>
+        <p>
+          <strong>All six pairs matched.</strong> I’ve shortened the C# calls above for readability.
+          In the rescue example, <code>Update</code> means the player is still trying to help.
+          The computer hosting the mission will decide whether they’ve held on long enough.
+        </p>
+        <details class="test-source">
+          <summary>See the C# behind the comparison</summary>
+          <figure class="code-sample">
+            <figcaption><strong>C#</strong> Rescue pair and final checks from InputCommandParityTests.cs</figcaption>
+            <pre tabindex="0"><code>desktop.Submit(
+  DesktopFixture.HoldRevive(
+    "teammate-2",
+    PlayerActionPhase.Update));
+
+xr.Submit(
+  MockXrFixture.HandHoldRevive(
+    "teammate-2",
+    PlayerActionPhase.Update));
+
+// After all six pairs
+Assert.AreEqual(
+  6, desktop.Commands.Count);
+CollectionAssert.AreEqual(
+  desktop.Commands,
+  xr.Commands);</code></pre>
+          </figure>
+          <p>
+            Two more tests passed. One checks that the item and destination socket keep their IDs
+            through <code>Start</code>, <code>Update</code>, <code>Cancel</code> and <code>Complete</code>.
+            The other checks that the code rejects invalid inputs, such as an empty revive target
+            or a slot outside the range of 1 to 9.
+          </p>
+        </details>
+      </section>
+
+      <section class="post-section illustrated" id="rescue">
+        <div>
+          <h2>When does a rescue start?</h2>
+          <p>
+            Look at the gap between the two gloves. I want the line from your wrist to help you
+            find your teammate’s hand in the dark. You can see who you’re reaching for, but you
+            haven’t made contact yet.
+          </p>
+          <p>
+            In the design, contact starts the revive. Pulling away early interrupts it.
+            The test picks up partway through that hold, with a teammate already selected.
+            I still need to detect the moment the gloves touch in Godot and send
+            <code>Cancel</code> if they separate too soon.
+          </p>
+        </div>
+        <figure class="art-frame">
+          <a href="../images/preview/stella-heroes-revive.webp" data-lightbox data-title="Stella Heroes · Before contact · Concept art">
+            <img src="../images/preview/stella-heroes-revive.webp" width="1672" height="941" loading="lazy" alt="A targeting line runs from the map on your forearm to a downed pilot’s outstretched glove. A small gap separates your hands.">
+            <span>Concept art ↗</span>
+          </a>
+          <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
+        </figure>
+      </section>
+
+      <section class="post-section" id="tracking">
+        <h2>When tracking drops out</h2>
+        <p>
+          Two entries in my OpenXR action map for Steam Frame have very similar names.
+          The <code>grip_pose</code> gives the position and orientation of the controller in your hand.
+          The <code>grip</code> value measures how hard you’re squeezing it.
+        </p>
+        <p>
+          To read the grip, trigger, thumbstick and buttons, my C# code checks that OpenXR
+          is running and the controller is in the scene with tracking data. If any check fails,
+          <code>TryCapture</code> returns <code>false</code> and I get no fresh input.
+        </p>
+        <aside class="callout">
+          <p>
+            <strong>Did you let go?</strong> I can’t tell from a missing reading. Cancelling at the
+            first gap could cost you a rescue. Reusing the last reading could let you finish one
+            after you’ve walked away.
+          </p>
+        </aside>
+        <p>
+          I’m optimising for Steam Frame. My Godot test scene uses the headset camera when
+          OpenXR is ready and falls back to a desktop camera otherwise. The offline checks for
+          my Linux ARM64 export test that fallback and load the C++ extension under emulation.
+          I still need to try the rescue on the headset.
+        </p>
+      </section>
+
+      <section class="post-section illustrated" id="extraction">
+        <div>
+          <h2>Two players, one reset left</h2>
+          <p>
+            In Stella Heroes, one survivor can start the extraction countdown. When it hits zero,
+            everyone alive inside the zone gets out. Now imagine we’re both at the terminal
+            and our teammate is still on the bridge.
+          </p>
+          <p>
+            We both hit reset to buy them time. Both presses are valid, but the crew has
+            one reset left. The host needs to check we’re alive and inside the zone,
+            spend that reset once and restart the full countdown. Enemies keep attacking.
+          </p>
+          <p>
+            If we both go back for our teammate, the empty zone cancels extraction. We’ll need
+            to start a fresh countdown when we return. We won’t get that reset back.
+          </p>
+        </div>
+        <figure class="art-frame">
+          <a href="../images/preview/stella-heroes-terminal.webp" data-lightbox data-title="Stella Heroes · The last reset · Concept art">
+            <img src="../images/preview/stella-heroes-terminal.webp" width="1672" height="941" loading="lazy" alt="A gloved finger hovers over the glowing extraction button as a crewmate runs across a burning bridge.">
+            <span>Concept art ↗</span>
+          </a>
+          <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
+        </figure>
+      </section>
+
+      <section class="post-section illustrated" id="loot">
+        <div>
+          <h2>Who keeps the weapon?</h2>
+          <p>
+            The socket test records which item went where. Ownership is a separate question.
+            Say I find a weapon and die on the way out. While I watch on CCTV, you pick it up
+            and carry the sample I left behind to a resurrection room to bring me back.
+          </p>
+          <p>
+            Under the rules I’m designing, whoever carries that weapon through extraction
+            keeps it. If you get out with it, it goes into your collection, even if I make it back too.
+          </p>
+          <p>
+            If I miss the exit, the mission can still succeed. I keep the experience I earned,
+            but lose my new loot and take a smaller completion bonus and currency payout.
+            My own equipment stays mine. Any consumables I used are gone.
+          </p>
+        </div>
+        <figure class="art-frame">
+          <a href="../images/preview/stella-heroes-quarters.webp" data-lightbox data-title="Stella Heroes · Back in quarters · Concept art">
+            <img src="../images/preview/stella-heroes-quarters.webp" width="1672" height="941" loading="lazy" alt="A helmet, red scarf and wrist unit sit on the workbench beside a bunk in the crew quarters.">
+            <span>Concept art ↗</span>
+          </a>
+          <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
+        </figure>
+      </section>
+
+      <section class="post-section" id="playtest">
+        <h2>What I want to try with two players</h2>
+        <p>
+          I’d put one player in a headset and the other at a keyboard, then swap roles.
+          I’d run the same rescue twice, once with a deliberate release and once with a brief
+          gap in tracking. I’d ask each player to tell me the instant they thought the rescue stopped.
+        </p>
+        <p>
+          Then I’d have them leave the extraction zone together. On the walk back, I’d ask
+          how much time they expect to see on the clock. If they expect it to pick up where
+          it left off, I’d change the terminal’s feedback before touching the timer.
+        </p>
+        <a class="btn" href="../projects/stella-heroes.html#extraction">Try the extraction terminal ↗</a>
+      </section>
+
+      <section class="post-section" id="relay-07" aria-labelledby="relay-title">
+        <div class="relay-strip">
+          <span><b aria-hidden="true">✦</b> Stella Heroes &nbsp;/&nbsp; Mission design</span>
+          <span>Concept &nbsp;·&nbsp; In review</span>
+        </div>
+        <div class="relay-intro">
+          <h2 id="relay-title">Relay <span>07</span></h2>
+          <p>
+            Restore the uplink and get back to the pad under fire. Take the direct route or
+            risk a detour through the service bay for a clearer radio signal and extra loot.
+          </p>
+        </div>
+
+        <div class="relay-layout">
+          <div class="relay-map" role="radiogroup" aria-label="Explore Relay 07" aria-describedby="relay-help">
+            <div class="relay-legend">
+              <span>Required route</span>
+              <span>Optional detour</span>
+              <span>Co-op only</span>
+              <span id="relay-help">Select a location</span>
+            </div>
+            <div class="relay-plot art-frame">
+              <svg class="relay-paths" aria-hidden="true" viewBox="0 0 754 462" preserveAspectRatio="none" fill="none">
+                <defs>
+                  <path id="relay-main" d="M115 255H629"/>
+                  <path id="relay-detour" d="M115 255V80H629V255"/>
+                  <path id="relay-branch" d="M356 255V410"/>
+                  <g id="relay-corridors">
+                    <use href="#relay-detour"/>
+                    <use href="#relay-branch"/>
+                    <use href="#relay-main"/>
+                  </g>
+                </defs>
+                <use href="#relay-corridors" stroke="#294253" stroke-width="36" stroke-linejoin="round"/>
+                <use href="#relay-corridors" stroke="#172b3a" stroke-width="32" stroke-linejoin="round"/>
+                <use href="#relay-main" stroke="var(--aqua)" stroke-width="4"/>
+                <use class="relay-dashes" href="#relay-detour" stroke="var(--gold)" stroke-width="3" stroke-dasharray="10 7"/>
+                <use class="relay-dots" href="#relay-branch" stroke="var(--ice)" stroke-width="3" stroke-dasharray="3 7"/>
+              </svg>
+
+              <label class="relay-room relay-pad">
+                <input class="sr-only" type="radio" name="relay-room" value="pad" aria-describedby="pad-note" checked>
+                <small>Start / Return</small>
+                <svg aria-hidden="true" viewBox="0 0 64 64">
+                  <circle cx="32" cy="32" r="29" stroke-dasharray="39.5 6" stroke-dashoffset="-3"/>
+                  <path d="m19 35 13-15 13 15m-25 8h24"/>
+                </svg>
+                <strong>Landing pad</strong>
+                <span>Timed extraction</span>
+              </label>
+              <label class="relay-room relay-junction">
+                <input class="sr-only" type="radio" name="relay-room" value="junction" aria-describedby="junction-note">
+                <strong>Junction</strong>
+                <span>Solid cover</span>
+              </label>
+              <label class="relay-room relay-hall">
+                <input class="sr-only" type="radio" name="relay-room" value="hall" aria-describedby="hall-note">
+                <small>Required</small>
+                <svg aria-hidden="true" viewBox="0 0 64 64">
+                  <path d="M11 10q21-15 42 0M20 17q12-9 24 0M22 60l10-31 10 31M16 60h32"/>
+                  <circle cx="32" cy="29" r="5" fill="currentColor" stroke="none"/>
+                </svg>
+                <strong>Relay hall</strong>
+                <span>Restore uplink</span>
+              </label>
+              <div class="relay-bay">
+                <small>Optional · Service bay</small>
+                <label class="relay-switch">
+                  <input class="sr-only" type="radio" name="relay-room" value="radio" aria-describedby="radio-note">
+                  <svg aria-hidden="true" viewBox="0 0 48 36">
+                    <path d="M8 5q-10 13 0 26m7-21q-6 8 0 16M40 5q10 13 0 26m-7-21q6 8 0 16"/>
+                    <circle cx="24" cy="18" r="4.5" fill="currentColor" stroke="none"/>
+                  </svg>
+                  <span>Radio switch</span>
+                </label>
+                <label class="relay-locker">
+                  <input class="sr-only" type="radio" name="relay-room" value="locker" aria-describedby="locker-note">
+                  <svg aria-hidden="true" viewBox="0 0 48 36">
+                    <path d="M4 15v13q0 4 4 4h32q4 0 4-4V15Z"/>
+                    <path class="relay-lid" d="M4 15V8q0-4 4-4h32q4 0 4 4v7M20 15v7h8v-7"/>
+                  </svg>
+                  <span>Gold locker</span>
+                </label>
+              </div>
+              <label class="relay-room relay-sample">
+                <input class="sr-only" type="radio" name="relay-room" value="sample" aria-describedby="sample-note">
+                <small>Co-op · Sample station</small>
+                <span>Resurrection room</span>
+              </label>
+              <label class="relay-room relay-cctv">
+                <input class="sr-only" type="radio" name="relay-room" value="cctv" aria-describedby="cctv-note">
+                <small>CCTV room</small>
+                <span>Separate space</span>
+              </label>
+              <small class="relay-scale">Plan · Not to scale</small>
+              <button type="button" class="ai-mark" aria-label="AI-generated map illustration" title="This image was AI-generated.">AI</button>
+            </div>
+            <div class="relay-notes">
+              <p id="pad-note">If the last living player leaves the pad, extraction stops. Return and use the terminal to start a full countdown again.</p>
+              <p id="junction-note">Take cover at the junction when the Sentry lines up a shot. Push on to the relay hall or head south to bring a teammate back.</p>
+              <p id="hall-note">Restore the uplink here. The crew can head straight back through the junction or take the longer route through the service bay.</p>
+              <p id="radio-note">Use the radio switch to cut the static on the crew’s channel. The uplink works even if you skip the service bay.</p>
+              <p id="locker-note">The gold locker is off the main route. Use the card at the latch, then pick up the gold. Any crew member can collect it.</p>
+              <p id="sample-note">In co-op, carry a fallen teammate’s sample here to bring them back. A solo player can finish the mission without visiting this room.</p>
+              <p id="cctv-note">After death, follow the surviving crew on CCTV while they recover your sample. This room sits outside the playable route.</p>
+            </div>
+          </div>
+
+          <div class="relay-keys">
+            <h3 id="key-question">What should the keycard do?</h3>
+            <p>Try each rule. Your choice stays on this page.</p>
+            <div class="relay-options" role="radiogroup" aria-labelledby="key-question">
+              <label>
+                <input type="radio" name="relay-key" value="charged" aria-describedby="key-charged" checked>
+                A <strong>Charged locker key</strong> <small>Suggested</small>
+              </label>
+              <div class="relay-rule" id="key-charged">
+                <h4>Spend a charge to open the locker</h4>
+                <p>Equip the card and use it at the latch. Opening the locker costs one charge. Someone still has to pick up the gold.</p>
+                <p>If two players try together, the host opens the locker and deducts a charge from one card in the same step. The crew gets the gold once.</p>
+              </div>
+              <label>
+                <input type="radio" name="relay-key" value="reusable" aria-describedby="key-reusable">
+                B <strong>Reusable locker key</strong>
+              </label>
+              <div class="relay-rule" id="key-reusable">
+                <h4>Keep the key after opening the locker</h4>
+                <p>Use the equipped card at the latch. The locker opens without spending a charge, so you can use the card again.</p>
+                <p>You still have to carry the key into the bay and pick up the gold. Using the key twice won’t refill the locker.</p>
+              </div>
+              <label>
+                <input type="radio" name="relay-key" value="bypass" aria-describedby="key-bypass">
+                C <strong>Charged radio bypass</strong>
+              </label>
+              <div class="relay-rule" id="key-bypass">
+                <h4>Spend a charge to clear the radio</h4>
+                <p>Use a charge to bypass the service bay’s radio switch. The crew can hear each other clearly on the direct route home.</p>
+                <p>The card leaves the gold locker untouched. You’ll have to decide whether the extra loot is worth the detour.</p>
+              </div>
+            </div>
+            <div class="relay-trial" hidden>
+              <button type="button" class="btn">Open locker</button>
+              <span role="status" aria-atomic="true">Card equipped</span>
+            </div>
+            <p class="relay-guarantee"><strong>Always possible</strong> Restore the uplink and extract solo with a full bag and no keycard.</p>
+          </div>
+        </div>
+
+        <div class="relay-steps">
+          <div>
+            <h3>01 &nbsp; / &nbsp; Approach</h3>
+            <p>The Scout marks a visible Sentry’s last position. A warning before it fires gives the crew time to find cover. The same rifle works in VR and on desktop.</p>
+          </div>
+          <div>
+            <h3>02 &nbsp; / &nbsp; Equip</h3>
+            <p>In VR, grip the card and release it into the utility socket. On desktop, select the card and aim at the socket to equip it. Both views show remaining charges.</p>
+          </div>
+          <div>
+            <h3>03 &nbsp; / &nbsp; Extract</h3>
+            <p>The crew shares the gold. If you find a spare card and die, you drop it. Whoever carries it through extraction keeps it.</p>
+          </div>
+        </div>
+        <div class="relay-strip relay-foot">
+          <span>Standalone Steam Frame &nbsp; / &nbsp; Streamed VR &nbsp; / &nbsp; Desktop FPS</span>
+          <span>Interactive preview</span>
+        </div>
+      </section>
+
+      <nav class="post-nav" aria-label="Case study navigation">
+        <a href="#top">Back to top</a>
+        <a class="related-study" href="6_ACADEMIC_beatboxVR.html"><span>Related</span> BeatBox VR</a>
+        <a class="btn" href="../case-studies.html">Back to case studies</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="site-footer"></footer>
+</body>
+</html>

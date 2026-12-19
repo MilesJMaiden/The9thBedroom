@@ -4,14 +4,97 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="images/logo.svg">
-  <title>Case Studies | 9TH BEDROOM</title>
-  <link rel="canonical" href="case-studies.html">
-  <script>
-    location.replace("case-studies.html" + location.search + location.hash);
-  </script>
-  <noscript><meta http-equiv="refresh" content="0;url=case-studies.html"></noscript>
+  <title>Projects | 9TH BEDROOM</title>
+  <meta name="description" content="Explore games from 9TH BEDROOM, starting with Stella Heroes, a VR-first sci-fi extraction game for one to five players, in development with OpenXR.">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="js/site.js"></script>
 </head>
-<body>
-  <a href="case-studies.html">Browse case studies</a>
+<body data-page="projects">
+  <header class="site-header"><a href="index.html">9TH BEDROOM</a></header>
+  <main id="main" class="directory-page">
+    <section class="container listing" id="projects">
+      <div class="section-heading">
+        <h1>Projects</h1>
+      </div>
+      <div class="post-list">
+        <article class="game-spotlight" aria-labelledby="stella-heroes">
+          <div class="game-intro">
+            <div class="feature-meta">
+              <span class="feature-category">In development</span>
+              <span class="feature-topic">Sci-fi extraction</span>
+            </div>
+            <h2 id="stella-heroes">Stella Heroes</h2>
+            <ul class="game-facts" aria-label="Game details">
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14q3 0 3.4 3l.6 8q0 3-3.5 3h-2q-2 0-3.5-2l-1-1q-1-1-2 0l-1 1q-1.5 2-3.5 2h-2Q1 19 1 16l.6-8Q2 5 5 5Z"/><path d="M6 10h2m8 0h2"/></svg>
+                VR-first
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M16 3.5a4 4 0 0 1 0 7.2M18 14q4 1 4 5v2"/></svg>
+                1–5 players
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>
+                OpenXR
+              </li>
+            </ul>
+            <p class="game-story">Grab the loot, revive your crew and fight your way to extraction. I’m optimising Stella Heroes for Steam Frame, with mouse and keyboard support too.</p>
+            <div class="game-links">
+              <a class="btn studio-project" href="projects/stella-heroes.html">Explore the game <span aria-hidden="true">↗</span></a>
+              <a class="btn" href="blogPost/13_PERSONAL_stellaHeroes.html">Dev notes</a>
+            </div>
+          </div>
+          <div class="project-scenes" role="group" aria-label="Stella Heroes concept art">
+            <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
+            <div class="scene-thumb">
+              <label>
+                <input class="sr-only" type="radio" name="stella-scene" aria-label="Launch bay" checked>
+                <img src="images/preview/stella-heroes-launch.webp" alt="">
+              </label>
+              <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
+            </div>
+            <a href="images/preview/stella-heroes-launch.webp" data-lightbox="stella" data-title="Stella Heroes · Launch bay · Concept art">
+              <img src="images/preview/stella-heroes-launch.webp" width="1672" height="941" alt="Three helmeted pilots in violet, ivory and orange walk towards their launch pods." fetchpriority="high">
+              <span>Launch bay</span>
+            </a>
+            <div class="scene-thumb">
+              <label>
+                <input class="sr-only" type="radio" name="stella-scene" aria-label="The rescue">
+                <img src="images/preview/stella-heroes-revive.webp" alt="">
+              </label>
+              <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
+            </div>
+            <a href="images/preview/stella-heroes-revive.webp" data-lightbox="stella" data-title="Stella Heroes · The rescue · Concept art">
+              <img src="images/preview/stella-heroes-revive.webp" width="1672" height="941" alt="Through your visor, a targeting line connects your wrist display to a downed pilot’s outstretched hand.">
+              <span>The rescue</span>
+            </a>
+            <div class="scene-thumb">
+              <label>
+                <input class="sr-only" type="radio" name="stella-scene" aria-label="Extraction">
+                <img src="images/preview/stella-heroes-extraction.webp" alt="">
+              </label>
+              <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
+            </div>
+            <a href="images/preview/stella-heroes-extraction.webp" data-lightbox="stella" data-title="Stella Heroes · Extraction · Concept art">
+              <img src="images/preview/stella-heroes-extraction.webp" width="1672" height="941" alt="One pilot reaches out from the extraction pad as another races across a burning bridge.">
+              <span>Extraction</span>
+            </a>
+            <div class="scene-thumb">
+              <label>
+                <input class="sr-only" type="radio" name="stella-scene" aria-label="Crew quarters">
+                <img src="images/preview/stella-heroes-quarters.webp" alt="">
+              </label>
+              <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
+            </div>
+            <a href="images/preview/stella-heroes-quarters.webp" data-lightbox="stella" data-title="Stella Heroes · Crew quarters · Concept art">
+              <img src="images/preview/stella-heroes-quarters.webp" width="1672" height="941" alt="An orange helmet, red scarf and wrist computer rest on the workbench beside a bunk.">
+              <span>Crew quarters</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"></footer>
 </body>
 </html>
