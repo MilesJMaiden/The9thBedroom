@@ -307,14 +307,27 @@ CollectionAssert.AreEqual(
         </div>
 
         <div class="relay-layout">
-          <div class="relay-map" role="radiogroup" aria-label="Explore Relay 07" aria-describedby="relay-help">
+          <div class="relay-map">
+            <div class="relay-run" role="group" aria-label="Mission walkthrough" hidden>
+              <div class="run-message" role="status" aria-atomic="true">
+                <strong>Mission preview</strong>
+                <span>Get past the Sentry and restore the uplink.</span>
+              </div>
+              <div class="run-controls">
+                <button type="button" class="btn run-next">Start run</button>
+                <button type="button" class="btn run-option" hidden></button>
+                <button type="button" class="run-reset" aria-label="Reset mission" title="Reset mission" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+                </button>
+              </div>
+            </div>
             <div class="relay-legend">
               <span>Required route</span>
               <span>Optional detour</span>
               <span>Co-op only</span>
               <span id="relay-help">Select a location</span>
             </div>
-            <div class="relay-plot art-frame">
+            <div class="relay-plot art-frame" role="radiogroup" aria-label="Explore Relay 07" aria-describedby="relay-help">
               <svg class="relay-paths" aria-hidden="true" viewBox="0 0 754 462" preserveAspectRatio="none" fill="none">
                 <defs>
                   <path id="relay-main" d="M115 255H629"/>
@@ -331,7 +344,20 @@ CollectionAssert.AreEqual(
                 <use href="#relay-main" stroke="var(--aqua)" stroke-width="4"/>
                 <use class="relay-dashes" href="#relay-detour" stroke="var(--gold)" stroke-width="3" stroke-dasharray="10 7"/>
                 <use class="relay-dots" href="#relay-branch" stroke="var(--ice)" stroke-width="3" stroke-dasharray="3 7"/>
+                <use class="relay-flow" href="#relay-main" stroke="#e5fff9" stroke-width="6" stroke-dasharray="24 490"/>
+                <g class="sentry-sight">
+                  <path d="M513 254H357" stroke="#ff7759" stroke-width="5" stroke-dasharray="9 5"/>
+                  <path d="M514 255H420" stroke="#ffbf89" stroke-width="9" class="sentry-shot"/>
+                </g>
               </svg>
+              <div class="relay-pilot" aria-hidden="true" hidden>
+                <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M7 20V17a11 11 0 0 1 22 0v6l-7 7h-8l-7-7z" fill="#143c43"/>
+                  <path d="M8 15q10-3 20 0l-3 6-7 2-7-2z" fill="currentColor"/>
+                  <path d="M4 17v6m28-6v6M17 5h2"/>
+                </svg>
+              </div>
+              <div class="relay-reticle" aria-hidden="true"></div>
 
               <label class="relay-room relay-pad">
                 <input class="sr-only" type="radio" name="relay-room" value="pad" aria-describedby="pad-note" checked>
@@ -342,6 +368,7 @@ CollectionAssert.AreEqual(
                 </svg>
                 <strong>Landing pad</strong>
                 <span>Timed extraction</span>
+                <span class="relay-clock" hidden></span>
               </label>
               <label class="relay-room relay-junction">
                 <input class="sr-only" type="radio" name="relay-room" value="junction" aria-describedby="junction-note">
@@ -352,7 +379,8 @@ CollectionAssert.AreEqual(
                 <input class="sr-only" type="radio" name="relay-room" value="hall" aria-describedby="hall-note">
                 <small>Required</small>
                 <svg aria-hidden="true" viewBox="0 0 64 64">
-                  <path d="M11 10q21-15 42 0M20 17q12-9 24 0M22 60l10-31 10 31M16 60h32"/>
+                  <path d="M11 10q21-15 42 0M20 17q12-9 24 0"/>
+                  <path d="M22 60l10-31 10 31M16 60h32"/>
                   <circle cx="32" cy="29" r="5" fill="currentColor" stroke="none"/>
                 </svg>
                 <strong>Relay hall</strong>
@@ -390,12 +418,17 @@ CollectionAssert.AreEqual(
               <small class="relay-scale">Plan · Not to scale</small>
               <button type="button" class="ai-mark" aria-label="AI-generated map illustration" title="This image was AI-generated.">AI</button>
             </div>
+            <div class="relay-hud" hidden>
+              <span class="uplink-meter"><i></i>Uplink <b>Offline</b></span>
+              <span class="signal-meter"><i></i>Radio <b>Static</b></span>
+              <span class="gold-meter"><i></i>Team gold <b>Empty</b></span>
+            </div>
             <div class="relay-notes">
               <p id="pad-note">If the last living player leaves the pad, extraction stops. Return and use the terminal to start a full countdown again.</p>
               <p id="junction-note">Take cover at the junction when the Sentry lines up a shot. Push on to the relay hall or head south to bring a teammate back.</p>
               <p id="hall-note">Restore the uplink here. The crew can head straight back through the junction or take the longer route through the service bay.</p>
               <p id="radio-note">Use the radio switch to cut the static on the crew’s channel. The uplink works even if you skip the service bay.</p>
-              <p id="locker-note">The gold locker is off the main route. Use the card at the latch, then pick up the gold. Any crew member can collect it.</p>
+              <p id="locker-note">The gold locker is off the main route. Try the locker keys and collect the gold separately. Any crew member can collect it.</p>
               <p id="sample-note">In co-op, carry a fallen teammate’s sample here to bring them back. A solo player can finish the mission without visiting this room.</p>
               <p id="cctv-note">After death, follow the surviving crew on CCTV while they recover your sample. This room sits outside the playable route.</p>
             </div>
@@ -403,7 +436,7 @@ CollectionAssert.AreEqual(
 
           <div class="relay-keys">
             <h3 id="key-question">What should the keycard do?</h3>
-            <p>Try each rule. Your choice stays on this page.</p>
+            <p>Test a card here or choose one for the mission.</p>
             <div class="relay-options" role="radiogroup" aria-labelledby="key-question">
               <label>
                 <input type="radio" name="relay-key" value="charged" aria-describedby="key-charged" checked>
@@ -433,6 +466,25 @@ CollectionAssert.AreEqual(
                 <p>The card leaves the gold locker untouched. You’ll have to decide whether the extra loot is worth the detour.</p>
               </div>
             </div>
+            <div class="relay-reader art-frame" hidden>
+              <button type="button" class="ai-mark" aria-label="AI-generated keycard illustration" title="This image was AI-generated.">AI</button>
+              <div class="reader-card" aria-hidden="true">
+                <span>07</span><i></i>
+              </div>
+              <span class="reader-pulse"></span>
+              <div class="reader-target" aria-hidden="true">
+                <svg class="reader-chest" viewBox="0 0 64 48">
+                  <path d="M7 22v20h50V22Z"/>
+                  <path class="reader-lid" d="M7 22V10h50v12H7m20 0v9h10v-9"/>
+                  <g class="reader-coins"><circle cx="19" cy="17" r="5"/><circle cx="32" cy="12" r="5"/><circle cx="45" cy="17" r="5"/></g>
+                </svg>
+                <svg class="reader-radio" viewBox="0 0 64 48">
+                  <circle cx="32" cy="24" r="4"/>
+                  <path d="M23 14q-8 10 0 20m18 0q8-10 0-20"/>
+                  <path d="M15 9q-13 15 0 30m34 0q13-15 0-30"/>
+                </svg>
+              </div>
+            </div>
             <div class="relay-trial" hidden>
               <button type="button" class="btn">Open locker</button>
               <span role="status" aria-atomic="true">Card equipped</span>
@@ -444,7 +496,7 @@ CollectionAssert.AreEqual(
         <div class="relay-steps">
           <div>
             <h3>01 &nbsp; / &nbsp; Approach</h3>
-            <p>The Scout marks a visible Sentry’s last position. A warning before it fires gives the crew time to find cover. The same rifle works in VR and on desktop.</p>
+            <p>The Scout marks a Sentry’s last position. Watch for the targeting beam and get behind cover before the shot lands.</p>
           </div>
           <div>
             <h3>02 &nbsp; / &nbsp; Equip</h3>
@@ -453,6 +505,44 @@ CollectionAssert.AreEqual(
           <div>
             <h3>03 &nbsp; / &nbsp; Extract</h3>
             <p>The crew shares the gold. If you find a spare card and die, you drop it. Whoever carries it through extraction keeps it.</p>
+          </div>
+        </div>
+        <div class="relay-gear">
+          <div class="gear-copy">
+            <h3>Field equipment</h3>
+            <p>Pick a marker to inspect the crew’s kit. I’m trying out these designs for Relay 07.</p>
+            <div class="gear-details">
+              <div id="gear-skiff">
+                <h4>01 / Rescue skiff</h4>
+                <p>The skiff’s twin thrusters pivot for a vertical landing. A low rear ramp gives the crew a quick way onto the pad.</p>
+              </div>
+              <div id="gear-scout">
+                <h4>02 / Scout jetpack</h4>
+                <p>Short bursts lift the Scout above cover to mark a Sentry. The crescent pistol fits in one hand, leaving the other free to check the wrist map.</p>
+              </div>
+              <div id="gear-rifle">
+                <h4>03 / Split-ring rifle</h4>
+                <p>The two halves of the barrel frame an exposed coil. I want you to see the charge build between your hands in VR.</p>
+              </div>
+              <div id="gear-boots">
+                <h4>04 / Thruster boots</h4>
+                <p>Heel jets give the orange pilot a burst of speed across open ground. The cannon fits over the right forearm, leaving the left hand free to grab a teammate.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gear-art art-frame" role="group" aria-label="Crew equipment">
+            <a href="../images/preview/stella-heroes-relay-07-arm-cannon.webp" data-lightbox data-title="Stella Heroes · Relay 07 · Crew equipment concept">
+              <img src="../images/preview/stella-heroes-relay-07-arm-cannon.webp" width="1672" height="941" loading="lazy" alt="A scout flies in on a jetpack. The pilot in the ivory helmet braces a coil rifle while the orange pilot aims an arm cannon with a glowing spiral inside the muzzle.">
+              <span>Concept art ↗</span>
+            </a>
+            <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
+            <svg class="gear-guides" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <path d="M9 12V27 M18 46L23 28 M60 77V59 M91 62L83 71"/>
+            </svg>
+            <label style="--x: 9%; --y: 12%"><input class="sr-only" type="radio" name="relay-gear" aria-label="Rescue skiff" aria-describedby="gear-skiff">1</label>
+            <label style="--x: 18%; --y: 46%"><input class="sr-only" type="radio" name="relay-gear" aria-label="Scout jetpack" aria-describedby="gear-scout">2</label>
+            <label style="--x: 60%; --y: 77%"><input class="sr-only" type="radio" name="relay-gear" aria-label="Split-ring rifle" aria-describedby="gear-rifle" checked>3</label>
+            <label style="--x: 91%; --y: 62%"><input class="sr-only" type="radio" name="relay-gear" aria-label="Thruster boots" aria-describedby="gear-boots">4</label>
           </div>
         </div>
         <div class="relay-strip relay-foot">

@@ -672,6 +672,12 @@ span.social-icon {
 .game-links { display: flex; flex-wrap: wrap; gap: .75rem; }
 .game-links .btn + .btn { color: white; background: transparent; border-color: #ffffff80; }
 .game-links .btn + .btn:is(:hover, :focus-visible) { color: var(--mint); border-color: currentColor; }
+/* Keep the two secondary links together when the three buttons need to wrap. */
+.listing .game-links { container-type: inline-size; }
+@container (max-width: 29.5rem) {
+  .listing .game-links .btn { flex: 1 1 auto; }
+  .listing .game-links .studio-project { flex-basis: 100%; }
+}
 .project-scenes {
   min-width: 0;
   position: absolute;
@@ -723,7 +729,7 @@ span.social-icon {
 .project-scenes a:is(:hover, :focus-visible) span { color: var(--mint); }
 .scene-thumb {
   position: relative;
-  width: 13%;
+  width: 11.5%;
   min-width: 0;
   min-height: 44px;
   aspect-ratio: 16 / 9;
@@ -822,7 +828,7 @@ span.social-icon {
   .project-scenes a img { mask-image: none; object-position: center top; }
   .project-scenes a[href$="revive.webp"] span { top: 10%; }
   .project-scenes a::after { background: linear-gradient(transparent 55%, var(--night)); mask-image: none; }
-  .scene-thumb { width: min(21%, 7rem); }
+  .scene-thumb { width: min(18%, 7rem); }
   .project-scenes a span { font-size: .68rem; top: .65rem; left: .7rem; right: auto; }
   .game-intro .feature-meta { padding-right: 0; margin: .6rem 0 .8rem; }
   .game-story { max-width: 54ch; margin-block: 1.1em; }
@@ -837,7 +843,7 @@ span.social-icon {
   .game-intro .feature-meta { gap: .35rem .5rem; font-size: .65rem; }
   .game-intro .feature-topic { padding-left: .5rem; }
   .game-links .btn { flex: 1 1 auto; font-size: .88rem; padding-inline: .6rem; }
-  .project-scenes { aspect-ratio: 1.38; gap: .65rem; }
+  .project-scenes { aspect-ratio: 1.38; gap: .5rem; }
   .project-scenes a span { top: .5rem; left: .5rem; padding: .25rem .45rem; font-size: .65rem; }
 }
 
