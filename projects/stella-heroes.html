@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="stella-heroes.css">
   <script defer src="../js/site.js"></script>
   <script defer src="../js/blogpost.js"></script>
+  <script defer src="../js/rescue-gallery.js"></script>
 </head>
 <body class="blog-post-page project-page" data-page="projects">
   <header class="site-header"><a href="../index.html">9TH BEDROOM</a></header>
@@ -63,8 +64,9 @@
         </div>
         <nav class="post-toc" aria-label="On this page">
           <a href="#mission">The mission</a>
-          <a href="#rescue">Rescue</a>
+          <a href="#rescue">Reviving a teammate</a>
           <a href="#extraction">Extraction</a>
+          <a href="#rescue-gallery">Rescue gallery</a>
           <a href="#loot">What you keep</a>
           <a href="#crew">Crew equipment</a>
           <a href="#development">Development news</a>
@@ -86,7 +88,7 @@
         </div>
         <div class="art-frame">
           <a href="../images/preview/stella-heroes-extraction.webp" data-lightbox data-title="Stella Heroes · The race to extraction · Concept art">
-            <img src="../images/preview/stella-heroes-extraction.webp" width="1670" height="941" loading="lazy" alt="A crew member reaches from a glowing extraction pad towards a teammate sprinting through sparks.">
+            <img src="../images/preview/stella-heroes-extraction.webp" width="1670" height="942" loading="lazy" alt="A crew member reaches from a glowing extraction pad towards a teammate sprinting through sparks.">
             <span>Concept art</span>
           </a>
           <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
@@ -155,7 +157,7 @@
             <span>Concept art</span>
           </a>
           <a href="../images/preview/stella-heroes-revived.webp" data-lightbox data-title="Stella Heroes · Take hold · Concept art">
-            <img src="../images/preview/stella-heroes-revived.webp" width="1672" height="941" loading="lazy" alt="The pilot grips your glove and pushes himself up onto one knee. Both cuffs glow mint.">
+            <img src="../images/preview/stella-heroes-revived.webp" width="1671" height="941" loading="lazy" alt="The pilot grips your glove and pushes himself up onto one knee. Both cuffs glow mint.">
             <span>Concept art</span>
           </a>
           <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
@@ -252,10 +254,97 @@
               <p id="return"><strong>Extraction stopped</strong>
                 Leaving the zone empty stops the countdown. Bring your teammate back and start it again,
                 even if you’ve used your last reset.
+                <a class="text-link" href="#rescue-gallery">Follow the rescue <span aria-hidden="true">↓</span></a>
               </p>
             </div>
           </div>
         </div>
+      </section>
+
+      <section class="post-section" id="rescue-gallery" aria-labelledby="gallery-title">
+        <h2 id="gallery-title">Two ways to bring them back</h2>
+        <div class="game-spotlight rescue-story">
+          <div class="art-frame story-art">
+            <a data-scene="go-back" href="../images/preview/stella-heroes-rescue-go-back.webp" data-lightbox="rescue" data-title="Stella Heroes · Go back · Concept art">
+              <img src="../images/preview/stella-heroes-rescue-go-back.webp" width="1672" height="941" loading="lazy" alt="An ivory-armoured pilot runs off the dimming pad towards an injured crew member in orange on the burning bridge.">
+              <span>Concept art</span>
+            </a>
+            <a data-scene="look-up" href="../images/preview/stella-heroes-rescue-look-up.webp" data-lightbox="rescue" data-title="Stella Heroes · Look up · Concept art">
+              <img src="../images/preview/stella-heroes-rescue-look-up.webp" width="1672" height="941" loading="lazy" alt="Through the injured pilot’s visor, a line of light leads from the wrist map to a rescuer’s open glove. The Scout covers the flooded tunnel.">
+              <span>Concept art</span>
+            </a>
+            <a data-scene="still-here" href="../images/preview/stella-heroes-rescue-still-here.webp" data-lightbox="rescue" data-title="Stella Heroes · Still here · Concept art">
+              <img src="../images/preview/stella-heroes-rescue-still-here.webp" width="1672" height="941" loading="lazy" alt="The pilot in orange touches a monitor showing their teammate recovering a glowing sample from the wet deck.">
+              <span>Concept art</span>
+            </a>
+            <a data-scene="through-the-glass" href="../images/preview/stella-heroes-rescue-through-the-glass.webp" data-lightbox="rescue" data-title="Stella Heroes · Through the glass · Concept art">
+              <img src="../images/preview/stella-heroes-rescue-through-the-glass.webp" width="1672" height="941" loading="lazy" alt="With a recovered sample glowing in a socket, two pilots press their gloved hands against opposite sides of the chamber glass.">
+              <span>Concept art</span>
+            </a>
+            <a data-scene="the-last-step" href="../images/preview/stella-heroes-rescue-the-last-step.webp" data-lightbox="rescue" data-title="Stella Heroes · The last step · Concept art">
+              <img src="../images/preview/stella-heroes-rescue-the-last-step.webp" width="1672" height="941" loading="lazy" alt="The Scout restarts extraction while the pilot in ivory helps their teammate across the rain-soaked pad.">
+              <span>Concept art</span>
+            </a>
+            <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
+          </div>
+          <div class="story-panel">
+            <div class="story-copy" aria-live="polite" aria-atomic="true">
+              <div data-scene="go-back">
+                <span class="feature-meta feature-category">Extraction cancelled</span>
+                <h3>Go back</h3>
+                <p>You’re the last one on the pad. The countdown cuts out as your boot clears the ring. Across the bridge, a gloved hand is still reaching for you.</p>
+              </div>
+              <div data-scene="look-up">
+                <span class="feature-meta feature-category">Hand revive</span>
+                <h3>Look up</h3>
+                <p>Now you’re the pilot on the ground. Through the rain on your visor, you see your crewmate kneel. The Scout covers the passage. Reach up and hold on.</p>
+              </div>
+              <div data-scene="still-here">
+                <span class="feature-meta feature-category">CCTV room</span>
+                <h3>Still here</h3>
+                <p>Your crewmate got there seconds too late. From the CCTV room, you watch them kneel where you fell and pick up your sample. Your palm rests against the cold screen.</p>
+              </div>
+              <div data-scene="through-the-glass">
+                <span class="feature-meta feature-category">Resurrection room</span>
+                <h3>Through the glass</h3>
+                <p>They brought your sample all the way back. As the mist clears, you lift your hand to the glass again. This time, a hand meets yours.</p>
+              </div>
+              <div data-scene="the-last-step">
+                <span class="feature-meta feature-category">Extraction restarted</span>
+                <h3>The last step</h3>
+                <p>The Scout waits until you’re both inside the ring, then hits the switch. You have to defend the pad for the full countdown again. This time, all three of you are here.</p>
+              </div>
+            </div>
+            <div class="story-actions" hidden>
+              <button type="button" class="btn"></button>
+              <button type="button" class="btn"></button>
+            </div>
+          </div>
+          <fieldset class="story-index">
+            <legend class="sr-only">Browse the five rescue scenes</legend>
+            <label>
+              <input class="sr-only" type="radio" name="rescue-scene" value="go-back" checked>
+              <span class="story-number">01</span> <span class="story-title">Go back</span>
+            </label>
+            <label>
+              <input class="sr-only" type="radio" name="rescue-scene" value="look-up">
+              <span class="story-number">02</span> <span class="story-title">Look up</span>
+            </label>
+            <label>
+              <input class="sr-only" type="radio" name="rescue-scene" value="still-here">
+              <span class="story-number">03</span> <span class="story-title">Still here</span>
+            </label>
+            <label>
+              <input class="sr-only" type="radio" name="rescue-scene" value="through-the-glass">
+              <span class="story-number">04</span> <span class="story-title">Through the glass</span>
+            </label>
+            <label>
+              <input class="sr-only" type="radio" name="rescue-scene" value="the-last-step">
+              <span class="story-number">05</span> <span class="story-title">The last step</span>
+            </label>
+          </fieldset>
+        </div>
+        <p class="art-note">I’m using AI-generated concept art to explore these two rescue routes. The sample and resurrection chamber are early designs.</p>
       </section>
 
       <section class="post-section game-chapter" id="loot">
@@ -295,7 +384,7 @@
         </div>
         <div class="art-frame">
           <a href="../images/preview/stella-heroes-launch.webp" data-lightbox data-title="Stella Heroes · Launch bay · Concept art">
-            <img src="../images/preview/stella-heroes-launch.webp" width="1670" height="942" loading="lazy" alt="Three pilots approach their pods. The Scout carries a crescent pistol, the centre pilot has a rifle slung across their back and the pilot in orange wears an arm cannon.">
+            <img src="../images/preview/stella-heroes-launch.webp" width="1672" height="941" loading="lazy" alt="Three pilots approach their pods. The Scout carries a crescent pistol, the centre pilot has a rifle slung across their back and the pilot in orange wears an arm cannon.">
             <span>Concept art</span>
           </a>
           <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>

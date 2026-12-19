@@ -14,7 +14,8 @@
 .game-intro .btn:not(.primary):is(:hover, :focus-visible) { color: var(--mint); border-color: currentColor; }
 .blog-post-hero .meta-grid { margin: 0; }
 
-.blog-post-hero .art-note { margin: 0; color: var(--muted); font-size: .95rem; text-wrap: pretty; }
+.post-section .art-note { margin: 0; color: var(--muted); font-size: .95rem; text-wrap: pretty; }
+#rescue-gallery .art-note { margin-top: 1rem; }
 
 /* Keep the top of the helmet HUD in frame on wide screens. */
 @media (min-width: 851px) {
@@ -114,7 +115,7 @@
 }
 .post-section a[data-lightbox] span::after { content: "⤢" / ""; font: 1rem/1 Arial, sans-serif; }
 .post-section a[data-lightbox]:is(:hover, :focus-visible) span { color: #a2f5d4; }
-.post-section:is(.game-chapter, .extraction) { padding-inline: var(--page-inset); }
+.post-section:is(.game-chapter, .extraction, #rescue-gallery) { padding-inline: var(--page-inset); }
 .game-chapter {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -156,7 +157,7 @@
   padding: 0;
   border: 0;
 }
-.rescue-sequence label {
+.rescue-sequence label, .story-index label {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -169,15 +170,15 @@
   cursor: pointer;
 }
 .rescue-sequence label span { font: 700 .8em var(--mono); }
-.rescue-sequence label:hover { border-color: var(--mint); }
-.rescue-sequence label:has(:checked) { background: var(--mint); color: var(--night); border-color: transparent; }
+:is(.rescue-sequence, .story-index) label:hover { border-color: var(--mint); }
+:is(.rescue-sequence, .story-index) label:has(:checked) { background: var(--mint); color: var(--night); border-color: transparent; }
 .rescue-sequence label:has([value="reach"]:checked) { background: #ffca72; }
-.rescue-sequence label:has(:focus-visible) { outline: 2px solid white; outline-offset: 3px; }
+:is(.rescue-sequence, .story-index) label:has(:focus-visible) { outline: 2px solid white; outline-offset: 3px; }
 .rescue-sequence .outcome { margin: .8rem 1rem 1rem; font-size: .95rem; }
 .rescue-sequence:has([value="reach"]:checked) #reach-note,
 .rescue-sequence:has([value="grip"]:checked) #grip-note { visibility: visible; }
 @media (forced-colors: active) {
-  .rescue-sequence label:has(:checked) { border: 3px solid Highlight; }
+  :is(.rescue-sequence, .story-index) label:has(:checked) { border: 3px solid Highlight; }
 }
 
 /* The three inputs control both the diagram and the explanation, even offline. */
@@ -271,6 +272,113 @@
 .terminal-panel:has([value="hold"]:checked) #hold,
 .terminal-panel:has([value="reset"]:checked) #reset,
 .terminal-panel:has([value="return"]:checked) #return { visibility: visible; }
+
+/* Follow the choice at the terminal, or browse the scenes in any order. */
+#return .text-link { display: inline-block; color: var(--mint); }
+#return .text-link:is(:hover, :focus-visible) { color: white; }
+.rescue-story {
+  grid-template-columns: minmax(0, 1.9fr) minmax(20rem, 1fr);
+  scroll-margin-top: calc(var(--nav-h) + var(--reader-h) + .75rem);
+}
+.rescue-story::before { transform: scaleX(-1); }
+.story-art, .story-copy { display: grid; }
+.story-art { align-self: stretch; align-items: center; background: #07151b; touch-action: pan-y pinch-zoom; }
+.story-art a[data-lightbox] {
+  position: relative;
+  background: transparent;
+  box-shadow: none;
+  outline-offset: -5px;
+  transition: opacity .28s, visibility .28s;
+}
+.story-art :is(a[data-lightbox], img) { max-height: none; border-radius: 0; }
+
+/* Keep the text, image and two choices in place as the selected scene changes. */
+.rescue-story [data-scene] {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.rescue-story:has([value="go-back"]:checked) [data-scene="go-back"],
+.rescue-story:has([value="look-up"]:checked) [data-scene="look-up"],
+.rescue-story:has([value="still-here"]:checked) [data-scene="still-here"],
+.rescue-story:has([value="through-the-glass"]:checked) [data-scene="through-the-glass"],
+.rescue-story:has([value="the-last-step"]:checked) [data-scene="the-last-step"] {
+  /* Let keyboard focus move to the incoming link as soon as the fade starts. */
+  transition-property: opacity;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.story-panel { padding: clamp(1.25rem, 2.4vw, 2.65rem); }
+.story-copy .feature-meta::before {
+  content: "";
+  width: .55em;
+  height: .55em;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+.story-copy [data-scene="go-back"] .feature-meta { color: #ffca72; }
+.story-copy h3 {
+  margin: 0 0 .4em;
+  font-size: clamp(1.85rem, 2.55vw, 2.8rem);
+  letter-spacing: -.04em;
+}
+.story-copy p { margin: 0; color: #e0ebea; line-height: 1.55; text-wrap: pretty; }
+.story-actions { display: grid; gap: .65rem; margin-top: 1.25rem; }
+.story-actions .btn {
+  justify-content: space-between;
+  gap: .5rem;
+  text-align: left;
+  color: white;
+  border-color: #bce3d969;
+  padding-inline: 1rem;
+}
+.story-actions .btn::before { content: "→" / ""; order: 1; font-size: 1.2em; line-height: 1; }
+.story-actions .btn:first-child { color: var(--night); background: var(--mint); border-color: var(--mint); }
+.story-actions .btn:is(:hover, :focus-visible) { color: var(--night); background: white; border-color: white; }
+.story-index {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .75rem;
+  border: 0;
+  border-top: 1px solid #a2f5d42a;
+  margin: 0;
+  padding: 1rem;
+  min-width: 0;
+}
+.story-index label {
+  position: relative;
+  padding: .5rem;
+  text-align: center;
+  font-size: .95rem;
+  line-height: 1.25;
+}
+.story-number { flex: none; color: var(--mint); font: 700 .82rem var(--mono); }
+.story-title { text-wrap: balance; }
+.story-index label:has(:checked) .story-number { color: inherit; }
+@media (max-width: 1150px) {
+  .story-panel { padding: 1.2rem; }
+  .story-copy p { font-size: 1rem; }
+  .story-index { gap: .55rem; }
+  .story-index label { gap: .45rem; font-size: .88rem; }
+}
+@media (max-width: 960px) {
+  .rescue-story { grid-template-columns: minmax(0, 1fr); }
+  .story-panel { display: grid; grid-template-columns: 1fr auto; gap: 1.2rem; align-items: center; }
+  .story-panel .story-actions { width: min(35vw, 17rem); }
+  .story-actions { margin-top: 0; }
+  .story-index label { flex-direction: column; }
+}
+@media (max-width: 700px) {
+  .story-panel { display: block; padding: 1rem; }
+  .story-panel .story-actions { width: auto; }
+  .story-actions { margin-top: 1rem; }
+  .story-index { gap: .45rem; padding-top: 0; border-top: 0; }
+  .story-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 
 /* The mission preview opens the full Relay 07 chapter in the development notes. */
 #mission { row-gap: clamp(1.5rem, 3.5vw, 3rem); }
