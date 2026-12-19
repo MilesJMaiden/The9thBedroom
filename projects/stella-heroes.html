@@ -66,6 +66,7 @@
           <a href="#rescue">Rescue</a>
           <a href="#extraction">Extraction</a>
           <a href="#loot">What you keep</a>
+          <a href="#crew">Crew equipment</a>
           <a href="#development">Development news</a>
         </nav>
       </section>
@@ -85,7 +86,7 @@
         </div>
         <div class="art-frame">
           <a href="../images/preview/stella-heroes-extraction.webp" data-lightbox data-title="Stella Heroes · The race to extraction · Concept art">
-            <img src="../images/preview/stella-heroes-extraction.webp" width="1672" height="941" loading="lazy" alt="A crew member reaches from a glowing extraction pad towards a teammate sprinting through sparks.">
+            <img src="../images/preview/stella-heroes-extraction.webp" width="1670" height="941" loading="lazy" alt="A crew member reaches from a glowing extraction pad towards a teammate sprinting through sparks.">
             <span>Concept art</span>
           </a>
           <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
@@ -138,8 +139,9 @@
         <div>
           <h2>Give them a hand</h2>
           <p>
-            When a teammate goes down, reach out in VR and hold their hand until they’re back on their feet.
-            With a mouse and keyboard, aim at them and hold the revive control. You’ll need someone watching your back.
+            Your teammate is down in a flooded passage. In VR, reach for their hand and keep hold
+            until they’re back on their feet. With a mouse and keyboard, aim at them and hold the
+            revive control. Either way, you’ll want someone watching your back.
           </p>
           <p>
             Too late? Carry the sample they left behind to a resurrection room.
@@ -147,12 +149,31 @@
           </p>
           <p>On a solo run you get a chance to revive yourself. If you die, the mission ends.</p>
         </div>
-        <div class="art-frame">
-          <a href="../images/preview/stella-heroes-revived.webp" data-lightbox data-title="Stella Heroes · A helping hand · Concept art">
-            <img src="../images/preview/stella-heroes-revived.webp" width="1672" height="941" loading="lazy" alt="Your teammate grips your glove. The wrist lights turn mint as you pull them up.">
+        <div class="art-frame game-spotlight rescue-sequence">
+          <a href="../images/preview/stella-heroes-revive.webp" data-lightbox data-title="Stella Heroes · Reach out · Concept art">
+            <img src="../images/preview/stella-heroes-revive.webp" width="1672" height="941" loading="lazy" alt="An injured pilot holds his ribs and reaches for you. The line from your wrist map points to his open palm.">
+            <span>Concept art</span>
+          </a>
+          <a href="../images/preview/stella-heroes-revived.webp" data-lightbox data-title="Stella Heroes · Take hold · Concept art">
+            <img src="../images/preview/stella-heroes-revived.webp" width="1672" height="941" loading="lazy" alt="The pilot grips your glove and pushes himself up onto one knee. Both cuffs glow mint.">
             <span>Concept art</span>
           </a>
           <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
+          <fieldset>
+            <legend class="sr-only">Compare the two stages of a rescue</legend>
+            <label>
+              <input class="sr-only" type="radio" name="rescue" value="reach" aria-describedby="reach-note" checked>
+              <span aria-hidden="true">01</span> Reach out
+            </label>
+            <label>
+              <input class="sr-only" type="radio" name="rescue" value="grip" aria-describedby="grip-note">
+              <span aria-hidden="true">02</span> Take hold
+            </label>
+          </fieldset>
+          <div class="outcome">
+            <p id="reach-note">Follow the line from your cuff to his palm. There’s still a gap between your gloves.</p>
+            <p id="grip-note">Your gloves lock together and both cuffs light up. Keep hold while he finds his footing.</p>
+          </div>
         </div>
       </section>
 
@@ -251,7 +272,30 @@
         </div>
         <div class="art-frame">
           <a href="../images/preview/stella-heroes-quarters.webp" data-lightbox data-title="Stella Heroes · Back in your quarters · Concept art">
-            <img src="../images/preview/stella-heroes-quarters.webp" width="1672" height="941" loading="lazy" alt="An orange helmet rests on a red scarf beside a salvaged wrist computer in the crew quarters.">
+            <img src="../images/preview/stella-heroes-quarters.webp" width="1672" height="941" loading="lazy" alt="A scuffed orange helmet, a wrist map and an arm cannon dry on the workbench beneath a photo of the crew.">
+            <span>Concept art</span>
+          </a>
+          <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
+        </div>
+      </section>
+
+      <section class="post-section game-chapter" id="crew">
+        <div>
+          <h2>Which hand is free?</h2>
+          <p>
+            A rescue starts with the gear you take into the pod. In these concepts, the Scout can keep
+            the crescent pistol trained on the doorway while helping a teammate up. The pilot in orange
+            has a cannon on his right arm and his left hand free.
+          </p>
+          <p>
+            The split-ring rifle takes both hands. I want to see if you can sling it over your shoulder
+            in VR without taking your eyes off a downed friend.
+          </p>
+          <a class="btn" href="../blogPost/13_PERSONAL_stellaHeroes.html#field-equipment">Inspect the crew’s kit <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="art-frame">
+          <a href="../images/preview/stella-heroes-launch.webp" data-lightbox data-title="Stella Heroes · Launch bay · Concept art">
+            <img src="../images/preview/stella-heroes-launch.webp" width="1670" height="942" loading="lazy" alt="Three pilots approach their pods. The Scout carries a crescent pistol, the centre pilot has a rifle slung across their back and the pilot in orange wears an arm cannon.">
             <span>Concept art</span>
           </a>
           <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
@@ -269,10 +313,15 @@
           The game is in early development at 9TH BEDROOM. I’m planning a Windows PC release
           through Steam. There’s no release date yet.
         </p>
-        <h3>What happens if your headset loses track of your hand?</h3>
+        <h3>Did you let go?</h3>
         <p>
-          I’ve been testing how a rescue can be interrupted. In my development notes,
-          I compare a mouse press with a simulated VR gesture before either reaches Godot.
+          My C# tests compare six desktop actions with their simulated VR equivalents.
+          One pair covers the middle of a rescue. Holding the revive button and keeping
+          hold of a teammate’s glove both tell the game you’re still helping.
+        </p>
+        <p>
+          I want to try that rescue twice in a headset. First I’ll let go on purpose. Then
+          I’ll keep my grip and move the controller out of sight. Can the game tell the difference?
         </p>
         <div class="post-actions">
           <a class="btn" href="../blogPost/13_PERSONAL_stellaHeroes.html">Read the development notes <span aria-hidden="true">↗</span></a>

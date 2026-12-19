@@ -356,7 +356,7 @@
 }
 
 /* The crew marker follows the same corridors as the printed route. */
-.relay-run { scroll-margin-top: calc(var(--nav-h) + var(--reader-h) + .85rem); }
+.relay-run, .relay-gear { scroll-margin-top: calc(var(--nav-h) + var(--reader-h) + .85rem); }
 .relay-run, .run-controls, .relay-hud, .relay-hud span {
   display: flex;
   align-items: center;
