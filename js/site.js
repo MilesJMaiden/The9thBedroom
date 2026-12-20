@@ -6,8 +6,8 @@
   const footer = document.querySelector(".site-footer");
   const links = [
     ["home", "Home", "index.html#home"],
-    ["projects", "Projects", "projects.html"],
     ["about", "About", "index.html#about"],
+    ["projects", "Projects", "projects.html"],
     ["studies", "Case Studies", "case-studies.html"],
     ["gallery", "Portfolio", "gallery.html"],
     ["contact", "Contact & CV", "cv.html"]

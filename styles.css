@@ -1,7 +1,7 @@
 /* Studio palette and page rhythm */
 :root {
-  --nav-h: 76px;
-  --page-width: min(90%, 1250px);
+  --nav-h: 68px;
+  --page-width: min(90%, clamp(1250px, 80%, 2560px));
   --black: #090a0a;
   --ink: #161717;
   --paper: #f5f5f4;
@@ -17,14 +17,17 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; }
+/* Keep navigation aligned when switching between short and scrolling pages. */
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
 body {
   margin: 0;
+  min-height: 100svh;
+  display: grid;
+  grid-template: auto 1fr auto / minmax(0, 1fr);
   font: 1rem/1.55 Roboto, Arial, sans-serif;
   color: var(--ink);
   background: var(--paper);
 }
-main { min-height: calc(100svh - var(--nav-h) - 102px); }
 main, main > section { scroll-margin-top: var(--nav-h); }
 /* Keep the former blog anchor aligned with the Case Studies section. */
 #blog { scroll-margin-top: calc(var(--nav-h) + var(--section)); }
@@ -40,9 +43,9 @@ button:disabled { opacity: .45; cursor: default; }
 h1, h2, h3 { margin: 0; line-height: 1.12; letter-spacing: -.04em; text-wrap: balance; }
 h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); }
 h2 { font-size: clamp(1.85rem, 3.2vw, 2.85rem); }
-/* Let image-led sections grow on wide displays without stretching articles. */
-body[data-page="home"], body:has(> .directory-page) {
-  --page-width: min(90%, clamp(1250px, 80%, 2560px));
+/* Limit reading width inside main without narrowing the shared header and footer. */
+.blog-post-page main, body[data-page="contact"] main {
+  --page-width: min(90%, 1250px);
 }
 .container { width: var(--page-width); margin-inline: auto; }
 .band, .listing { padding-block: var(--section); }
@@ -140,7 +143,7 @@ body[data-page="home"], body:has(> .directory-page) {
 .navbar a { text-decoration: none; }
 .navbar a:focus-visible { outline-offset: -5px; }
 .site-header .navbar-links a:focus-visible { outline-color: var(--ink); }
-.navbar { width: 100%; padding-left: clamp(.6rem, 1.5vw, 1.5rem); gap: 1rem; }
+.navbar { width: 100%; padding-left: clamp(.6rem, 1.5vw, 1.35rem); gap: .9rem; }
 .brand-logo, .hero-title h1 {
   font-weight: 800;
   line-height: 1;
@@ -149,10 +152,10 @@ body[data-page="home"], body:has(> .directory-page) {
 }
 .brand-logo {
   flex-shrink: 0;
-  gap: .55rem;
+  gap: .5rem;
   height: 100%;
-  padding-block: 4px;
-  font-size: clamp(1.95rem, 3.9vw, 3.25rem);
+  padding-block: 3.5px;
+  font-size: clamp(1.95rem, 3.9vw, 2.925rem);
 }
 .brand-logo img { height: 100%; width: auto; transition: filter .25s; }
 .brand-logo:is(:hover, :focus-visible) {
@@ -167,7 +170,7 @@ body[data-page="home"], body:has(> .directory-page) {
 .navbar-links {
   align-self: stretch;
   align-items: stretch;
-  width: min(60%, 56rem);
+  width: min(60%, 50.4rem);
 }
 .navbar-links a {
   flex: 1 1 auto;
@@ -176,7 +179,7 @@ body[data-page="home"], body:has(> .directory-page) {
   place-items: center;
   position: relative;
   font-weight: 800;
-  font-size: clamp(.75rem, 1.35vw, 1.1rem);
+  font-size: clamp(.75rem, 1.35vw, .99rem);
   letter-spacing: .015em;
   text-align: center;
   transition: background-color .18s, color .18s;
@@ -224,10 +227,12 @@ span.social-icon {
   color: var(--brand);
   filter: drop-shadow(0 0 6px color-mix(in srgb, currentColor 65%, transparent));
 }
-.patreon-notice:not(:empty) {
+.patreon-notice {
   position: absolute;
   right: 0;
   bottom: 100%;
+}
+.patreon-notice:not(:empty) {
   padding: .5rem .85rem;
   border-radius: 5px;
   background: white;
@@ -1447,7 +1452,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 @media (max-width: 850px) {
   :root { --nav-h: 64px; }
   .navbar { padding-inline: .65rem; gap: .35rem; }
-  .brand-logo { font-size: clamp(1.1rem, 11.5vw - 1rem, 2.75rem); gap: .35rem; }
+  .brand-logo { font-size: clamp(1.1rem, 11.5vw - 1rem, 2.75rem); gap: .35rem; padding-block: 4px; }
   .hamburger {
     width: 44px;
     height: 44px;
