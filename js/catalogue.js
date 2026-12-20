@@ -3,11 +3,11 @@
 const catalogue = [
   {
     file: "13_PERSONAL_stellaHeroes",
-    name: "Designing Stella Heroes for VR and desktop",
+    name: "Building Stella Heroes for VR and desktop",
     image: "preview/stella-heroes-revived.webp",
     aiGenerated: true,
-    topic: "Godot · Player input",
-    description: "How I compare six desktop actions with simulated VR inputs in C#, and what a lost controller signal could mean for a rescue."
+    topic: "Godot · Relay 07",
+    description: "Two pilots got out of Relay 07 together. Why did one earn less XP? See the desktop prototype and follow a rescue from the ship to extraction."
   },
   {
     file: "12_PROFESSIONAL_industrialDigitalTwin",

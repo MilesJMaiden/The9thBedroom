@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="../images/logo.svg">
-  <title>Designing Stella Heroes for VR and desktop | 9TH BEDROOM</title>
-  <meta name="description" content="Compare six mouse and keyboard actions with simulated VR gestures in Stella Heroes. A look at my C# tests, Godot’s OpenXR setup and the design of a co-op rescue.">
+  <title>Building Stella Heroes for VR and desktop | 9TH BEDROOM</title>
+  <meta name="description" content="See Relay 07 running in Godot, follow a two-pilot rescue and try the interactive mission map. A look at the desktop prototype and my plans for Steam Frame.">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../article.css">
   <link rel="stylesheet" href="stella-heroes.css">
@@ -19,14 +19,14 @@
   <main id="main">
     <article id="top" class="post-container">
       <section class="blog-post-hero post-section band">
-        <div class="post-kicker"><span class="category personal">Personal</span> Godot · Player input</div>
-        <h1 class="post-title">Designing <em>Stella Heroes</em> for VR and desktop</h1>
+        <div class="post-kicker"><span class="category personal">Personal</span> Godot · Relay 07</div>
+        <h1 class="post-title">Building <em>Stella Heroes</em> for VR and desktop</h1>
         <p class="post-subtitle">
-          You’re pulling a teammate to safety when your headset loses track of your controller.
-          How can the game tell whether you let go?
+          In one of my co-op tests, both pilots made it home. The Runner earned ten fewer
+          experience points than the Rigger. The difference came down to the timing of a rescue.
         </p>
         <div class="post-actions">
-          <a class="btn" href="#input">Compare inputs ↓</a>
+          <a class="btn" href="#prototype">See the prototype ↓</a>
           <a class="btn" href="#relay-07">Relay 07 map ↓</a>
           <a class="btn" href="../projects/stella-heroes.html">Explore the game ↗</a>
         </div>
@@ -36,7 +36,7 @@
             <span>Concept art ↗</span>
           </a>
           <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
-          <figcaption>I’m using AI-generated concept art to illustrate the mechanics. I plan to replace it with original artwork.</figcaption>
+          <figcaption>I’m using AI-generated concept art to illustrate the mechanics until I can replace it with original artwork. The three desktop screenshots below come directly from Godot.</figcaption>
         </figure>
         <div class="meta-grid">
           <div class="meta-tile">
@@ -45,7 +45,7 @@
           </div>
           <div class="meta-tile">
             <p class="k">Engine</p>
-            <p class="v">Godot 4.7.2 · C#</p>
+            <p class="v">Godot 4.8 · C#</p>
           </div>
           <div class="meta-tile">
             <p class="k">Headset target</p>
@@ -53,10 +53,12 @@
           </div>
           <div class="meta-tile">
             <p class="k">Stage</p>
-            <p class="v">Early development</p>
+            <p class="v">Desktop prototype</p>
           </div>
         </div>
         <nav class="post-toc" aria-label="In this article">
+          <a href="#prototype">In-game screenshots</a>
+          <a href="#debrief">Rescue debrief</a>
           <a href="#input">The input tests</a>
           <a href="#rescue">The rescue</a>
           <a href="#tracking">Tracking loss</a>
@@ -67,15 +69,95 @@
         </nav>
       </section>
 
+      <section class="post-section" id="prototype">
+        <h2>From the crew ship to pickup</h2>
+        <p>
+          These screenshots show the early desktop prototype. Classic Relay 07 is a short run to the antenna.
+          Extended connects six hand-built bays in different layouts. I can enter the same
+          seed at the ship’s chart to try a different tactic on a familiar route.
+        </p>
+        <div class="prototype-shots">
+          <figure>
+            <a href="../images/preview/relay-07-crew.png" data-lightbox="prototype" data-title="Crew ship · Godot desktop prototype">
+              <img src="../images/preview/relay-07-crew.png" width="1600" height="900" loading="lazy" alt="Four pilots line up on deck. Two orange Runners and two cream and teal Riggers wear different helmets and arm cannons.">
+            </a>
+            <figcaption>
+              <span>01 · Desktop screenshot</span>
+              <strong>Picking a class</strong>
+              The Runner fires faster with Overdrive. The Rigger takes less damage with Guard.
+              Both can wear dash boots or a jetpack.
+            </figcaption>
+          </figure>
+          <figure>
+            <a href="../images/preview/relay-07-foldmantle.png" data-lightbox="prototype" data-title="Foldmantle crossing · Godot desktop prototype">
+              <img src="../images/preview/relay-07-foldmantle.png" width="1280" height="720" loading="lazy" alt="Through the desktop visor, a purple creature spreads three luminous fins across the lane by the service bay.">
+            </a>
+            <figcaption>
+              <span>02 · Desktop screenshot</span>
+              <strong>Crossing behind a Foldmantle</strong>
+              Its fins block the Sentry’s shots and mine. When the edges start to curl,
+              I have a second to get across before the lane opens up.
+            </figcaption>
+          </figure>
+          <figure>
+            <a href="../images/preview/relay-07-welder.png" data-lightbox="prototype" data-title="Defending the pad · Godot desktop prototype">
+              <img src="../images/preview/relay-07-welder.png" width="1280" height="720" loading="lazy" alt="A hovering Welder faces the player’s arm cannon. The visor warns the pilot to take cover with 8.9 seconds until pickup.">
+            </a>
+            <figcaption>
+              <span>03 · Desktop screenshot</span>
+              <strong>Holding the pad</strong>
+              On Standard, a Welder I dodge on the way in can follow me back over the freight
+              bridge. Calling for pickup lets it into the shelter.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="post-section" id="debrief">
+        <h2>The ten points between us</h2>
+        <p>
+          I ran two copies of the game on one PC. The automated test placed the pilots near
+          each station so I could check who earned experience at each step.
+          The Runner died before the Rigger activated the radio bypass. The Rigger picked
+          up the Runner’s sample and lined up both repair pins in Crew Recovery.
+          By the time the crew locked the antenna, the Runner was back at full health.
+        </p>
+        <div class="table-scroll">
+          <table aria-label="Class experience earned in the two-pilot Relay 07 test">
+            <thead>
+              <tr><th scope="col">Award</th><th scope="col">Rigger</th><th scope="col">Runner</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Radio bypass</th><td>10 XP</td><td>0 XP</td></tr>
+              <tr><th scope="row">Uplink</th><td>40 XP</td><td>40 XP</td></tr>
+              <tr><th scope="row">Extraction</th><td>60 XP</td><td>60 XP</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row">Total</th><td>110 XP</td><td>100 XP</td></tr>
+            </tfoot>
+          </table>
+        </div>
+        <p>
+          A downed pilot still earns full points. Once they die, they miss any objectives
+          the crew completes before bringing them back. That cost the Runner 10 XP for
+          the bypass, but they earned all 40 for the uplink. I’m still tuning the rewards.
+        </p>
+        <p>
+          In a separate test on one PC, five pilots boarded the same ship and deployed
+          together. I ended that run by aborting the mission. I still need to test co-op
+          across separate machines and try the rescue in a headset.
+        </p>
+        <a class="btn" href="../projects/stella-heroes.html#rescue-gallery">Follow both rescue routes ↗</a>
+      </section>
+
       <section class="post-section" id="input">
         <h2>Six actions, two sets of controls</h2>
         <p>
-          Stella Heroes is a VR-first extraction game I’m building in Godot. To revive a teammate in
-          VR, I want you to reach down and hold their hand. With a mouse and keyboard, you’d aim
-          at them and hold the revive control.
+          Stella Heroes is VR-first. I want to reach down and take a teammate’s hand to
+          help them up. How do I give someone at a keyboard the same control over the rescue?
         </p>
         <p>
-          My C# test simulates both sets of controls and compares the commands in order,
+          One of my first C# tests simulates both sets of controls and compares the commands in order,
           without starting Godot. <strong>Choose an action</strong> to see the two inputs
           and the command they share.
         </p>
@@ -141,7 +223,7 @@
         <p>
           <strong>All six pairs matched.</strong> I’ve shortened the C# calls above for readability.
           In the rescue example, <code>Update</code> means the player is still trying to help.
-          The computer hosting the mission will decide whether they’ve held on long enough.
+          The computer hosting the mission decides whether they’ve held on long enough.
         </p>
         <details class="test-source">
           <summary>See the C# behind the comparison</summary>
@@ -182,10 +264,9 @@ CollectionAssert.AreEqual(
             light up. I want you to feel confident you’ve got them without looking away to read a prompt.
           </p>
           <p>
-            In the design, contact starts the revive. Pulling away early interrupts it.
-            The test picks up partway through that hold, with a teammate already selected.
-            I still need to detect the moment the gloves touch in Godot and send
-            <code>Cancel</code> if they separate too soon.
+            In the prototype, hold <kbd>Space</kbd> on desktop or squeeze the controller grip
+            in VR. The host checks that you’re close enough and that there’s a clear line
+            between you. I still want to try the exact moment the gloves meet in a headset.
           </p>
           <a href="../projects/stella-heroes.html#rescue">Compare the two rescue illustrations ↗</a>
         </div>
@@ -218,10 +299,10 @@ CollectionAssert.AreEqual(
           </p>
         </aside>
         <p>
-          I’m optimising for Steam Frame. My Godot test scene uses the headset camera when
-          OpenXR is ready and falls back to a desktop camera otherwise. The offline checks for
-          my Linux ARM64 export test that fallback and load the C++ extension under emulation.
-          I still need to try the rescue on the headset.
+          I’m designing for standalone Steam Frame first. Look at your off hand in VR and
+          the map projects above your wrist. On desktop, <kbd>M</kbd> opens the same map in
+          your visor. You can rotate it and zoom in while the mission keeps running.
+          I still need to check readability and reach on the headset.
         </p>
       </section>
 
@@ -229,18 +310,18 @@ CollectionAssert.AreEqual(
         <div>
           <h2>Two players, one reset left</h2>
           <p>
-            In Stella Heroes, one survivor can start the extraction countdown. When it hits zero,
-            everyone alive inside the zone gets out. Now imagine we’re both at the terminal
+            One survivor can start the extraction countdown. At zero, only connected pilots
+            who are alive on the pad get out. Now imagine we’re both at the terminal
             and our teammate is still on the bridge.
           </p>
           <p>
-            We both hit reset to buy them time. Both presses are valid, but the crew has
-            one reset left. The host needs to check we’re alive and inside the zone,
-            spend that reset once and restart the full countdown. Enemies keep attacking.
+            We both hit reset to buy them time. The crew has one reset left.
+            The host checks that we’re alive and inside the zone, spends that reset once
+            and restarts the full countdown. Surviving Welders can still attack.
           </p>
           <p>
-            If we both go back for our teammate, the empty zone cancels extraction. We’ll need
-            to start a fresh countdown when we return. We won’t get that reset back.
+            If the last defender leaves or disconnects, extraction stops. Someone has to
+            return and start a full countdown. We won’t get that reset back.
           </p>
         </div>
         <figure class="art-frame">
@@ -254,20 +335,19 @@ CollectionAssert.AreEqual(
 
       <section class="post-section illustrated" id="loot">
         <div>
-          <h2>Who keeps the weapon?</h2>
+          <h2>Who keeps the spare card?</h2>
           <p>
-            The socket test records which item went where. Ownership is a separate question.
-            Say I find a weapon and die on the way out. While I watch on CCTV, you pick it up
-            and carry the sample I left behind to a resurrection room to bring me back.
+            Say I pick up a spare keycard in Cargo and die on the way back. My sample and
+            the card each need a slot in your pack. What do you do if you only have one free?
           </p>
           <p>
-            Under the rules I’m designing, whoever carries that weapon through extraction
-            keeps it. If you get out with it, it goes into your collection, even if I make it back too.
+            If you carry my card through extraction, it counts as your loot. If you take my sample
+            instead, you can repair the station to bring me back. We could go back for the card together.
           </p>
           <p>
-            If I miss the exit, the mission can still succeed. I keep the experience I earned,
-            but lose my new loot and take a smaller completion bonus and currency payout.
-            My own equipment stays mine. Any consumables I used are gone.
+            Locker credits follow a different rule. Say three pilots set out and the crew collects
+            60 credits. After a successful run, a pilot who gets out keeps 20. A living pilot
+            left behind keeps 10. A dead spectator gets 5. The rest stays behind.
           </p>
         </div>
         <figure class="art-frame">
@@ -280,7 +360,7 @@ CollectionAssert.AreEqual(
       </section>
 
       <section class="post-section" id="playtest">
-        <h2>What I want to try with two players</h2>
+        <h2>What I want to try in a headset</h2>
         <p>
           I’d put one player in a headset and the other at a keyboard, then swap roles.
           I’d run the same rescue twice, once with a deliberate release and once with a brief
@@ -297,13 +377,13 @@ CollectionAssert.AreEqual(
       <section class="post-section" id="relay-07" aria-labelledby="relay-title">
         <div class="relay-strip">
           <span><b aria-hidden="true">✦</b> Stella Heroes &nbsp;/&nbsp; Mission design</span>
-          <span>Concept &nbsp;·&nbsp; In review</span>
+          <span>Classic route &nbsp;·&nbsp; Walkthrough</span>
         </div>
         <div class="relay-intro">
           <h2 id="relay-title">Relay <span>07</span></h2>
           <p>
-            Restore the uplink and get back to the pad under fire. Take the direct route or
-            risk a detour through the service bay for a clearer radio signal and extra loot.
+            I’ve drawn the whole route here so you can plan your run. In the game, your map only
+            shows rooms you’ve entered until you lock the antenna onto the signal.
           </p>
         </div>
 
@@ -311,12 +391,13 @@ CollectionAssert.AreEqual(
           <div class="relay-map">
             <div class="relay-run" role="group" aria-label="Mission walkthrough" hidden>
               <div class="run-message" role="status" aria-atomic="true">
-                <strong>Mission preview</strong>
-                <span>Get past the Sentry and restore the uplink.</span>
+                <strong>Classic walkthrough</strong>
+                <span>Head for the antenna or visit the service bay first.</span>
               </div>
               <div class="run-controls">
                 <button type="button" class="btn run-next">Start run</button>
-                <button type="button" class="btn run-option" hidden></button>
+                <button type="button" class="btn run-option">Bay first</button>
+                <button type="button" class="btn run-leave" hidden></button>
                 <button type="button" class="run-reset" aria-label="Reset mission" title="Reset mission" hidden>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
                 </button>
@@ -385,7 +466,7 @@ CollectionAssert.AreEqual(
                   <circle cx="32" cy="29" r="5" fill="currentColor" stroke="none"/>
                 </svg>
                 <strong>Relay hall</strong>
-                <span>Restore uplink</span>
+                <span>Tune antenna</span>
               </label>
               <div class="relay-bay">
                 <small>Optional · Service bay</small>
@@ -403,7 +484,7 @@ CollectionAssert.AreEqual(
                     <path d="M4 15v13q0 4 4 4h32q4 0 4-4V15Z"/>
                     <path class="relay-lid" d="M4 15V8q0-4 4-4h32q4 0 4 4v7M20 15v7h8v-7"/>
                   </svg>
-                  <span>Gold locker</span>
+                  <span>Credit locker</span>
                 </label>
               </div>
               <label class="relay-room relay-sample">
@@ -421,50 +502,50 @@ CollectionAssert.AreEqual(
             </div>
             <div class="relay-hud" hidden>
               <span class="uplink-meter"><i></i>Uplink <b>Offline</b></span>
-              <span class="signal-meter"><i></i>Radio <b>Static</b></span>
-              <span class="gold-meter"><i></i>Team gold <b>Empty</b></span>
+              <span class="signal-meter"><i></i>Bypass <b>Off</b></span>
+              <span class="gold-meter"><i></i>Credits <b>0</b></span>
             </div>
             <div class="relay-notes">
-              <p id="pad-note">If the last living player leaves the pad, extraction stops. Return and use the terminal to start a full countdown again.</p>
-              <p id="junction-note">Take cover at the junction when the Sentry lines up a shot. Push on to the relay hall or head south to bring a teammate back.</p>
-              <p id="hall-note">Restore the uplink here. The crew can head straight back through the junction or take the longer route through the service bay.</p>
-              <p id="radio-note">Use the radio switch to cut the static on the crew’s channel. The uplink works even if you skip the service bay.</p>
-              <p id="locker-note">The gold locker is off the main route. Try the locker keys and collect the gold separately. Any crew member can collect it.</p>
-              <p id="sample-note">In co-op, carry a fallen teammate’s sample here to bring them back. A solo player can finish the mission without visiting this room.</p>
-              <p id="cctv-note">After death, follow the surviving crew on CCTV while they recover your sample. This room sits outside the playable route.</p>
+              <p id="pad-note">You’re safe here until you call for pickup. Only connected, living pilots on the pad count. If the last one leaves or disconnects, the call stops.</p>
+              <p id="junction-note">Duck behind the barrier when the Sentry takes aim. From cover you can head for the antenna or carry a fallen pilot’s sample to Crew Recovery.</p>
+              <p id="hall-note">Turn both dials to find the strongest signal, then lock the bearing. You’ll see the full map and every living teammate. Call for pickup back at the pad.</p>
+              <p id="radio-note">Three doorways apart, you can still see your teammate’s marker. I plan to introduce radio static at that distance. This free switch would clear it, even before you restore the uplink.</p>
+              <p id="locker-note">Spend a charge to open the locker. Anyone on the crew can then collect the 60 credits. The crew gets paid if extraction succeeds.</p>
+              <p id="sample-note">In co-op a sample takes one inventory slot. Deliver it, then use both hands to align the repair pins. Each pilot can return from death once per mission.</p>
+              <p id="cctv-note">I want fallen pilots to watch the rescue on CCTV and listen to the crew. Only other spectators would hear them speak.</p>
             </div>
           </div>
 
           <div class="relay-keys">
-            <h3 id="key-question">What should the keycard do?</h3>
-            <p>Test a card here or choose one for the mission.</p>
+            <h3 id="key-question">Try the keycards</h3>
+            <p>I chose A for the walkthrough. Before you start, you can compare it with two earlier ideas in the reader.</p>
             <div class="relay-options" role="radiogroup" aria-labelledby="key-question">
               <label>
                 <input type="radio" name="relay-key" value="charged" aria-describedby="key-charged" checked>
-                A <strong>Charged locker key</strong> <small>Suggested</small>
+                A <strong>Charged locker key</strong> <small>Current</small>
               </label>
               <div class="relay-rule" id="key-charged">
                 <h4>Spend a charge to open the locker</h4>
-                <p>Equip the card and use it at the latch. Opening the locker costs one charge. Someone still has to pick up the gold.</p>
-                <p>If two players try together, the host opens the locker and deducts a charge from one card in the same step. The crew gets the gold once.</p>
+                <p>Using the key opens the locker. You can still walk away and leave all 60 credits inside for a teammate to pick up.</p>
+                <p>If two pilots use their keys together, only one loses a charge.</p>
               </div>
               <label>
                 <input type="radio" name="relay-key" value="reusable" aria-describedby="key-reusable">
-                B <strong>Reusable locker key</strong>
+                B <strong>Reusable locker key</strong> <small>Experiment</small>
               </label>
               <div class="relay-rule" id="key-reusable">
                 <h4>Keep the key after opening the locker</h4>
-                <p>Use the equipped card at the latch. The locker opens without spending a charge, so you can use the card again.</p>
-                <p>You still have to carry the key into the bay and pick up the gold. Using the key twice won’t refill the locker.</p>
+                <p>In this version, the same card could open another lock without losing a charge.</p>
+                <p>You’d still need to collect the credits. A second swipe wouldn’t refill the locker.</p>
               </div>
               <label>
                 <input type="radio" name="relay-key" value="bypass" aria-describedby="key-bypass">
-                C <strong>Charged radio bypass</strong>
+                C <strong>Radio key</strong> <small>Experiment</small>
               </label>
               <div class="relay-rule" id="key-bypass">
                 <h4>Spend a charge to clear the radio</h4>
-                <p>Use a charge to bypass the service bay’s radio switch. The crew can hear each other clearly on the direct route home.</p>
-                <p>The card leaves the gold locker untouched. You’ll have to decide whether the extra loot is worth the detour.</p>
+                <p>This idea would let the crew cut the static from the relay hall. The locker would stay shut.</p>
+                <p>In the current route you use the free switch in the service bay instead.</p>
               </div>
             </div>
             <div class="relay-reader art-frame" hidden>
@@ -490,28 +571,28 @@ CollectionAssert.AreEqual(
               <button type="button" class="btn">Open locker</button>
               <span role="status" aria-atomic="true">Card equipped</span>
             </div>
-            <p class="relay-guarantee"><strong>Always possible</strong> Restore the uplink and extract solo with a full bag and no keycard.</p>
+            <p class="relay-guarantee"><strong>Flying solo?</strong> You can tune the antenna and extract with a full bag and no keycard.</p>
           </div>
         </div>
 
         <div class="relay-steps">
           <div>
             <h3>01 &nbsp; / &nbsp; Approach</h3>
-            <p>The Scout marks a Sentry’s last position. Watch for the targeting beam and get behind cover before the shot lands.</p>
+            <p>Watch for the Sentry’s targeting beam. Break its line of sight behind the barrier, then make a dash for the relay hall.</p>
           </div>
           <div>
-            <h3>02 &nbsp; / &nbsp; Equip</h3>
-            <p>In VR, grip the card and release it into the utility socket. On desktop, select the card and aim at the socket to equip it. Both views show remaining charges.</p>
+            <h3>02 &nbsp; / &nbsp; Tune</h3>
+            <p>In VR, turn the antenna dials by hand. On desktop, use the mouse. Once the signal peaks, lock the bearing to bring the uplink online.</p>
           </div>
           <div>
             <h3>03 &nbsp; / &nbsp; Extract</h3>
-            <p>The crew shares the gold. If you find a spare card and die, you drop it. Whoever carries it through extraction keeps it.</p>
+            <p>If three pilots deploy and the crew collects all 60 credits, each pilot who gets out earns 20. A living pilot left behind earns 10 and a dead spectator earns 5.</p>
           </div>
         </div>
         <div class="relay-gear" id="field-equipment">
           <div class="gear-copy">
             <h3>Field equipment</h3>
-            <p>Pick a marker to inspect the crew’s kit. I’m trying out these designs for Relay 07.</p>
+            <p>Pick a marker to explore my early equipment concepts. In the prototype, either combat class can take dash boots or a jetpack.</p>
             <div class="gear-details">
               <div id="gear-skiff">
                 <h4>01 / Rescue skiff</h4>
@@ -526,7 +607,7 @@ CollectionAssert.AreEqual(
                 <p>The two halves of the barrel frame an exposed coil. I want you to see the charge build between your hands in VR.</p>
               </div>
               <div id="gear-boots">
-                <h4>04 / Thruster boots</h4>
+                <h4>04 / Dash boots</h4>
                 <p>Heel jets give the orange pilot a burst of speed across open ground. The cannon fits over the right forearm, leaving the left hand free to grab a teammate.</p>
               </div>
             </div>
@@ -543,12 +624,12 @@ CollectionAssert.AreEqual(
             <label style="--x: 9%; --y: 12%"><input class="sr-only" type="radio" name="relay-gear" aria-label="Rescue skiff" aria-describedby="gear-skiff">1</label>
             <label style="--x: 18%; --y: 46%"><input class="sr-only" type="radio" name="relay-gear" aria-label="Scout jetpack" aria-describedby="gear-scout">2</label>
             <label style="--x: 60%; --y: 77%"><input class="sr-only" type="radio" name="relay-gear" aria-label="Split-ring rifle" aria-describedby="gear-rifle" checked>3</label>
-            <label style="--x: 91%; --y: 62%"><input class="sr-only" type="radio" name="relay-gear" aria-label="Thruster boots" aria-describedby="gear-boots">4</label>
+            <label style="--x: 91%; --y: 62%"><input class="sr-only" type="radio" name="relay-gear" aria-label="Dash boots" aria-describedby="gear-boots">4</label>
           </div>
         </div>
         <div class="relay-strip relay-foot">
-          <span>Standalone Steam Frame &nbsp; / &nbsp; Streamed VR &nbsp; / &nbsp; Desktop FPS</span>
-          <span>Interactive preview</span>
+          <span>Classic Relay 07 &nbsp; / &nbsp; VR and desktop</span>
+          <span>Simplified walkthrough</span>
         </div>
       </section>
 

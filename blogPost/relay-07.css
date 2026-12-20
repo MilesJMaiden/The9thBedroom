@@ -370,9 +370,11 @@
 .run-message { display: grid; gap: .18em; color: #c9deeb; font-size: .94em; }
 .run-message strong { color: var(--aqua); font-size: 1.15em; }
 .run-controls { gap: .5rem; flex-shrink: 0; }
+[data-stage="bay"] .relay-run { flex-direction: column; align-items: stretch; }
+[data-stage="bay"] .run-controls { flex-wrap: wrap; }
 .run-controls .btn { padding: .58rem .87rem; }
 .run-next { background: var(--aqua); color: #0b181d; border-color: transparent; }
-.run-controls .run-option, .run-reset { border: 1px solid #7393a5; color: #f5fbff; }
+.run-controls :is(.run-option, .run-leave), .run-reset { border: 1px solid #7393a5; color: #f5fbff; }
 .run-reset {
   display: grid;
   place-items: center;
@@ -597,7 +599,8 @@
   font: 700 1rem/1 var(--mono);
 }
 [data-revived] .relay-sample { border-color: var(--ice); box-shadow: inset 0 0 1em #bdd9ec38; }
-.relay-options label:has(:disabled:not(:checked)) { opacity: .65; cursor: default; }
+.relay-options label:has(:disabled) { cursor: default; }
+.relay-options label:has(:disabled:not(:checked)) { opacity: .72; }
 .relay-options input:disabled { cursor: default; }
 .relay-reader svg { overflow: visible; }
 .relay-trial button:disabled { cursor: default; background: #b0dace; opacity: .74; }

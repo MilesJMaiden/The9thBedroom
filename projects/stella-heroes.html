@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="../images/logo.svg">
   <title>Stella Heroes | VR-first sci-fi extraction | 9TH BEDROOM</title>
-  <meta name="description" content="Stella Heroes is a VR-first sci-fi extraction game for 1–5 players. Built on OpenXR and being optimised for Steam Frame, it also supports mouse and keyboard.">
+  <meta name="description" content="Explore Relay 07, the first mission in Stella Heroes, a VR-first extraction game for 1–5 players. Follow a rescue and see the Godot desktop prototype.">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../article.css">
   <link rel="stylesheet" href="stella-heroes.css">
@@ -47,7 +47,7 @@
         <div class="meta-grid">
           <div class="meta-tile">
             <p class="k">Players</p>
-            <p class="v">Solo or 2–5 online</p>
+            <p class="v">Solo or 2–5 co-op</p>
           </div>
           <div class="meta-tile">
             <p class="k">Optimising for</p>
@@ -58,7 +58,7 @@
             <p class="v">OpenXR</p>
           </div>
           <div class="meta-tile">
-            <p class="k">Also supports</p>
+            <p class="k">Desktop prototype</p>
             <p class="v">Mouse and keyboard</p>
           </div>
         </div>
@@ -77,13 +77,15 @@
         <div>
           <h2>Get your crew home</h2>
           <p>
-            Stella Heroes is a VR-first sci-fi extraction game. Pick a role, pack your gear
-            and step into a launch pod. Fly solo or bring up to four friends.
+            Stella Heroes is a VR-first sci-fi extraction game for one to five players.
+            Kit up in your quarters, meet the crew at the ship’s chart and climb into your numbered pod.
+            Your first mission is to get Relay 07 back on the air.
           </p>
           <p>
-            Split up to look for loot and your teammates’ voices fade out of earshot.
-            Use the radio to find each other, finish the objective and fight your way back to the exit.
-            Is there time to search one more room?
+            Fly the short Classic route or try Extended Relay 07. Each time you set out,
+            the ship can put six hand-built bays together in a different order. Level the freight
+            bridge, find the antenna and tune both dials. Want another shot at that layout?
+            Enter the same seed at the chart.
           </p>
         </div>
         <div class="art-frame">
@@ -97,11 +99,11 @@
         <div class="game-spotlight relay-preview">
           <a href="../blogPost/13_PERSONAL_stellaHeroes.html#relay-07" aria-labelledby="relay-name relay-action">
             <div class="relay-intro">
-              <span class="feature-meta feature-category">Mission concept</span>
+              <span class="feature-meta feature-category">Classic route</span>
               <h3 id="relay-name">Relay <span>07</span></h3>
               <p>
-                The uplink is back online. Head straight for the pad or risk a detour to
-                raid the service bay’s gold locker.
+                Lock the signal to reveal the full map and call for pickup from the pad.
+                Will you stop at the service bay to clear the radio or open the credit locker?
               </p>
               <span class="btn" id="relay-action">Open interactive map <span aria-hidden="true">↗</span></span>
             </div>
@@ -141,15 +143,17 @@
         <div>
           <h2>Give them a hand</h2>
           <p>
-            Your teammate is down in a flooded passage. In VR, reach for their hand and keep hold
-            until they’re back on their feet. With a mouse and keyboard, aim at them and hold the
-            revive control. Either way, you’ll want someone watching your back.
+            Your teammate is down. Get close, keep them in sight and hold Space on desktop.
+            In VR, I want reaching for their hand to feel as natural as the moment you see
+            here. The prototype uses the controller grip.
           </p>
           <p>
-            Too late? Carry the sample they left behind to a resurrection room.
-            They can follow your progress on CCTV while you bring them back.
+            Too late? Make room for their sample in your pack. Carry it to the resurrection
+            room and line up both repair pins to bring them back at full health. Each pilot
+            can come back from death once per co-op mission. Helping them up while they’re
+            still down saves that chance.
           </p>
-          <p>On a solo run you get a chance to revive yourself. If you die, the mission ends.</p>
+          <p>Flying solo? You get one self-revive. If you die, the mission ends.</p>
         </div>
         <div class="art-frame game-spotlight rescue-sequence">
           <a href="../images/preview/stella-heroes-revive.webp" data-lightbox data-title="Stella Heroes · Reach out · Concept art">
@@ -244,16 +248,16 @@
             </fieldset>
             <div class="outcome">
               <p id="hold"><strong>Countdown active</strong>
-                Defend the exit until zero. Everyone alive in the zone gets out. If your teammate misses it,
-                the mission succeeds but they lose their new loot.
+                Defend the pad until zero. Only connected, living pilots on the pad get out.
+                If your teammate misses it, the mission succeeds but they lose their new loot.
               </p>
               <p id="reset"><strong>Clock reset</strong>
                 Give your teammate a full countdown to reach you. You spend one of the crew’s limited
                 resets and face a longer fight at the exit.
               </p>
               <p id="return"><strong>Extraction stopped</strong>
-                Leaving the zone empty stops the countdown. Bring your teammate back and start it again,
-                even if you’ve used your last reset.
+                The clock stops if the last defender leaves or disconnects. Return and start a full
+                countdown, even if you’ve used your last reset.
                 <a class="text-link" href="#rescue-gallery">Follow the rescue <span aria-hidden="true">↓</span></a>
               </p>
             </div>
@@ -307,7 +311,7 @@
               <div data-scene="through-the-glass">
                 <span class="feature-meta feature-category">Resurrection room</span>
                 <h3>Through the glass</h3>
-                <p>They brought your sample all the way back. As the mist clears, you lift your hand to the glass again. This time, a hand meets yours.</p>
+                <p>Your sample clicks into place. Both repair pins slide into the green. As the mist clears, you lift your hand to the glass again. This time, a hand meets yours.</p>
               </div>
               <div data-scene="the-last-step">
                 <span class="feature-meta feature-category">Extraction restarted</span>
@@ -351,12 +355,19 @@
         <div>
           <h2>What makes it home?</h2>
           <p>
-            Find a weapon and it’s yours if you get out with it. Die on the way back and a teammate
-            can pick it up. Whoever carries it through extraction keeps it.
+            A spare keycard fits in the same slot you might need for a teammate’s sample.
+            Die on the way back and another pilot can pick up the card. It counts as loot
+            for whoever carries it through extraction.
           </p>
           <p>
-            Your own equipment stays yours, even on a failed run. Back in your quarters,
-            change your loadout, customise your space and choose which role to level up next.
+            On some Extended runs, look for a blue crystal suspended in a gold instrument in Cargo.
+            Take it with the card, activate the radio bypass and restore the uplink. The pilot
+            who gets the card out earns a Heliograph for their cabin window.
+          </p>
+          <p>
+            The locker’s 60 credits work differently. The crew splits the haul after a successful
+            mission, and pilots who miss the pickup take a smaller share. You keep the equipment
+            you brought with you, even if the run fails. Used supplies stay spent.
           </p>
         </div>
         <div class="art-frame">
@@ -370,15 +381,16 @@
 
       <section class="post-section game-chapter" id="crew">
         <div>
-          <h2>Which hand is free?</h2>
+          <h2>What’s in your kit?</h2>
           <p>
-            A rescue starts with the gear you take into the pod. In these concepts, the Scout can keep
-            the crescent pistol trained on the doorway while helping a teammate up. The pilot in orange
-            has a cannon on his right arm and his left hand free.
+            The Runner’s Overdrive lets you fire your arm cannon faster. The Rigger’s Guard
+            buys you a few seconds of protection. Both can take dash boots or a jetpack.
+            Each class remembers how you equipped it.
           </p>
           <p>
-            The split-ring rifle takes both hands. I want to see if you can sling it over your shoulder
-            in VR without taking your eyes off a downed friend.
+            In your quarters, turn your pilot in the mirror to check your suit from every angle.
+            The artwork also explores gear I’d like to try, including a split-ring rifle you can
+            sling over your shoulder to free a hand for a rescue.
           </p>
           <a class="btn" href="../blogPost/13_PERSONAL_stellaHeroes.html#field-equipment">Inspect the crew’s kit <span aria-hidden="true">↗</span></a>
         </div>
@@ -394,26 +406,28 @@
       <section class="post-section" id="development">
         <h2>Development news</h2>
         <p>
-          I’m building Stella Heroes with <strong>OpenXR</strong> and optimising it for
-          <strong>Steam Frame</strong>. I’m designing each interaction for VR first,
-          with mouse and keyboard support for players without a headset.
+          I can now play Relay 07 on desktop, from choosing a loadout on the ship to
+          seeing what each pilot brought home. The most dangerous part can be the walk back.
         </p>
         <p>
-          The game is in early development at 9TH BEDROOM. I’m planning a Windows PC release
-          through Steam. There’s no release date yet.
+          On Standard, any Welders you slipped past can follow you back across the freight
+          bridge once you lock the antenna. Your landing room stays safe until you call
+          for pickup. On Veteran, that call draws in two more.
         </p>
-        <h3>Did you let go?</h3>
+        <h3>Testing a full crew</h3>
         <p>
-          My C# tests compare six desktop actions with their simulated VR equivalents.
-          One pair covers the middle of a rescue. Holding the revive button and keeping
-          hold of a teammate’s glove both tell the game you’re still helping.
+          I’ve tested boarding and deployment with five copies of the game running on one PC.
+          In a separate automated test, a Rigger brought a Runner back from the dead
+          in time for both pilots to earn the uplink bonus and extract together.
         </p>
         <p>
-          I want to try that rescue twice in a headset. First I’ll let go on purpose. Then
-          I’ll keep my grip and move the controller out of sight. Can the game tell the difference?
+          I’m building for standalone <strong>Steam Frame</strong> first, using <strong>OpenXR</strong>.
+          Headset play and co-op across separate machines still need testing. I’m also targeting
+          PC-streamed VR and mouse and keyboard play on Windows. There’s no release date yet.
         </p>
         <div class="post-actions">
-          <a class="btn" href="../blogPost/13_PERSONAL_stellaHeroes.html">Read the development notes <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="../blogPost/13_PERSONAL_stellaHeroes.html#prototype">See the prototype <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="../blogPost/13_PERSONAL_stellaHeroes.html#debrief">Read the rescue debrief <span aria-hidden="true">↗</span></a>
           <a class="btn primary" data-patreon hidden>Support on Patreon</a>
         </div>
       </section>

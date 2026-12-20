@@ -40,6 +40,67 @@
   .illustrated:nth-of-type(even) .art-frame { grid-area: 1 / 1; }
 }
 
+/* The three unaltered desktop captures share a viewer, separate from the concept art. */
+#prototype { padding-inline: var(--page-inset); }
+#prototype > p { max-width: 74ch; text-wrap: pretty; }
+.prototype-shots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin-top: 1.6rem;
+}
+.prototype-shots figure {
+  margin: 0;
+  background: #0b1b21;
+  color: white;
+  border-radius: calc(var(--radius) + 5px);
+  box-shadow: 0 8px 18px #193e371a;
+}
+.prototype-shots a[data-lightbox], .prototype-shots img {
+  border-radius: calc(var(--radius) + 5px) calc(var(--radius) + 5px) 0 0;
+}
+.prototype-shots a[data-lightbox] { background: #0b1b21; box-shadow: none; }
+.prototype-shots a[data-lightbox]:is(:hover, :focus-visible) { box-shadow: 0 0 0 2px var(--accent); }
+.prototype-shots figcaption {
+  margin: 0;
+  padding: clamp(1rem, 1.65vw, 1.75rem);
+  color: #e0ebea;
+  border-top: 1px solid #a2f5d42a;
+  font-size: clamp(1rem, 1.1vw, 1.1rem);
+  text-wrap: pretty;
+}
+.prototype-shots figcaption span {
+  display: flex;
+  justify-content: space-between;
+  gap: .4rem;
+  color: #a2f5d4;
+  font: 700 .78rem/1.4 var(--mono);
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+.prototype-shots figcaption strong {
+  display: block;
+  margin: .55em 0 .4em;
+  color: white;
+  font-size: 1.25em;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+#debrief table { min-width: 0; font-variant-numeric: tabular-nums; }
+#debrief :is(td, th) { padding: .7em clamp(.45rem, 2vw, 1.1rem); }
+#debrief :is(td, th:not(:first-child)) { text-align: right; white-space: nowrap; }
+#debrief tbody th { color: inherit; background: inherit; font-weight: 500; }
+#debrief tfoot :is(th, td) { background: #0b1b21; color: #a2f5d4; font-weight: 700; border-bottom: 0; }
+@media (max-width: 959px) {
+  .prototype-shots { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 690px) and (max-width: 959px) {
+  .prototype-shots figure { display: grid; grid-template-columns: 54% minmax(0, 1fr); align-items: center; }
+  .prototype-shots a[data-lightbox], .prototype-shots img { border-radius: var(--radius); }
+  .prototype-shots figcaption { border-top: 0; }
+}
+
 /* Each radio and its description share a place in the source. Only the selected
    pair occupies the full row below the controls, including on narrow screens. */
 .input-test {
