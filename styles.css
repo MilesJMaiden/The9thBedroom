@@ -76,7 +76,7 @@ h2 { font-size: clamp(1.85rem, 3.2vw, 2.85rem); }
   isolation: isolate;
   background-color: var(--field);
 }
-.band:nth-child(odd), .directory-page {
+.band:nth-child(odd), [data-stella] .blog-post-hero, .directory-page {
   --field: #e1ede8;
   --wash: #abe8d1;
   --dot: #146a56;
@@ -677,11 +677,14 @@ span.social-icon {
 .game-links { display: flex; flex-wrap: wrap; gap: .75rem; }
 .game-links .btn + .btn { color: white; background: transparent; border-color: #ffffff80; }
 .game-links .btn + .btn:is(:hover, :focus-visible) { color: var(--mint); border-color: currentColor; }
-/* Keep the two secondary links together when the three buttons need to wrap. */
+/* Leave a full row for the three secondary links, or use two pairs on a phone. */
 .listing .game-links { container-type: inline-size; }
-@container (max-width: 29.5rem) {
+@container (max-width: 39rem) {
   .listing .game-links .btn { flex: 1 1 auto; }
   .listing .game-links .studio-project { flex-basis: 100%; }
+}
+@container (max-width: 24rem) {
+  .listing .game-links .btn { flex: 1 1 calc(50% - .5rem); padding-inline: .5rem; }
 }
 .project-scenes {
   min-width: 0;
@@ -1168,7 +1171,6 @@ span.social-icon {
 @container portfolio (max-width: 65rem) { .reel-track { --visible: 4; } }
 @container portfolio (max-width: 52rem) { .reel-track { --visible: 3; } }
 @container portfolio (max-width: 39rem) { .reel-track { --visible: 2; } }
-@container portfolio (max-width: 28rem) { .reel-track { --visible: 1; } }
 
 .reel-track a {
   container-type: inline-size;
@@ -1193,7 +1195,7 @@ span.social-icon {
   stroke-width: 2;
   transition: background .2s, stroke .2s;
 }
-.reel-caption { width: 100%; }
+.reel-caption { width: 100%; overflow-wrap: anywhere; }
 .reel-caption .card-meta { gap: .45rem; }
 .reel-caption .card-meta::after {
   content: counter(frame, decimal-leading-zero) / "";
@@ -1210,6 +1212,23 @@ span.social-icon {
   text-wrap: balance;
 }
 .reel-caption small { display: block; font-size: clamp(.9rem, .8rem + .75cqi, 1rem); }
+/* Let the neighbouring covers peek into the page gutters on touch layouts. */
+@media (max-width: 850px) {
+  .reel-track {
+    --visible: 1;
+    --frame-gap: .75rem;
+    margin-inline: -5%;
+    padding-inline: clamp(2rem, 11cqi, 5.5rem);
+  }
+  .reel-track a { scroll-snap-align: center; }
+  .reel-track a:not(.is-current, :focus-visible) { opacity: .62; }
+  .reel-track a:not(.is-current, :focus-visible) .reel-caption { opacity: 0; }
+  .reel-caption strong { font-size: clamp(1.25rem, 5.6vw, 1.6rem); line-height: 1.2; }
+  .reel-caption small { font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
+}
+@media (max-width: 850px) and (prefers-reduced-motion: no-preference) {
+  .reel-track a, .reel-caption { transition: opacity .2s; }
+}
 .reel-track a:is(:hover, :focus-visible) svg {
   stroke: var(--black);
   background: white;

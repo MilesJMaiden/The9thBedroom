@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="../images/logo.svg">
   <title>Stella Heroes | VR-first sci-fi extraction | 9TH BEDROOM</title>
-  <meta name="description" content="Explore Relay 07, the first mission in Stella Heroes, a VR-first extraction game for 1–5 players. Follow a rescue and see the Godot desktop prototype.">
+  <meta name="description" content="Stella Heroes is a VR-first extraction game for 1–5 players. Build a pilot’s kit, explore Relay 07 and decide when to risk a rescue. In development for Steam Frame and desktop.">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../article.css">
   <link rel="stylesheet" href="stella-heroes.css">
+  <link rel="stylesheet" href="stella-nav.css">
   <script defer src="../js/site.js"></script>
   <script defer src="../js/blogpost.js"></script>
   <script defer src="../js/rescue-gallery.js"></script>
 </head>
-<body class="blog-post-page project-page" data-page="projects">
+<body class="blog-post-page project-page" data-page="projects" data-stella="game">
   <header class="site-header"><a href="../index.html">9TH BEDROOM</a></header>
   <main id="main">
     <article id="top" class="post-container">
@@ -25,12 +26,18 @@
               <span class="feature-topic">VR-first extraction</span>
             </div>
             <h1 class="post-title">Stella Heroes</h1>
+            <ul class="game-facts" aria-label="Game details">
+              <li>1–5 players</li>
+              <li>Steam Frame</li>
+              <li>OpenXR</li>
+            </ul>
             <p class="post-subtitle">
-              Your hand hovers over the extraction button. Then a voice cuts through the radio static.
+              You’ve restored the uplink. Your hand hovers over the extraction button
+              when a voice cuts through the static.
               <strong>“Can you come back for me?”</strong>
             </p>
             <div class="post-actions">
-              <a class="btn primary" href="#mission">Your mission <span aria-hidden="true">↓</span></a>
+              <a class="btn primary" href="#mission">Explore the game <span aria-hidden="true">↓</span></a>
               <a class="btn" href="#development">Development news</a>
             </div>
           </div>
@@ -44,24 +51,23 @@
           </div>
         </div>
         <p class="art-note">I’m using AI-generated concept art to show how Stella Heroes plays. I plan to replace it with original artwork as development progresses.</p>
-        <div class="meta-grid">
-          <div class="meta-tile">
-            <p class="k">Players</p>
-            <p class="v">Solo or 2–5 co-op</p>
-          </div>
-          <div class="meta-tile">
-            <p class="k">Optimising for</p>
-            <p class="v">Steam Frame</p>
-          </div>
-          <div class="meta-tile">
-            <p class="k">VR standard</p>
-            <p class="v">OpenXR</p>
-          </div>
-          <div class="meta-tile">
-            <p class="k">Desktop prototype</p>
-            <p class="v">Mouse and keyboard</p>
-          </div>
-        </div>
+        <nav class="mission-links" aria-label="Interactive previews">
+          <a href="stella-heroes-guide.html#loadout">
+            <span>Pilot guide</span>
+            <strong>Build your loadout</strong>
+            Compare the Runner and Rigger in the ship’s armoury.
+          </a>
+          <a href="../blogPost/13_PERSONAL_stellaHeroes.html#relay-07">
+            <span>Classic Relay 07</span>
+            <strong>Walk the route</strong>
+            Plan a detour and make it back to the pad.
+          </a>
+          <a href="stella-heroes-guide.html#extended">
+            <span>Extended Relay 07</span>
+            <strong>Level the bridge</strong>
+            Two switches move three decks. Can you line them up?
+          </a>
+        </nav>
         <nav class="post-toc" aria-label="On this page">
           <a href="#mission">The mission</a>
           <a href="#rescue">Reviving a teammate</a>
@@ -77,7 +83,8 @@
         <div>
           <h2>Get your crew home</h2>
           <p>
-            Stella Heroes is a VR-first sci-fi extraction game for one to five players.
+            Stella Heroes is a VR-first sci-fi extraction game. Fly solo or bring up to four crewmates.
+            I’m building for Steam Frame using OpenXR. You can also play the desktop prototype with a mouse and keyboard.
             Kit up in your quarters, meet the crew at the ship’s chart and climb into your numbered pod.
             Your first mission is to get Relay 07 back on the air.
           </p>
@@ -143,17 +150,17 @@
         <div>
           <h2>Give them a hand</h2>
           <p>
-            Your teammate is down. Get close, keep them in sight and hold Space on desktop.
-            In VR, I want reaching for their hand to feel as natural as the moment you see
-            here. The prototype uses the controller grip.
+            When a pilot goes down, their suit raises a glove. You have 30 seconds to
+            reach the glowing ring and hold on for three seconds. In VR, touch the palm and
+            squeeze your grip. On desktop, stay close and hold <kbd>Space</kbd>.
           </p>
           <p>
-            Too late? Make room for their sample in your pack. Carry it to the resurrection
-            room and line up both repair pins to bring them back at full health. Each pilot
-            can come back from death once per co-op mission. Helping them up while they’re
-            still down saves that chance.
+            A field rescue gets them back on their feet with 35% health. Miss that chance
+            and you’ll need to bring their sample to Crew Recovery. A successful repair
+            restores full health. Either way, their shield starts empty.
           </p>
           <p>Flying solo? You get one self-revive. If you die, the mission ends.</p>
+          <a class="text-link" href="stella-heroes-guide.html#recovery">How the two return pads work ↗</a>
         </div>
         <div class="art-frame game-spotlight rescue-sequence">
           <a href="../images/preview/stella-heroes-revive.webp" data-lightbox data-title="Stella Heroes · Reach out · Concept art">
@@ -301,7 +308,7 @@
               <div data-scene="look-up">
                 <span class="feature-meta feature-category">Hand revive</span>
                 <h3>Look up</h3>
-                <p>Now you’re the pilot on the ground. Through the rain on your visor, you see your crewmate kneel. The Scout covers the passage. Reach up and hold on.</p>
+                <p>Now you’re the pilot on the ground. Rain runs down your visor. Your suit lifts your glove into reach as your crewmate kneels beside you.</p>
               </div>
               <div data-scene="still-here">
                 <span class="feature-meta feature-category">CCTV room</span>
@@ -392,7 +399,10 @@
             The artwork also explores gear I’d like to try, including a split-ring rifle you can
             sling over your shoulder to free a hand for a rescue.
           </p>
-          <a class="btn" href="../blogPost/13_PERSONAL_stellaHeroes.html#field-equipment">Inspect the crew’s kit <span aria-hidden="true">↗</span></a>
+          <div class="post-actions">
+            <a class="btn" href="../blogPost/13_PERSONAL_stellaHeroes.html#field-equipment">Inspect the crew’s kit <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="stella-heroes-guide.html#loadout">Try the armoury ↗</a>
+          </div>
         </div>
         <div class="art-frame">
           <a href="../images/preview/stella-heroes-launch.webp" data-lightbox data-title="Stella Heroes · Launch bay · Concept art">
@@ -405,6 +415,15 @@
 
       <section class="post-section" id="development">
         <h2>Development news</h2>
+        <h3>Keeping a place for a missing pilot</h3>
+        <p>
+          If you lose your connection, the crew has a decision to make. Your pod stays
+          reserved for 45 seconds, but it can’t hold the extraction pad for you.
+          I’m testing what happens when a pilot drops out in the middle of a rescue,
+          including who can pick up a sample if the carrier never comes back.
+        </p>
+        <a class="text-link" href="stella-heroes-guide.html#rejoin">Follow a dropped connection ↗</a>
+        <h3>Defending the pad</h3>
         <p>
           I can now play Relay 07 on desktop, from choosing a loadout on the ship to
           seeing what each pilot brought home. The most dangerous part can be the walk back.
@@ -428,6 +447,7 @@
         <div class="post-actions">
           <a class="btn" href="../blogPost/13_PERSONAL_stellaHeroes.html#prototype">See the prototype <span aria-hidden="true">↗</span></a>
           <a class="btn" href="../blogPost/13_PERSONAL_stellaHeroes.html#debrief">Read the rescue debrief <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="../blogPost/13_PERSONAL_stellaHeroes.html#future-missions">Future mission ideas <span aria-hidden="true">↗</span></a>
           <a class="btn primary" data-patreon hidden>Support on Patreon</a>
         </div>
       </section>

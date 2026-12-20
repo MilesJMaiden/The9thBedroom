@@ -1,0 +1,99 @@
+/* One bar for project destinations and the current page's chapter list. */
+.stella-bar {
+  --mint: #a2f5d4;
+  padding-inline: calc((100% - min(90%, 1720px)) / 2);
+  gap: clamp(1rem, 2.1vw, 2.5rem);
+  background: #0b1b21;
+  color: #f3f9f6;
+  border-color: #284345;
+  z-index: 6;
+  font-size: .95rem;
+}
+.stella-bar::after { background: var(--mint); height: 2px; }
+.stella-links, .stella-bar .stella-brand, .stella-links a, .stella-bar summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.stella-links { margin-right: auto; gap: clamp(.9rem, 2.1vw, 2.5rem); }
+.stella-bar a { text-decoration: none; }
+.stella-bar .stella-brand {
+  gap: .7rem;
+  padding: 0;
+  font-weight: 800;
+  font-size: 1.12rem;
+  letter-spacing: -.035em;
+}
+.stella-brand::before {
+  content: "";
+  width: 1.15rem;
+  height: 1.15rem;
+  background: var(--mint);
+  clip-path: polygon(50% 0, 64% 35%, 100% 50%, 64% 65%, 50% 100%, 36% 65%, 0 50%, 36% 35%);
+}
+.stella-bar [data-view] { white-space: nowrap; }
+.stella-bar [data-view][aria-current], .stella-bar summary::before { color: var(--mint); border-color: var(--mint); }
+.stella-bar [data-view][aria-current] { text-decoration: underline; text-underline-offset: .45em; }
+.stella-bar summary { padding-block: 0; }
+.stella-bar .current-chapter { display: none; }
+.stella-bar :is(a, summary):hover { color: var(--mint); }
+.stella-bar :focus-visible { outline-color: var(--mint); outline-offset: 0; }
+.stella-bar > a:last-child { font-size: 0; padding: 0; }
+.stella-bar > a:last-child::after {
+  content: "↑" / "";
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font: 600 1.3rem var(--mono);
+}
+.stella-panel {
+  position: absolute;
+  top: 100%;
+  right: calc((100% - min(90%, 1720px)) / 2);
+  width: min(90%, 28rem);
+  max-height: calc(100dvh - var(--nav-h) - var(--reader-h) - .8rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: .5rem;
+  background: white;
+  border-radius: 0 0 var(--radius) var(--radius);
+  color: var(--ink);
+  box-shadow: 0 18px 28px #061b2352;
+}
+.stella-bar .post-toc {
+  position: static;
+  width: auto;
+  grid-template-columns: 1fr;
+  padding: 0;
+  border: none;
+  max-height: none;
+  box-shadow: none;
+  overflow: visible;
+}
+.stella-panel :focus-visible { outline-color: var(--accent); outline-offset: -3px; }
+.stella-bar .post-toc a:is(:hover, :focus-visible) { color: white; }
+@media (max-width: 960px) {
+  .stella-bar { gap: .5rem; padding-right: 2%; }
+  .stella-bar .stella-brand { margin-right: auto; }
+  .stella-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: .5rem;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid var(--line);
+    gap: .35rem;
+  }
+  .stella-links a {
+    justify-content: center;
+    background: #0b1b21;
+    color: white;
+    padding: .35rem;
+    border-radius: 6px;
+    font-size: .88rem;
+  }
+}
+@media (max-width: 360px) {
+  .stella-bar .stella-brand { font-size: 1rem; gap: .3rem; }
+  .stella-bar .stella-links a { font-size: .8rem; white-space: normal; }
+}

@@ -355,6 +355,7 @@ function setupPlayback(root, { name, duration, advance, live, hoverAreas, progre
     const first = Math.max(0, Math.min(last, Math.round(track.scrollLeft / step)));
     if (first === start) return;
     start = first;
+    frames.forEach((frame, i) => frame.classList.toggle("is-current", i === first));
     back.disabled = first === 0;
     forward.disabled = first === last;
     seek.value = first + 1;
@@ -368,14 +369,22 @@ function setupPlayback(root, { name, duration, advance, live, hoverAreas, progre
 
   function measure() {
     step = frames[1].getBoundingClientRect().left - frames[0].getBoundingClientRect().left;
-    visible = Math.round(track.clientWidth / step);
+    visible = Math.min(frames.length, Number(getComputedStyle(track).getPropertyValue("--visible")));
     last = frames.length - visible;
     seek.max = last + 1;
     start = null;
     sync();
   }
 
-  const moveTo = (index, behavior = "auto") => track.scrollTo({ left: index * step, behavior });
+  function moveTo(index, behavior = "auto") {
+    track.scrollTo({ left: index * step, behavior });
+    // Keep the centred caption in the same frame as a jump on the slider.
+    if (behavior === "instant") sync();
+  }
+  track.addEventListener("focusin", event => {
+    const target = frames.indexOf(event.target);
+    if (visible === 1 && target >= 0 && target !== start) moveTo(target);
+  });
   function browse(index, behavior) {
     playback.pause();
     moveTo(index, behavior);

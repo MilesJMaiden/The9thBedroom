@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="../images/logo.svg">
+  <title>Stella Heroes pilot guide | 9TH BEDROOM</title>
+  <meta name="description" content="Compare Runner and Rigger loadouts, try the freight bridge puzzle and learn how to get your crew home from Extended Relay 07 in Stella Heroes.">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../article.css">
+  <link rel="stylesheet" href="stella-nav.css">
+  <link rel="stylesheet" href="stella-guide.css">
+  <script defer src="../js/site.js"></script>
+  <script defer src="../js/blogpost.js"></script>
+  <script defer src="../js/stella-guide.js"></script>
+</head>
+<body class="blog-post-page" data-page="projects" data-stella="guide">
+  <header class="site-header"><a href="../index.html">9TH BEDROOM</a></header>
+  <main id="main">
+    <article id="top" class="post-container pilot-guide">
+      <section class="blog-post-hero post-section band">
+        <div class="game-spotlight guide-cover">
+          <div>
+            <div class="feature-meta"><span class="feature-category">Stella Heroes</span><span class="feature-topic">Relay 07</span></div>
+            <h1 class="post-title">Pilot guide</h1>
+            <p>Pick your kit on the crew ship, line up the freight bridge and bring a fallen pilot back before the last call for pickup.</p>
+            <div class="post-actions">
+              <a class="btn" href="#loadout">Try the armoury ↓</a>
+              <a class="btn" href="#extended">Bridge puzzle ↓</a>
+            </div>
+          </div>
+          <div class="art-frame">
+            <a href="../images/preview/stella-heroes-launch.webp" data-lightbox="guide" data-title="Stella Heroes · Boarding the pods · Concept art">
+              <img src="../images/preview/stella-heroes-launch.webp" width="1672" height="941" alt="Three helmeted pilots cross the launch bay towards their individual drop pods.">
+              <span>Concept art</span>
+            </a>
+            <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
+          </div>
+        </div>
+        <p class="guide-note">These examples use the current desktop prototype. The numbers can change, and the VR controls still need headset testing. I’ll replace the AI-generated concept art with original artwork as development progresses.</p>
+        <nav class="post-toc" aria-label="In the pilot guide">
+          <a href="#loadout">The ship’s armoury</a>
+          <a href="#extended">The freight bridge</a>
+          <a href="#encounters">Bays and side routes</a>
+          <a href="#recovery">Crew Recovery</a>
+          <a href="#pickup">Defending the pad</a>
+          <a href="#rejoin">Rejoining a crew</a>
+        </nav>
+      </section>
+
+      <section class="post-section guide-section" id="loadout">
+        <h2>What will you take?</h2>
+        <p>Start in your quarters. The Runner fires faster with Overdrive. The Rigger takes less damage with Guard. Both can dash with boots or hover with a jetpack. Each class remembers its own kit.</p>
+        <div class="kit-console game-spotlight" hidden>
+          <div class="kit-switches">
+            <fieldset>
+              <legend>Combat class</legend>
+              <label><input type="radio" name="role" value="runner" checked>Runner</label>
+              <label><input type="radio" name="role" value="rigger">Rigger</label>
+            </fieldset>
+            <fieldset>
+              <legend>Movement</legend>
+              <label><input type="radio" name="gear" value="boots" checked>Dash boots</label>
+              <label><input type="radio" name="gear" value="pack">Jetpack</label>
+            </fieldset>
+            <fieldset>
+              <legend>Armour · Level 4 preview</legend>
+              <label><input type="checkbox" name="helmet">Helmet</label>
+              <label><input type="checkbox" name="torso" checked>Torso</label>
+              <label><input type="checkbox" name="legs">Legs</label>
+            </fieldset>
+          </div>
+          <section class="kit-readout" aria-label="Loadout preview" aria-live="polite" aria-atomic="true">
+            <div class="console-label" id="suit-name"></div>
+            <h3 id="ability"></h3>
+            <p id="kit-effect"></p>
+            <p id="movement"></p>
+            <strong id="bonus"></strong>
+            <div class="bonus-track" aria-hidden="true"></div>
+          </section>
+        </div>
+        <p class="guide-note">Try switching classes to see which gear you picked for each one. This preview resets when you leave. In the game, use the quarters mirror to inspect your suit and save each class’s kit on the ship.</p>
+        <details class="guide-fold">
+          <summary>What does class XP unlock?</summary>
+          <p>XP goes to the class you deployed with. Your first upgrade is a shorter, stronger version of your starting ability. You can always switch back.</p>
+          <div class="table-scroll">
+            <table aria-label="Prototype class progression">
+              <thead><tr><th scope="col">Class XP</th><th scope="col">Runner</th><th scope="col">Rigger</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">0</th><td>Overdrive · double fire rate for 4 seconds</td><td>Guard · halve incoming damage for 4 seconds</td></tr>
+                <tr><th scope="row">200</th><td>Burst · quadruple fire rate for 2 seconds</td><td>Bulwark · block 75% of damage for 2 seconds</td></tr>
+                <tr><th scope="row">500</th><td>Repeater · faster shots with a 12 m reach</td><td>Driver · slower shots that hit twice as hard</td></tr>
+                <tr><th scope="row">900</th><td>Vector armour · up to 10% faster on foot</td><td>Plate armour · up to 10 extra shield points</td></tr>
+                <tr><th scope="row">1,400</th><td>Lagoon cannon finish</td><td>Nebula cannon finish</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Paint and shoulder trim change how you look. Only protective fittings affect your stats. <a href="../blogPost/13_PERSONAL_stellaHeroes.html#debrief">See how two pilots earned different XP on the same run.</a></p>
+        </details>
+      </section>
+
+      <section class="post-section guide-section" id="extended">
+        <h2>Cross the freight bridge</h2>
+        <p>The ship’s chart offers two routes. <a href="../blogPost/13_PERSONAL_stellaHeroes.html#relay-07">Classic</a> takes you straight to the antenna through the junction. Extended puts six bays on the other side of a lift. Use the same seed to fly the same layout again.</p>
+        <div class="lift-console game-spotlight" hidden>
+          <div class="lift-screen">
+            <div class="console-label">Relay 07 &nbsp; / &nbsp; Freight lift</div>
+            <div class="lift-shaft" aria-hidden="true">
+              <div class="deck">A</div>
+              <div class="deck">B</div>
+              <div class="deck">C</div>
+            </div>
+            <div class="lift-status" role="status" aria-atomic="true"></div>
+          </div>
+          <div class="lift-panel">
+            <h3>Level all three decks</h3>
+            <p>Each switch moves two decks at once. They cycle from low to level to high, then drop back to low. Line them up with the dashed line to open the crossing.</p>
+            <div class="switch-pair">
+              <button type="button" class="btn" data-pair="0" aria-label="Cycle decks A and B">A + B</button>
+              <button type="button" class="btn" data-pair="1" aria-label="Cycle decks B and C">B + C</button>
+            </div>
+            <button class="lift-reset" type="button">Reset puzzle</button>
+          </div>
+        </div>
+        <details class="guide-fold">
+          <summary>Bridge hint</summary>
+          <p>The left switch always moves A. The right one always moves C. Get those two level and B will meet them. From the starting position, press A + B once and B + C twice. The bridge stays level on the way back.</p>
+        </details>
+      </section>
+
+      <section class="post-section guide-section" id="encounters">
+        <h2>Beyond the lift</h2>
+        <p>Follow the mint signs to the antenna. Until you lock the bearing, your map only shows the rooms you’ve entered. You can still see a living teammate’s marker up to three doorways away.</p>
+        <div class="field-columns">
+          <div>
+            <h3>Watch the fins</h3>
+            <p>The Foldmantle turns towards a pilot. Step behind its fan and it can block a Sentry’s shot. It blocks yours too. Once the fins curl, you have a second left to cross.</p>
+            <a href="../blogPost/13_PERSONAL_stellaHeroes.html#prototype">See the desktop view ↗</a>
+          </div>
+          <div>
+            <h3>Search Cargo</h3>
+            <p>Try seed 1 at the chart. Take the Heliograph and the spare card in Cargo, use the radio bypass and restore the uplink. Whoever extracts with the card gets the trophy in their quarters.</p>
+            <a href="stella-heroes.html#loot">What else comes home? ↗</a>
+          </div>
+          <div>
+            <h3>Tune the antenna</h3>
+            <p>Adjust both dials until the signal peaks, then lock the bearing. The whole map opens up. The service bay’s radio switch is a separate, optional stop.</p>
+            <a href="../blogPost/13_PERSONAL_stellaHeroes.html#relay-07">Try the Classic route ↗</a>
+          </div>
+        </div>
+        <h3>Taking the long way round</h3>
+        <p>These encounters are optional. Your crew can reach the uplink without finishing any of them.</p>
+        <details class="guide-fold">
+          <summary>Foundry · Rivet and Ram</summary>
+          <p>Step over the amber line to engage. Rivet strafes and lines up a rifle shot. Break sight or interrupt the lock. Ram charges down a marked strip. Dodge across it after the charge starts or put a pillar in the way. You can retreat through the entrance.</p>
+        </details>
+        <details class="guide-fold">
+          <summary>Citadel · One boss per eligible run</summary>
+          <p>There’s no Citadel on Survey. On Standard, the crew’s combined class levels must reach twice the pilot count. On Veteran it’s always there. Check the chart before you launch.</p>
+          <p>Jump over Crucible’s moving shockwave. When Spindle marks your feet, get clear and take the balcony for a better shot at its core. If Bastion locks on, lead the slow homing missile into a pillar.</p>
+        </details>
+        <details class="guide-fold">
+          <summary>Lava Ascent · Wait for your crew</summary>
+          <p>Get everyone onto the start strip before sealing the room. Cross six staggered steps and reach the seventh landing together before the lava catches up. Ordinary jumps are enough. In this prototype a failed climb drains the room for another try.</p>
+        </details>
+      </section>
+
+      <section class="post-section guide-section" id="recovery">
+        <h2>Get a teammate back</h2>
+        <div class="rescue-brief">
+          <div>
+            <h3>While the glove is lit</h3>
+            <p>You have 30 seconds to finish a three-second hold. Stay within 1.5 metres with a clear path between you. In VR, grip the raised palm with your primary hand. On desktop, hold <kbd>Space</kbd>. The suit raises the glove for the downed pilot.</p>
+            <p>A field rescue restores 35% health and leaves the pilot’s one return from death available. In solo play you can revive yourself once, but full death ends the mission.</p>
+          </div>
+          <div class="art-frame">
+            <a href="../images/preview/stella-heroes-rescue-through-the-glass.webp" data-lightbox="guide" data-title="Stella Heroes · Crew Recovery · Concept art">
+              <img loading="lazy" src="../images/preview/stella-heroes-rescue-through-the-glass.webp" width="1672" height="941" alt="Two pilots reach towards each other on opposite sides of the chamber glass. A sample glows in the socket.">
+              <span>Concept art</span>
+            </a>
+            <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
+          </div>
+        </div>
+        <h3>After the glove goes dark</h3>
+        <ol>
+          <li><strong>Find the sample.</strong> In co-op, it takes one inventory slot. If it would fall out of reach, look on the last safe floor. There’s no delivery timer while the pilot stays with the crew.</li>
+          <li><strong>Repair the station.</strong> Insert the sample in Crew Recovery. One pilot uses both hands. On desktop, hold <kbd>F</kbd> to start the left pin, then add <kbd>J</kbd> for the right. Hold both in the green bands.</li>
+          <li><strong>Leave space.</strong> The station tries pad A, then B. If both are occupied, keep holding while a crewmate steps aside. The sample stays in place until the pilot can return.</li>
+        </ol>
+        <p>The pilot comes back at full health with empty shields. A second death leaves them spectating for the rest of the mission.</p>
+        <a class="btn" href="stella-heroes.html#rescue-gallery">Follow both rescue routes ↗</a>
+      </section>
+
+      <section class="post-section guide-section" id="pickup">
+        <h2>Pick your moment</h2>
+        <p>On Extended, the difficulty you choose at the chart changes the trip back. You can skip each fight on the way in, but you might meet the same machines on the bridge.</p>
+        <div class="field-columns">
+          <div><h3>Survey</h3><p>Patrols stay in their bays. Take your time exploring the route and learning the controls.</p></div>
+          <div><h3>Standard</h3><p>Once you lock the antenna, surviving Welders can follow you back. Your landing room stays safe until you call for pickup.</p></div>
+          <div><h3>Veteran</h3><p>Expect the same pursuit, plus one extra pair of Welders when pickup starts. Even a clear route won’t stop that pair arriving.</p></div>
+        </div>
+        <p>Only connected, living pilots inside the ring at zero get out. If the last defender leaves, the call stops and the shelter is safe again. Someone has to return and start the full countdown.</p>
+        <a class="btn" href="stella-heroes.html#extraction">Try the extraction terminal ↗</a>
+      </section>
+
+      <section class="post-section guide-section" id="rejoin">
+        <h2>What if a pilot disconnects?</h2>
+        <p>The local co-op prototype holds a missing pilot’s place for <strong>45 seconds</strong>. Their suit can’t keep the countdown running. A teammate still on the pad can hold it for the crew.</p>
+        <h3>Before time runs out</h3>
+        <p>If you’re waiting aboard the ship, look for the lit ring at your numbered pod. Rejoin the same flight to reclaim your kit. Trying again doesn’t give you another 45 seconds.</p>
+        <h3>When the place expires</h3>
+        <p>During a run, new loot drops in a field bag. A teammate can recover it. The missing pilot loses this run’s XP and credit share. The crew’s shares stay the same. If the missing pilot was carrying someone else’s sample, the crew can still collect it. The missing pilot’s own sample expires with their place.</p>
+        <aside class="callout">
+          <p><strong>If the host goes offline</strong>, the design calls for play to pause until the crew can confirm a replacement and the last agreed mission state. After extraction, the new host would lead the next flight from the same ship. Everyone keeps their cabin and pod. I still need to verify a full handover between separate PCs.</p>
+        </aside>
+        <a href="../blogPost/13_PERSONAL_stellaHeroes.html#interrupted">Read about an interrupted repair ↗</a>
+      </section>
+
+      <nav class="post-nav" aria-label="Project navigation">
+        <a href="#top">Back to top</a>
+        <a href="stella-heroes.html" class="btn">Stella Heroes overview</a>
+        <a href="../blogPost/13_PERSONAL_stellaHeroes.html">Development notes ↗</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="site-footer"></footer>
+</body>
+</html>

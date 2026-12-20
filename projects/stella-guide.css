@@ -1,0 +1,215 @@
+/* Stella Heroes pilot guide */
+.pilot-guide { --page-width: min(90%, 1320px); }
+.pilot-guide .blog-post-hero { padding-block: clamp(1.3rem, 3vw, 3rem); }
+.guide-cover { grid-template-columns: 42% 58%; }
+.guide-cover > div:first-child { padding: clamp(1.5rem, 3.4vw, 3.3rem) 0 clamp(1.5rem, 3.4vw, 3.3rem) clamp(1.5rem, 3.4vw, 3.3rem); }
+.guide-cover .post-title { margin-top: .22em; font-size: clamp(2.8rem, 5.7vw, 5.4rem); }
+.guide-cover p { line-height: 1.5; max-width: 36ch; color: #e0ebea; text-wrap: pretty; }
+.guide-cover .btn, .switch-pair .btn { background: var(--mint); color: var(--night); border-color: transparent; }
+.guide-cover .btn + .btn { background: transparent; color: white; border-color: #ffffff80; }
+.guide-cover .btn:is(:hover, :focus-visible), .switch-pair .btn:enabled:is(:hover, :focus-visible) {
+  background: white;
+  color: var(--night);
+}
+.guide-cover .art-frame { align-self: stretch; }
+.guide-cover a[data-lightbox] { height: 100%; mask-image: linear-gradient(90deg, transparent, black 24%); }
+.guide-cover a[data-lightbox] img { height: 100%; object-fit: cover; max-height: none; }
+.pilot-guide a[data-lightbox] span {
+  position: absolute;
+  bottom: .85rem;
+  right: 1rem;
+  color: white;
+  background: #07181bd4;
+  border-radius: 5px;
+  padding: .38rem .6rem;
+  font: 600 .74rem/1.3 var(--mono);
+}
+.pilot-guide a[data-lightbox] span::after { content: " ⤢" / ""; }
+.pilot-guide .guide-note { margin: 0; font-size: .95rem; color: var(--muted); text-wrap: pretty; }
+.pilot-guide .post-section.guide-section { padding-inline: var(--page-inset); }
+.guide-section > h2 { margin-top: 0; }
+.guide-section > :is(p, ol, .callout) { max-width: 75ch; text-wrap: pretty; }
+.guide-section > .guide-note { margin-block: 1rem; }
+.guide-section > :last-child { margin-bottom: 0; }
+.guide-section .game-spotlight { margin-top: 1.6rem; }
+.guide-section :is(.game-spotlight, .field-columns) :is(p, label) { line-height: 1.5; text-wrap: pretty; }
+.guide-section :is(.game-spotlight, .field-columns, .rescue-brief) h3 { margin-top: 0; }
+.guide-fold { margin-top: .6rem; background: #ffffffcf; border: 1px solid #19382c38; border-radius: var(--radius); }
+.guide-fold summary { cursor: pointer; padding: .85rem 1.25rem; font-weight: 700; line-height: 1.45; }
+.guide-fold summary::marker { color: var(--accent); }
+.guide-fold summary:hover { color: var(--accent); }
+.guide-fold > :not(summary) { margin: 0 1.25rem 1.15rem; }
+.guide-fold table { min-width: 0; }
+.guide-fold :is(td, th) { padding: .75rem; line-height: 1.45; }
+.guide-fold tbody th { background: #e5efe9; color: #164d40; }
+.field-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin: 1.6rem 0;
+}
+.field-columns > div {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.1rem, 2vw, 2rem);
+  border: 1px solid #19382c26;
+  border-top: 4px solid #217260;
+  border-radius: var(--radius);
+  background: white;
+  box-shadow: 0 6px 16px #123d340c;
+}
+.field-columns > div:nth-child(2) { border-top-color: #d19336; }
+.field-columns > div:last-child { border-top-color: #223d50; }
+.field-columns p { margin-top: 0; }
+.field-columns p:last-child { margin-bottom: 0; }
+.field-columns a { margin-top: auto; font-size: 1rem; font-weight: 600; }
+.rescue-brief { display: grid; align-items: center; grid-template-columns: 1fr 1fr; gap: 4%; }
+.rescue-brief p:last-child { margin: 0; }
+
+/* The armoury */
+.kit-console, .lift-console {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  --panel-inset: clamp(1.5rem, 3.3vw, 3rem);
+}
+.kit-switches, .kit-readout, .lift-panel, .lift-screen { padding: var(--panel-inset); }
+.kit-switches fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.kit-switches fieldset + fieldset { margin-top: 1.4rem; }
+.kit-switches legend, .console-label, .lift-status {
+  font: 700 .83rem/1.4 var(--mono);
+  letter-spacing: .055em;
+  text-transform: uppercase;
+  color: var(--mint);
+  padding: 0;
+  margin-bottom: .55rem;
+}
+.kit-switches label {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 48px;
+  flex: 1 0 auto;
+  padding: .55rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid #8aaea9;
+  border-radius: 6px;
+}
+.kit-switches input { margin: 0; accent-color: #0b5346; width: 1em; height: 1em; }
+.kit-switches label:has(:checked) { color: var(--night); background: var(--mint); border-color: transparent; }
+.kit-switches label:hover { border-color: white; }
+.kit-switches label:has(:focus-visible) { outline: 2px solid white; outline-offset: 3px; }
+.kit-switches input:focus-visible { outline: none; }
+.kit-readout {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+  background: radial-gradient(ellipse at top right, #b5592633, transparent 75%), #1d252a;
+  --signal: #ffbe73;
+  font-size: clamp(1rem, 1.25vw, 1.16rem);
+}
+[data-role="rigger"] .kit-readout { --signal: var(--mint); background: radial-gradient(ellipse at top right, #39dfb32a, transparent 75%), #10292d; }
+.kit-readout .console-label, .kit-readout strong { color: var(--signal); }
+.kit-readout h3, .lift-panel h3 { margin-bottom: .5em; font-size: clamp(1.75rem, 2.6vw, 2.6rem); letter-spacing: -.035em; }
+.kit-readout p { margin: 0 0 .85rem; color: #edf3f2; }
+.kit-readout strong { margin-top: .5rem; }
+.bonus-track {
+  margin-top: .6rem;
+  height: .75rem;
+  background: linear-gradient(90deg, var(--signal) var(--bonus), #ffffff21 var(--bonus));
+  mask-image: repeating-linear-gradient(90deg, #000 0 calc(10% - 4px), transparent calc(10% - 4px) 10%);
+}
+
+/* The two switches move the three deck indicators along the lift rails. */
+.lift-screen {
+  background: #0e2630;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.lift-shaft {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2%;
+  height: 14rem;
+  margin-block: .6rem 1rem;
+  border: 1px solid #49636a;
+  border-radius: var(--radius);
+  background: linear-gradient(#7092a118 1px, transparent 1px) center/1.25rem 1.25rem,
+    linear-gradient(90deg, #7092a118 1px, transparent 1px) center/1.25rem 1.25rem, #0b1923;
+}
+.lift-shaft::before {
+  position: absolute;
+  content: "";
+  inset: 50% 0 auto;
+  border-top: 2px dashed var(--mint);
+}
+.deck {
+  position: relative;
+  width: 25%;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  color: #ffd38c;
+  background: #382e26;
+  border: 2px solid currentColor;
+  border-radius: .28rem;
+  font: 800 1.25rem/1 var(--mono);
+}
+.deck::after {
+  position: absolute;
+  content: "";
+  inset: auto 0 0;
+  height: .3rem;
+  background: repeating-linear-gradient(-45deg, currentColor 0 .35rem, transparent .35rem .65rem);
+}
+.deck[data-height="Low"] { transform: translateY(4rem); }
+.deck[data-height="High"] { transform: translateY(-4rem); }
+.deck[data-height="Level"] { color: var(--mint); background: #164439; }
+.is-level .lift-shaft::before { border-style: solid; box-shadow: 0 0 10px var(--mint); }
+.lift-status { margin: 0; min-height: 2.8em; letter-spacing: .025em; }
+.switch-pair { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.switch-pair .btn { padding-block: .8rem; font: 700 1.15rem/1.4 var(--mono); }
+.lift-reset { font-size: 1rem; text-decoration: underline; text-underline-offset: .24rem; min-height: 44px; margin-top: .5rem; }
+.lift-reset:hover { color: var(--mint); }
+@media (prefers-reduced-motion: no-preference) {
+  .deck { transition: transform .35s ease, color .25s, background-color .25s; }
+}
+@media (max-width: 960px) {
+  .guide-cover { grid-template-columns: 1fr; }
+  .guide-cover .art-frame { grid-row: 1; }
+  .guide-cover a[data-lightbox] { mask-image: linear-gradient(0deg, transparent, black 22%); }
+  .guide-cover > div:first-child { padding: .7rem 1.5rem 1.8rem; }
+  .guide-cover p { max-width: 55ch; }
+  .kit-switches label { padding-inline: .75rem; }
+}
+@media (max-width: 800px) {
+  .kit-console, .lift-console, .rescue-brief, .field-columns { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .kit-console, .lift-console { --panel-inset: 1.15rem; }
+  .field-columns, .rescue-brief { gap: 1rem; }
+  .kit-switches fieldset + fieldset { margin-top: 1rem; }
+  .lift-shaft { height: 12rem; }
+  .lift-status { min-height: 1.4em; }
+}
+@media (max-width: 560px) {
+  .guide-cover .post-title { font-size: 2.45rem; }
+  .guide-cover .btn { font-size: .9rem; padding-inline: .7rem; }
+  .kit-switches fieldset { gap: .4rem; }
+  .kit-switches label { gap: .4rem; font-size: .9rem; padding-inline: .55rem; min-height: 44px; }
+  .kit-switches input { width: .95rem; height: .95rem; }
+  .guide-fold > .table-scroll { margin: 0 .45rem .9rem; }
+  .guide-fold :is(td, th) { padding: .55rem .35rem; font-size: .87rem; }
+  .guide-fold tr > :first-child { width: 18%; }
+}

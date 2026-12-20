@@ -10,11 +10,12 @@
   <link rel="stylesheet" href="../article.css">
   <link rel="stylesheet" href="stella-heroes.css">
   <link rel="stylesheet" href="relay-07.css">
+  <link rel="stylesheet" href="../projects/stella-nav.css">
   <script defer src="../js/site.js"></script>
   <script defer src="../js/blogpost.js"></script>
   <script defer src="../js/relay-07.js"></script>
 </head>
-<body class="blog-post-page" data-page="studies">
+<body class="blog-post-page" data-page="studies" data-stella="notes">
   <header class="site-header"><a href="../index.html">9TH BEDROOM</a></header>
   <main id="main">
     <article id="top" class="post-container">
@@ -61,11 +62,13 @@
           <a href="#debrief">Rescue debrief</a>
           <a href="#input">The input tests</a>
           <a href="#rescue">The rescue</a>
+          <a href="#interrupted">An interrupted repair</a>
           <a href="#tracking">Tracking loss</a>
           <a href="#extraction">The last reset</a>
           <a href="#loot">Who keeps the loot?</a>
           <a href="#playtest">Playtest plan</a>
           <a href="#relay-07">Relay 07 mission map</a>
+          <a href="#future-missions">Beyond Relay 07</a>
         </nav>
       </section>
 
@@ -264,9 +267,14 @@ CollectionAssert.AreEqual(
             light up. I want you to feel confident you’ve got them without looking away to read a prompt.
           </p>
           <p>
-            In the prototype, hold <kbd>Space</kbd> on desktop or squeeze the controller grip
-            in VR. The host checks that you’re close enough and that there’s a clear line
-            between you. I still want to try the exact moment the gloves meet in a headset.
+            The suit now presents the left palm 90 cm above the ground, even if the
+            downed player’s controller loses tracking. I want a seated player to be able
+            to help. I still need to check that height in a headset.
+          </p>
+          <p>
+            Touch the ring with your primary hand and squeeze the grip, or hold
+            <kbd>Space</kbd> on desktop. Stay within 1.5 metres and keep the path clear.
+            The three-second hold has to finish inside the 30-second rescue window.
           </p>
           <a href="../projects/stella-heroes.html#rescue">Compare the two rescue illustrations ↗</a>
         </div>
@@ -277,6 +285,31 @@ CollectionAssert.AreEqual(
           </a>
           <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
         </figure>
+      </section>
+
+      <section class="post-section" id="interrupted">
+        <h2>When the repair stops halfway</h2>
+        <p>
+          Imagine I’ve delivered your sample. My left hand has one pin in the green
+          band and my right is nearly there. Then the host drops out.
+          What should the next person find at the station?
+        </p>
+        <p>
+          In my local tests I’m checking the last state the crew confirmed.
+          If that includes the delivery, the station keeps the sample and the two pin
+          positions. It lets go of my hands. Time spent waiting can’t finish the repair.
+        </p>
+        <p>
+          The design lets one teammate take both controls and complete a fresh hold.
+          If both return pads are occupied, the station asks someone to move. It keeps
+          your one return available until there’s a clear place to stand.
+        </p>
+        <aside class="callout">
+          <p><strong>Still to test on separate PCs.</strong> Saving the positions in a local
+          test is one step. I still need to see the crew resume the same repair after a
+          real network interruption.</p>
+        </aside>
+        <a class="text-link" href="../projects/stella-heroes-guide.html#recovery">Read the recovery procedure ↗</a>
       </section>
 
       <section class="post-section" id="tracking">
@@ -293,9 +326,9 @@ CollectionAssert.AreEqual(
         </p>
         <aside class="callout">
           <p>
-            <strong>Did you let go?</strong> I can’t tell from a missing reading. Cancelling at the
-            first gap could cost you a rescue. Reusing the last reading could let you finish one
-            after you’ve walked away.
+            <strong>Did you let go?</strong> I can’t tell from a missing reading.
+            In the current design a loss of tracking interrupts the hold. In a headset,
+            I want to check that both players can tell when they need to try again.
           </p>
         </aside>
         <p>
@@ -511,7 +544,7 @@ CollectionAssert.AreEqual(
               <p id="hall-note">Turn both dials to find the strongest signal, then lock the bearing. You’ll see the full map and every living teammate. Call for pickup back at the pad.</p>
               <p id="radio-note">Three doorways apart, you can still see your teammate’s marker. I plan to introduce radio static at that distance. This free switch would clear it, even before you restore the uplink.</p>
               <p id="locker-note">Spend a charge to open the locker. Anyone on the crew can then collect the 60 credits. The crew gets paid if extraction succeeds.</p>
-              <p id="sample-note">In co-op a sample takes one inventory slot. Deliver it, then use both hands to align the repair pins. Each pilot can return from death once per mission.</p>
+              <p id="sample-note">A sample takes one slot. Deliver it, align both pins and keep a return pad clear. Each pilot can return from death once per co-op mission.</p>
               <p id="cctv-note">I want fallen pilots to watch the rescue on CCTV and listen to the crew. Only other spectators would hear them speak.</p>
             </div>
           </div>
@@ -631,6 +664,34 @@ CollectionAssert.AreEqual(
           <span>Classic Relay 07 &nbsp; / &nbsp; VR and desktop</span>
           <span>Simplified walkthrough</span>
         </div>
+      </section>
+
+      <section class="post-section" id="future-missions">
+        <h2>Beyond Relay 07</h2>
+        <p>
+          On Relay 07 you climb into a drop pod. What if the next time the crew
+          gathers at the chart, everyone heads for the bridge? I’m sketching two
+          mission ideas. Neither is playable yet.
+        </p>
+        <h3>A night drop</h3>
+        <p>
+          Imagine landing on a dark street. You can hear a transit beacon somewhere
+          above the shuttered shops. Follow it up to the railway and you get your
+          first clear view of the target. On the way back, could you find your way
+          to the pods by sound alone?
+        </p>
+        <h3>A station heist</h3>
+        <p>
+          I’d like to put one player at the helm and give the gunners different
+          fields of fire. If the heavy cannon can’t reach a target, the gunner
+          has to ask the pilot to bank. Once you dock, everyone goes in on foot.
+          Taking the treasure starts a chase back to the very ship you flew in on.
+        </p>
+        <p>
+          The question I want to solve first is how a solo pilot could handle
+          that approach with nobody at the guns.
+        </p>
+        <a class="btn" href="../projects/stella-heroes-guide.html#extended">Try the current freight bridge puzzle ↗</a>
       </section>
 
       <nav class="post-nav" aria-label="Case study navigation">

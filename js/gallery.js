@@ -235,8 +235,6 @@ const homeGallery = (() => {
     "flower-character-turnarounds.jpg",
     "vegetable-character-designs.jpg",
     "still-life-with-bottles-bread-and-fish.jpg",
-    reel("terraced-houses-in-ink.jpg"),
-    "two-line-portraits.jpg",
     "character-expressions-and-proportions.jpg",
     "annotated-robot-mechanisms.jpg",
     "horse-movement-sequence.jpg",
@@ -249,7 +247,6 @@ const homeGallery = (() => {
     "room-perspective-and-object-studies.jpg",
     "character-heads-and-expressions.jpg",
     "bird-animation-sequence.jpg",
-    reel("pub-interior-illustration.jpg"),
     "figure-proportions-from-three-angles.png"
   ], "Academic");
 
