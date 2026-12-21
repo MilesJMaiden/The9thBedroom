@@ -5,10 +5,10 @@
   const art = gallery.querySelector(".story-art");
   const actions = gallery.querySelector(".story-actions");
   const routes = {
-    "go-back": [["Reach them in time", "look-up"], ["Arrive too late", "still-here"]],
-    "look-up": [["Take their hand", "the-last-step"], ["What if help comes late?", "still-here"]],
-    "still-here": [["Follow the sample", "through-the-glass"], ["Try the hand rescue", "look-up"]],
-    "through-the-glass": [["Return to the pad", "the-last-step"], ["Revisit the CCTV room", "still-here"]]
+    "go-back": [["Field revive", "look-up"], ["After death", "still-here"]],
+    "look-up": [["Return to pad", "the-last-step"], ["After death", "still-here"]],
+    "still-here": [["Deliver sample", "through-the-glass"], ["Field revive", "look-up"]],
+    "through-the-glass": [["Return to pad", "the-last-step"], ["CCTV", "still-here"]]
   };
   let alternate = "still-here";
   const current = () => scenes.find(scene => scene.checked);
@@ -18,7 +18,7 @@
     if (scene === "look-up") alternate = "still-here";
     if (scene === "still-here" || scene === "through-the-glass") alternate = "look-up";
     const choices = scene === "the-last-step" ?
-      [["Start again", "go-back"], ["Take the other route", alternate]] : routes[scene];
+      [["Start again", "go-back"], ["Other route", alternate]] : routes[scene];
     choices.forEach(([label, target], index) => {
       const button = actions.children[index];
       button.textContent = label;
@@ -49,7 +49,7 @@
   }
 
   gallery.addEventListener("change", changeScene);
-  document.querySelector('#return a[href="#rescue-gallery"]').addEventListener("click", () => {
+  document.querySelector('.terminal a[href="#rescue-gallery"]').addEventListener("click", () => {
     scenes[0].checked = true;
     updateChoices();
   });

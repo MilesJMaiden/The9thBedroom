@@ -308,21 +308,28 @@ function setupPlayback(root, { name, duration, advance, live, hoverAreas, progre
   images.forEach(image => image.addEventListener("load", enableRescue, { once: true }));
   enableRescue();
 
-  action.addEventListener("click", async () => {
-    if (action.hasAttribute("aria-disabled")) return;
-    if (game.classList.contains("revived")) {
+  // A tap starts the web preview. A second tap interrupts the same three-second timer.
+  let interval;
+  action.addEventListener("click", () => {
+    if (interval || game.classList.contains("revived")) {
+      clearInterval(interval);
+      interval = null;
+      progress.style.removeProperty("stroke-dashoffset");
       game.classList.remove("revived");
       label.textContent = initialLabel;
       return;
     }
-    if (!motion.matches && progress.animate) {
-      action.setAttribute("aria-disabled", "true");
-      label.textContent = "Reviving…";
-      await progress.animate({ strokeDashoffset: [1, 0] }, 850).finished;
-      action.removeAttribute("aria-disabled");
-    }
-    game.classList.add("revived");
-    label.textContent = "Reset scene";
+    const started = performance.now();
+    label.textContent = "Cancel revive";
+    interval = setInterval(() => {
+      const fraction = Math.min(1, (performance.now() - started) / 3000);
+      if (!motion.matches) progress.style.strokeDashoffset = 1 - fraction;
+      if (fraction < 1) return;
+      clearInterval(interval);
+      interval = null;
+      game.classList.add("revived");
+      label.textContent = "Reset scene";
+    }, 50);
   });
 })();
 

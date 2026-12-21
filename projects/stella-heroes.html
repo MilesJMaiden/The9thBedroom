@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="../images/logo.svg">
   <title>Stella Heroes | VR-first sci-fi extraction | 9TH BEDROOM</title>
-  <meta name="description" content="Stella Heroes is a VR-first extraction game for 1–5 players. Build a pilot’s kit, explore Relay 07 and decide when to risk a rescue. In development for Steam Frame and desktop.">
+  <meta name="description" content="Stella Heroes is a VR-first extraction game for 1–5 players. Compare loadouts, explore Relay 07 and try the extraction controls. In development for Steam Frame and desktop.">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../article.css">
   <link rel="stylesheet" href="stella-heroes.css">
+  <link rel="stylesheet" href="stella-scenes.css">
   <link rel="stylesheet" href="stella-nav.css">
   <script defer src="../js/site.js"></script>
   <script defer src="../js/blogpost.js"></script>
+  <script defer src="../js/pickup.js"></script>
   <script defer src="../js/rescue-gallery.js"></script>
 </head>
 <body class="blog-post-page project-page" data-page="projects" data-stella="game">
@@ -32,9 +34,7 @@
               <li>OpenXR</li>
             </ul>
             <p class="post-subtitle">
-              You’ve restored the uplink. Your hand hovers over the extraction button
-              when a voice cuts through the static.
-              <strong>“Can you come back for me?”</strong>
+              A co-op shooter built in Godot. Drop into Relay 07 or fly your ship to an orbital station and steal a relic.
             </p>
             <div class="post-actions">
               <a class="btn primary" href="#mission">Explore the game <span aria-hidden="true">↓</span></a>
@@ -50,26 +50,27 @@
             <a class="terminal-link" href="#extraction"><span>Use terminal</span></a>
           </div>
         </div>
-        <p class="art-note">I’m using AI-generated concept art to show how Stella Heroes plays. I plan to replace it with original artwork as development progresses.</p>
+        <p class="art-note">The AI-generated concepts illustrate mechanics. I’ll replace them with original artwork during development.</p>
         <nav class="mission-links" aria-label="Interactive previews">
           <a href="stella-heroes-guide.html#loadout">
             <span>Pilot guide</span>
             <strong>Build your loadout</strong>
-            Compare the Runner and Rigger in the ship’s armoury.
+            Compare Runner and Rigger equipment.
           </a>
           <a href="../blogPost/13_PERSONAL_stellaHeroes.html#relay-07">
             <span>Classic Relay 07</span>
-            <strong>Walk the route</strong>
-            Plan a detour and make it back to the pad.
+            <strong>Explore the map</strong>
+            Tune the antenna and test the locker.
           </a>
           <a href="stella-heroes-guide.html#extended">
             <span>Extended Relay 07</span>
             <strong>Level the bridge</strong>
-            Two switches move three decks. Can you line them up?
+            Align three decks with two switches.
           </a>
         </nav>
         <nav class="post-toc" aria-label="On this page">
-          <a href="#mission">The mission</a>
+          <a href="#mission">Relay 07</a>
+          <a href="#orbital-run">Orbital Run</a>
           <a href="#rescue">Reviving a teammate</a>
           <a href="#extraction">Extraction</a>
           <a href="#rescue-gallery">Rescue gallery</a>
@@ -81,19 +82,10 @@
 
       <section class="post-section game-chapter" id="mission">
         <div>
-          <h2>Get your crew home</h2>
-          <p>
-            Stella Heroes is a VR-first sci-fi extraction game. Fly solo or bring up to four crewmates.
-            I’m building for Steam Frame using OpenXR. You can also play the desktop prototype with a mouse and keyboard.
-            Kit up in your quarters, meet the crew at the ship’s chart and climb into your numbered pod.
-            Your first mission is to get Relay 07 back on the air.
-          </p>
-          <p>
-            Fly the short Classic route or try Extended Relay 07. Each time you set out,
-            the ship can put six hand-built bays together in a different order. Level the freight
-            bridge, find the antenna and tune both dials. Want another shot at that layout?
-            Enter the same seed at the chart.
-          </p>
+          <h2>Relay 07</h2>
+          <p>Choose a class in your quarters, select Relay 07 at the mission table and board your assigned pod. Restore the uplink, then return to the landing pad for pickup.</p>
+          <p>Classic takes you through the junction to the antenna. Extended adds a freight bridge and six bays. Enter the same seed at the chart to replay a layout.</p>
+          <a class="text-link" href="stella-heroes-guide.html#encounters">Explore the Extended route ↗</a>
         </div>
         <div class="art-frame">
           <a href="../images/preview/stella-heroes-extraction.webp" data-lightbox data-title="Stella Heroes · The race to extraction · Concept art">
@@ -109,8 +101,7 @@
               <span class="feature-meta feature-category">Classic route</span>
               <h3 id="relay-name">Relay <span>07</span></h3>
               <p>
-                Lock the signal to reveal the full map and call for pickup from the pad.
-                Will you stop at the service bay to clear the radio or open the credit locker?
+                Lock the bearing to reveal the map. The service bay has a separate radio bypass and credit locker.
               </p>
               <span class="btn" id="relay-action">Open interactive map <span aria-hidden="true">↗</span></span>
             </div>
@@ -146,24 +137,66 @@
         </div>
       </section>
 
+      <section class="post-section" id="orbital-run">
+        <h2>Orbital Run</h2>
+        <p>Fly the ship to the station, dock and take the relic. If a boarding craft reaches you on approach, an extra patrol will be waiting at the freight lift.</p>
+        <div class="scenario-cards">
+          <article class="scenario-card">
+            <div class="art-frame">
+              <a href="../images/preview/stella-heroes-mission-table.webp" data-lightbox="scenarios" data-title="Mission table · Concept art">
+                <img src="../images/preview/stella-heroes-mission-table.webp" srcset="../images/preview/stella-heroes-mission-table-sm.webp 560w, ../images/preview/stella-heroes-mission-table.webp 1672w" sizes="(max-width: 620px) 90vw, (max-width: 1240px) 44vw, min(22vw, 420px)" width="1672" height="941" loading="lazy" alt="Three helmeted pilots gather around a table projecting blue, orange and violet planets.">
+              </a>
+              <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
+            </div>
+            <h3>Mission table</h3>
+            <p>Select the violet planet at the table. The floor lights lead to the bridge, where the crew confirms it’s ready.</p>
+            <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#compare-mission-table" aria-label="Compare Mission table with the Godot capture">Compare with Godot ↗</a>
+          </article>
+          <article class="scenario-card">
+            <div class="art-frame">
+              <a href="../images/preview/stella-heroes-starboard-gauss.webp" data-lightbox="scenarios" data-title="Starboard intercept · Concept art">
+                <img src="../images/preview/stella-heroes-starboard-gauss.webp" srcset="../images/preview/stella-heroes-starboard-gauss-sm.webp 560w, ../images/preview/stella-heroes-starboard-gauss.webp 1672w" sizes="(max-width: 620px) 90vw, (max-width: 1240px) 44vw, min(22vw, 420px)" width="1672" height="941" loading="lazy" alt="Through the gunner’s visor, a boarding craft fills the reticle above an orange planet.">
+              </a>
+              <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
+            </div>
+            <h3>Starboard intercept</h3>
+            <p>Clear the jam, then line up the Gauss cannon. One direct hit stops the boarding craft.</p>
+            <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#compare-starboard-gauss" aria-label="Compare Starboard intercept with the Godot capture">Compare with Godot ↗</a>
+          </article>
+          <article class="scenario-card">
+            <div class="art-frame">
+              <a href="../images/preview/stella-heroes-vault.webp" data-lightbox="scenarios" data-title="Station relic · Concept art">
+                <img src="../images/preview/stella-heroes-vault.webp" srcset="../images/preview/stella-heroes-vault-sm.webp 560w, ../images/preview/stella-heroes-vault.webp 1672w" sizes="(max-width: 620px) 90vw, (max-width: 1240px) 44vw, min(22vw, 420px)" width="1672" height="941" loading="lazy" alt="A pilot in yellow reaches towards a gold crystal suspended in front of a circular vault door.">
+              </a>
+              <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
+            </div>
+            <h3>Station relic</h3>
+            <p>Follow the gold diamonds to the vault. Lifting the relic alerts the patrols and takes one inventory slot.</p>
+            <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#compare-vault" aria-label="Compare Station relic with the Godot capture">Compare with Godot ↗</a>
+          </article>
+          <article class="scenario-card">
+            <div class="art-frame">
+              <a href="../images/preview/stella-heroes-hatch.webp" data-lightbox="scenarios" data-title="Covering the hatch · Concept art">
+                <img src="../images/preview/stella-heroes-hatch.webp" srcset="../images/preview/stella-heroes-hatch-sm.webp 560w, ../images/preview/stella-heroes-hatch.webp 1672w" sizes="(max-width: 620px) 90vw, (max-width: 1240px) 44vw, min(22vw, 420px)" width="1672" height="941" loading="lazy" alt="An orange pilot fires from behind a crate while a teammate runs towards the hatch.">
+              </a>
+              <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
+            </div>
+            <h3>Covering the hatch</h3>
+            <p>Carry the relic aboard to start the ten-second departure timer. Keep one pilot aboard while the rest return.</p>
+            <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#compare-hatch" aria-label="Compare Covering the hatch with the Godot capture">Compare with Godot ↗</a>
+          </article>
+        </div>
+      </section>
+
       <section class="post-section game-chapter" id="rescue">
         <div>
-          <h2>Give them a hand</h2>
-          <p>
-            When a pilot goes down, their suit raises a glove. You have 30 seconds to
-            reach the glowing ring and hold on for three seconds. In VR, touch the palm and
-            squeeze your grip. On desktop, stay close and hold <kbd>Space</kbd>.
-          </p>
-          <p>
-            A field rescue gets them back on their feet with 35% health. Miss that chance
-            and you’ll need to bring their sample to Crew Recovery. A successful repair
-            restores full health. Either way, their shield starts empty.
-          </p>
-          <p>Flying solo? You get one self-revive. If you die, the mission ends.</p>
+          <h2>Field revives</h2>
+          <p>A downed pilot’s suit raises a glove. A teammate has 30 seconds to complete a three-second hold. This restores 35% health with an empty shield.</p>
+          <p>After death, a teammate can deliver a sample to Crew Recovery for one return at full health. Solo pilots get one five-second self-revive.</p>
           <a class="text-link" href="stella-heroes-guide.html#recovery">How the two return pads work ↗</a>
         </div>
         <div class="art-frame game-spotlight rescue-sequence">
-          <a href="../images/preview/stella-heroes-revive.webp" data-lightbox data-title="Stella Heroes · Reach out · Concept art">
+          <a href="../images/preview/stella-heroes-revive.webp" data-lightbox data-title="Stella Heroes · In range · Concept art">
             <img src="../images/preview/stella-heroes-revive.webp" width="1672" height="941" loading="lazy" alt="An injured pilot holds his ribs and reaches for you. The line from your wrist map points to his open palm.">
             <span>Concept art</span>
           </a>
@@ -180,19 +213,19 @@
             </label>
             <label>
               <input class="sr-only" type="radio" name="rescue" value="grip" aria-describedby="grip-note">
-              <span aria-hidden="true">02</span> Take hold
+              <span aria-hidden="true">02</span> Revive
             </label>
           </fieldset>
           <div class="outcome">
-            <p id="reach-note">Follow the line from your cuff to his palm. There’s still a gap between your gloves.</p>
-            <p id="grip-note">Your gloves lock together and both cuffs light up. Keep hold while he finds his footing.</p>
+            <p id="reach-note">Stay within 1.5 m with a clear line to the raised hand.</p>
+            <p id="grip-note">Hold Space on desktop or grip the palm in VR for 3 seconds.</p>
           </div>
         </div>
       </section>
 
       <section class="post-section extraction" id="extraction">
-        <h2>One teammate short. What’s your call?</h2>
-        <p>You’re alone at the exit. Your teammate is still on the bridge. The clock is ticking.</p>
+        <h2>Extraction terminal</h2>
+        <p>Call for pickup after restoring the uplink. Only living, connected pilots inside the pad at zero extract.</p>
         <div class="game-spotlight terminal">
           <div class="terminal-display art-frame">
             <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
@@ -230,69 +263,50 @@
                 <circle r="25" fill="#0b1b21" stroke-width="2"/>
                 <use href="#helmet"/>
                 <path d="M0 -28v-46"/>
-                <text y="-84">Teammate</text>
+                <text y="-84">Pilot 2</text>
               </g>
             </svg>
           </div>
           <div class="terminal-panel">
-            <fieldset>
-              <legend>Extraction terminal</legend>
-              <label>
-                <input type="radio" name="decision" value="hold" aria-describedby="hold" checked>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5v6c0 5 4.5 9 8.5 11 4-2 8.5-6 8.5-11V5Z"/></svg>
-                <span>Hold<span> the zone</span></span>
-              </label>
-              <label>
-                <input type="radio" name="decision" value="reset" aria-describedby="reset">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6m3-3v5l3 2"/></svg>
-                <span>Reset<span> the clock</span></span>
-              </label>
-              <label>
-                <input type="radio" name="decision" value="return" aria-describedby="return">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5-7 7 7 7M2 12h13q6 0 6 7"/></svg>
-                <span>Go back<span> for them</span></span>
-              </label>
-            </fieldset>
-            <div class="outcome">
-              <p id="hold"><strong>Countdown active</strong>
-                Defend the pad until zero. Only connected, living pilots on the pad get out.
-                If your teammate misses it, the mission succeeds but they lose their new loot.
-              </p>
-              <p id="reset"><strong>Clock reset</strong>
-                Give your teammate a full countdown to reach you. You spend one of the crew’s limited
-                resets and face a longer fight at the exit.
-              </p>
-              <p id="return"><strong>Extraction stopped</strong>
-                The clock stops if the last defender leaves or disconnects. Return and start a full
-                countdown, even if you’ve used your last reset.
-                <a class="text-link" href="#rescue-gallery">Follow the rescue <span aria-hidden="true">↓</span></a>
-              </p>
+            <noscript>Pickup takes 10 seconds. Two manual resets are available. An empty pad cancels pickup.</noscript>
+            <div class="pickup-controls" hidden>
+              <div class="pickup-facts"><span>On pad <b id="occupants">1 / 2</b></span><span>Resets <b id="resets">2</b></span></div>
+              <div class="pickup-time" role="timer" aria-label="Pickup countdown">10.0 s</div>
+              <div class="pickup-meter" aria-hidden="true"></div>
+              <p role="status" class="pickup-feedback"></p>
+              <div class="pickup-actions">
+                <button type="button" class="btn call-pilot">Call pilot</button>
+                <button type="button" class="btn reset-pilot" disabled>Reset timer</button>
+                <button type="button" class="btn move-self">Leave pad</button>
+                <button type="button" class="btn move-crew">Add teammate</button>
+              </div>
             </div>
+            <a class="text-link" href="#rescue-gallery">Rescue gallery ↓</a>
           </div>
         </div>
       </section>
 
       <section class="post-section" id="rescue-gallery" aria-labelledby="gallery-title">
-        <h2 id="gallery-title">Two ways to bring them back</h2>
+        <h2 id="gallery-title">Rescue gallery</h2>
         <div class="game-spotlight rescue-story">
           <div class="art-frame story-art">
-            <a data-scene="go-back" href="../images/preview/stella-heroes-rescue-go-back.webp" data-lightbox="rescue" data-title="Stella Heroes · Go back · Concept art">
+            <a data-scene="go-back" href="../images/preview/stella-heroes-rescue-go-back.webp" data-lightbox="rescue" data-title="Stella Heroes · Pad empty · Concept art">
               <img src="../images/preview/stella-heroes-rescue-go-back.webp" width="1672" height="941" loading="lazy" alt="An ivory-armoured pilot runs off the dimming pad towards an injured crew member in orange on the burning bridge.">
               <span>Concept art</span>
             </a>
-            <a data-scene="look-up" href="../images/preview/stella-heroes-rescue-look-up.webp" data-lightbox="rescue" data-title="Stella Heroes · Look up · Concept art">
+            <a data-scene="look-up" href="../images/preview/stella-heroes-rescue-look-up.webp" data-lightbox="rescue" data-title="Stella Heroes · Revive · Concept art">
               <img src="../images/preview/stella-heroes-rescue-look-up.webp" width="1672" height="941" loading="lazy" alt="Through the injured pilot’s visor, a line of light leads from the wrist map to a rescuer’s open glove. The Scout covers the flooded tunnel.">
               <span>Concept art</span>
             </a>
-            <a data-scene="still-here" href="../images/preview/stella-heroes-rescue-still-here.webp" data-lightbox="rescue" data-title="Stella Heroes · Still here · Concept art">
+            <a data-scene="still-here" href="../images/preview/stella-heroes-rescue-still-here.webp" data-lightbox="rescue" data-title="Stella Heroes · Spectate · Concept art">
               <img src="../images/preview/stella-heroes-rescue-still-here.webp" width="1672" height="941" loading="lazy" alt="The pilot in orange touches a monitor showing their teammate recovering a glowing sample from the wet deck.">
               <span>Concept art</span>
             </a>
-            <a data-scene="through-the-glass" href="../images/preview/stella-heroes-rescue-through-the-glass.webp" data-lightbox="rescue" data-title="Stella Heroes · Through the glass · Concept art">
+            <a data-scene="through-the-glass" href="../images/preview/stella-heroes-rescue-through-the-glass.webp" data-lightbox="rescue" data-title="Stella Heroes · Repair · Concept art">
               <img src="../images/preview/stella-heroes-rescue-through-the-glass.webp" width="1672" height="941" loading="lazy" alt="With a recovered sample glowing in a socket, two pilots press their gloved hands against opposite sides of the chamber glass.">
               <span>Concept art</span>
             </a>
-            <a data-scene="the-last-step" href="../images/preview/stella-heroes-rescue-the-last-step.webp" data-lightbox="rescue" data-title="Stella Heroes · The last step · Concept art">
+            <a data-scene="the-last-step" href="../images/preview/stella-heroes-rescue-the-last-step.webp" data-lightbox="rescue" data-title="Stella Heroes · Pickup · Concept art">
               <img src="../images/preview/stella-heroes-rescue-the-last-step.webp" width="1672" height="941" loading="lazy" alt="The Scout restarts extraction while the pilot in ivory helps their teammate across the rain-soaked pad.">
               <span>Concept art</span>
             </a>
@@ -301,29 +315,29 @@
           <div class="story-panel">
             <div class="story-copy" aria-live="polite" aria-atomic="true">
               <div data-scene="go-back">
-                <span class="feature-meta feature-category">Extraction cancelled</span>
-                <h3>Go back</h3>
-                <p>You’re the last one on the pad. The countdown cuts out as your boot clears the ring. Across the bridge, a gloved hand is still reaching for you.</p>
+                <span class="feature-meta feature-category">Pickup cancelled</span>
+                <h3>Pad empty</h3>
+                <p>When the last pilot steps off the pad, the countdown stops. Returning to the pad won’t restart it automatically.</p>
               </div>
               <div data-scene="look-up">
-                <span class="feature-meta feature-category">Hand revive</span>
-                <h3>Look up</h3>
-                <p>Now you’re the pilot on the ground. Rain runs down your visor. Your suit lifts your glove into reach as your crewmate kneels beside you.</p>
+                <span class="feature-meta feature-category">30 s window</span>
+                <h3>Revive</h3>
+                <p>Hold the raised hand for three seconds. Taking health damage interrupts the hold. Shield damage alone doesn’t.</p>
               </div>
               <div data-scene="still-here">
-                <span class="feature-meta feature-category">CCTV room</span>
-                <h3>Still here</h3>
-                <p>Your crewmate got there seconds too late. From the CCTV room, you watch them kneel where you fell and pick up your sample. Your palm rests against the cold screen.</p>
+                <span class="feature-meta feature-category">CCTV</span>
+                <h3>Spectate</h3>
+                <p>A dead pilot can watch the crew. A teammate needs one free slot to carry the sample.</p>
               </div>
               <div data-scene="through-the-glass">
-                <span class="feature-meta feature-category">Resurrection room</span>
-                <h3>Through the glass</h3>
-                <p>Your sample clicks into place. Both repair pins slide into the green. As the mist clears, you lift your hand to the glass again. This time, a hand meets yours.</p>
+                <span class="feature-meta feature-category">Crew Recovery</span>
+                <h3>Repair</h3>
+                <p>Insert the sample and align both pins. The station checks return pad A, then B. If both are occupied, clear a pad.</p>
               </div>
               <div data-scene="the-last-step">
-                <span class="feature-meta feature-category">Extraction restarted</span>
-                <h3>The last step</h3>
-                <p>The Scout waits until you’re both inside the ring, then hits the switch. You have to defend the pad for the full countdown again. This time, all three of you are here.</p>
+                <span class="feature-meta feature-category">Back on the pad</span>
+                <h3>Pickup</h3>
+                <p>Call again to start a fresh 10-second countdown. Leaving the pad doesn’t use a manual reset.</p>
               </div>
             </div>
             <div class="story-actions" hidden>
@@ -335,47 +349,34 @@
             <legend class="sr-only">Browse the five rescue scenes</legend>
             <label>
               <input class="sr-only" type="radio" name="rescue-scene" value="go-back" checked>
-              <span class="story-number">01</span> <span class="story-title">Go back</span>
+              <span class="story-number">01</span> <span class="story-title">Pad empty</span>
             </label>
             <label>
               <input class="sr-only" type="radio" name="rescue-scene" value="look-up">
-              <span class="story-number">02</span> <span class="story-title">Look up</span>
+              <span class="story-number">02</span> <span class="story-title">Revive</span>
             </label>
             <label>
               <input class="sr-only" type="radio" name="rescue-scene" value="still-here">
-              <span class="story-number">03</span> <span class="story-title">Still here</span>
+              <span class="story-number">03</span> <span class="story-title">Spectate</span>
             </label>
             <label>
               <input class="sr-only" type="radio" name="rescue-scene" value="through-the-glass">
-              <span class="story-number">04</span> <span class="story-title">Through the glass</span>
+              <span class="story-number">04</span> <span class="story-title">Repair</span>
             </label>
             <label>
               <input class="sr-only" type="radio" name="rescue-scene" value="the-last-step">
-              <span class="story-number">05</span> <span class="story-title">The last step</span>
+              <span class="story-number">05</span> <span class="story-title">Pickup</span>
             </label>
           </fieldset>
         </div>
-        <p class="art-note">I’m using AI-generated concept art to explore these two rescue routes. The sample and resurrection chamber are early designs.</p>
+        <p class="art-note">AI-generated concepts of a field revive and a recovery station repair.</p>
       </section>
 
       <section class="post-section game-chapter" id="loot">
         <div>
-          <h2>What makes it home?</h2>
-          <p>
-            A spare keycard fits in the same slot you might need for a teammate’s sample.
-            Die on the way back and another pilot can pick up the card. It counts as loot
-            for whoever carries it through extraction.
-          </p>
-          <p>
-            On some Extended runs, look for a blue crystal suspended in a gold instrument in Cargo.
-            Take it with the card, activate the radio bypass and restore the uplink. The pilot
-            who gets the card out earns a Heliograph for their cabin window.
-          </p>
-          <p>
-            The locker’s 60 credits work differently. The crew splits the haul after a successful
-            mission, and pilots who miss the pickup take a smaller share. You keep the equipment
-            you brought with you, even if the run fails. Used supplies stay spent.
-          </p>
+          <h2>Loot and credits</h2>
+          <p>Mount your keycard, spend one charge to open the locker, then collect 60 credits for the team. The spare keycard belongs to the pilot who extracts with it.</p>
+          <p>On some Extended layouts, the spare comes with a Heliograph. Clear the bypass and extract with the card to display the trophy in your cabin.</p>
         </div>
         <div class="art-frame">
           <a href="../images/preview/stella-heroes-quarters.webp" data-lightbox data-title="Stella Heroes · Back in your quarters · Concept art">
@@ -388,17 +389,9 @@
 
       <section class="post-section game-chapter" id="crew">
         <div>
-          <h2>What’s in your kit?</h2>
-          <p>
-            The Runner’s Overdrive lets you fire your arm cannon faster. The Rigger’s Guard
-            buys you a few seconds of protection. Both can take dash boots or a jetpack.
-            Each class remembers how you equipped it.
-          </p>
-          <p>
-            In your quarters, turn your pilot in the mirror to check your suit from every angle.
-            The artwork also explores gear I’d like to try, including a split-ring rifle you can
-            sling over your shoulder to free a hand for a rescue.
-          </p>
+          <h2>Classes and equipment</h2>
+          <p>Overdrive doubles the Runner’s fire rate for four seconds. Guard halves incoming damage for the Rigger for the same duration.</p>
+          <p>Both classes can equip dash boots or a jetpack. The armoury stores each loadout separately.</p>
           <div class="post-actions">
             <a class="btn" href="../blogPost/13_PERSONAL_stellaHeroes.html#field-equipment">Inspect the crew’s kit <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="stella-heroes-guide.html#loadout">Try the armoury ↗</a>
@@ -415,39 +408,21 @@
 
       <section class="post-section" id="development">
         <h2>Development news</h2>
-        <h3>Keeping a place for a missing pilot</h3>
-        <p>
-          If you lose your connection, the crew has a decision to make. Your pod stays
-          reserved for 45 seconds, but it can’t hold the extraction pad for you.
-          I’m testing what happens when a pilot drops out in the middle of a rescue,
-          including who can pick up a sample if the carrier never comes back.
-        </p>
-        <a class="text-link" href="stella-heroes-guide.html#rejoin">Follow a dropped connection ↗</a>
-        <h3>Defending the pad</h3>
-        <p>
-          I can now play Relay 07 on desktop, from choosing a loadout on the ship to
-          seeing what each pilot brought home. The most dangerous part can be the walk back.
-        </p>
-        <p>
-          On Standard, any Welders you slipped past can follow you back across the freight
-          bridge once you lock the antenna. Your landing room stays safe until you call
-          for pickup. On Veteran, that call draws in two more.
-        </p>
-        <h3>Testing a full crew</h3>
-        <p>
-          I’ve tested boarding and deployment with five copies of the game running on one PC.
-          In a separate automated test, a Rigger brought a Runner back from the dead
-          in time for both pilots to earn the uplink bonus and extract together.
-        </p>
-        <p>
-          I’m building for standalone <strong>Steam Frame</strong> first, using <strong>OpenXR</strong>.
-          Headset play and co-op across separate machines still need testing. I’m also targeting
-          PC-streamed VR and mouse and keyboard play on Windows. There’s no release date yet.
-        </p>
+        <h3>Orbital Run</h3>
+        <p>The crew can now fly a mission together. The port and starboard guns have separate rooms, and the station observatory has a raised route above the main passage.</p>
+        <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#comparison">Compare concept art with Godot ↗</a>
+        <h3>Ship bridge drill</h3>
+        <p>Practise at the helm or the side gun before a flight. In the drill you can fire from the helm. On Orbital Run, use the plasma turret to port or the Gauss cannon to starboard.</p>
+        <a class="text-link" href="stella-heroes-guide.html#drill">Try the bridge drill ↗</a>
+        <h3>Private crews</h3>
+        <p>A replacement host can issue a fresh invitation from the ship. New pilots take a vacant cabin. A disconnected pilot’s pod stays reserved for up to 45 seconds.</p>
+        <a class="text-link" href="stella-heroes-guide.html#rejoin">Rejoining a crew ↗</a>
+        <h3>Current build</h3>
+        <p>The Godot 4.8 desktop prototype supports mouse and keyboard. Local tests cover five pilots deploying together. I’m targeting Steam Frame with OpenXR. Headset play and a live host transfer between separate PCs still need testing.</p>
         <div class="post-actions">
           <a class="btn" href="../blogPost/13_PERSONAL_stellaHeroes.html#prototype">See the prototype <span aria-hidden="true">↗</span></a>
           <a class="btn" href="../blogPost/13_PERSONAL_stellaHeroes.html#debrief">Read the rescue debrief <span aria-hidden="true">↗</span></a>
-          <a class="btn" href="../blogPost/13_PERSONAL_stellaHeroes.html#future-missions">Future mission ideas <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="../blogPost/13_PERSONAL_stellaHeroes.html#future-missions">Crew connections <span aria-hidden="true">↗</span></a>
           <a class="btn primary" data-patreon hidden>Support on Patreon</a>
         </div>
       </section>

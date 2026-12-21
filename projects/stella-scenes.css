@@ -1,0 +1,47 @@
+/* Mission art shared by the game overview and pilot guide. */
+#orbital-run { padding-inline: var(--page-inset); }
+#orbital-run > p { max-width: 78ch; text-wrap: pretty; }
+.scenario-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin-top: 1.5rem;
+}
+.scenario-card {
+  --inset: clamp(1rem, 1.3vw, 1.35rem);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: white;
+  border-radius: calc(var(--radius) + 2px);
+  border: 1px solid #19382c29;
+  box-shadow: 0 5px 15px #193e3710;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.scenario-card a[data-lightbox], .scenario-card img {
+  border-radius: 0;
+  background: #0b1b21;
+  max-height: none;
+}
+.scenario-card a[data-lightbox] { overflow: hidden; }
+.scenario-card a[data-lightbox]:focus-visible { outline: 3px solid #a2f5d4; outline-offset: -4px; }
+.scenario-card h3 { margin: var(--inset) var(--inset) .45rem; }
+.scenario-card p { margin: 0 var(--inset) .7rem; text-wrap: pretty; color: #34453f; }
+.scenario-card .text-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin: auto var(--inset) .6rem;
+  font-size: .94rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scenario-card img { transition: transform .32s ease-out; }
+  .scenario-card a[data-lightbox]:hover img { transform: scale(1.03); }
+}
+@media (max-width: 1240px) {
+  .scenario-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .scenario-cards { grid-template-columns: minmax(0, 1fr); }
+}

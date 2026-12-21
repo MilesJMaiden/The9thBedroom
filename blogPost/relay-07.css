@@ -17,7 +17,7 @@
 #relay-07 :is(p, h2, h3, h4) { margin: 0; }
 #relay-07 p { text-wrap: pretty; }
 #relay-07 :focus-visible { outline: 3px solid white; outline-offset: 3px; }
-.relay-strip, .relay-legend, .relay-plot small, .relay-steps h3 {
+.relay-strip, .relay-legend, .relay-plot small {
   font: 700 .76rem/1.4 var(--mono);
   text-transform: uppercase;
   letter-spacing: .055em;
@@ -50,9 +50,9 @@
 #relay-07 h2::before { content: none; }
 .relay-intro h2 span { color: var(--aqua); }
 .relay-intro p { color: #d5e6f0; font-size: 1.15em; max-width: 66ch; }
-.relay-layout, .relay-steps { display: grid; gap: var(--space); }
+.relay-layout { display: grid; gap: var(--space); }
 .relay-layout { grid-template-columns: minmax(0, 1.7fr) minmax(23.5rem, 1fr); }
-.relay-map, .relay-keys, .relay-steps > div {
+.relay-map, .relay-keys {
   background: var(--panel);
   border: 1px solid var(--edge);
   border-radius: calc(var(--radius) + 6px);
@@ -224,54 +224,61 @@
 }
 [data-result="open"] .relay-locker path:first-child { fill: #ffbe4a60; }
 
-/* Card rules remain comparable without scripting. */
-.relay-keys { display: flex; flex-direction: column; gap: .85em; }
-#relay-07 .relay-keys h3 { font-size: 1.34em; }
-#relay-07 .relay-keys > p { color: #d7e7f1; font-size: .95em; }
-#relay-07 .relay-keys h3 + p { margin-top: -.55em; }
-.relay-options { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; }
-.relay-options label {
-  display: flex;
-  align-items: center;
-  gap: .65em;
-  padding: .55em .78em;
-  min-height: 2.95em;
-  border: 1px solid #365466;
-  border-radius: var(--radius);
-  cursor: pointer;
-  font-weight: 700;
+/* Instrument settings follow the Relay 07 desktop panel. */
+.relay-keys { display: flex; flex-direction: column; justify-content: space-evenly; }
+.instrument { background: #091722; padding: clamp(.75rem, 1.4vw, 1.3rem); border-radius: .7rem; border: 1px solid var(--edge); }
+.instrument .meter-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+#relay-07 .instrument h3 { font-size: 1.05rem; }
+.instrument .meter-head span { font: 700 .9rem/1.4 var(--mono); color: var(--aqua); }
+.signal-strip {
+  height: .78rem;
+  margin-block: .85rem 1rem;
+  background: linear-gradient(90deg, var(--aqua) var(--signal), #263f50 0);
+  mask-image: repeating-linear-gradient(90deg, #000 0 calc(5% - 3px), transparent calc(5% - 3px) 5%);
 }
-.relay-options label:hover { border-color: var(--aqua); }
-.relay-options label:has(:checked) { background: #103636; border-color: var(--aqua); }
-.relay-options input { margin: 0; width: 1.1em; height: 1.1em; flex: none; accent-color: var(--aqua); color-scheme: dark; }
-.relay-options small { margin-left: auto; color: var(--aqua); font-size: .76em; }
-.relay-rule {
-  grid-area: 4 / 1;
-  margin-top: .3em;
-  padding: .95em;
-  background: #0a141e;
-  border-radius: var(--radius);
+.dial-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.dial-pair label {
+  display: grid;
+  justify-items: center;
+  color: var(--ice);
+  gap: .35rem;
+  font: 600 .8rem/1.2 var(--mono);
+  min-width: 0;
+  text-transform: uppercase;
 }
-.relay-options label:has(input:not(:checked)) + .relay-rule { visibility: hidden; }
-#relay-07 .relay-rule h4 { color: var(--gold); font-size: 1.1em; line-height: 1.3; }
-#relay-07 .relay-rule p { margin-top: .5em; font-size: .96em; }
-#relay-07 .relay-rule p + p { color: #c4dded; }
-.relay-trial { display: flex; align-items: center; gap: .8em; }
-.relay-trial .btn {
-  flex: none;
-  color: #0b181d;
-  background: var(--aqua);
-  border-color: transparent;
-  gap: .5em;
-  padding-inline: 1em;
+.knob {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(3.4rem, 6vw, 5.5rem);
+  aspect-ratio: 1;
+  border: 2px solid #516471;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1a3443 55%, #07121a 56% 64%, transparent 65%),
+    repeating-conic-gradient(from -120deg, #95acb3 0 2deg, transparent 2deg 12deg);
 }
-.relay-trial .btn:hover { background: white; }
-.relay-trial span { font: 600 .86em/1.4 var(--mono); color: var(--aqua); }
-.relay-guarantee strong { color: var(--aqua); margin-right: .55em; }
-.relay-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space); }
-.relay-steps > div { padding-block: 1.1em; }
-#relay-07 .relay-steps h3 { font-size: .81em; }
-#relay-07 .relay-steps p { margin-top: .5em; font-size: .98em; color: #d6e6f1; }
+.knob::after {
+  content: "";
+  position: absolute;
+  top: 13%;
+  height: 37%;
+  width: 4px;
+  border-radius: 1rem;
+  background: var(--gold);
+  transform: rotate(var(--angle, 0deg));
+  transform-origin: center bottom;
+}
+.aligned .knob { border-color: var(--aqua); }
+.aligned .knob::after { background: var(--aqua); }
+.dial-pair input { width: 100%; margin: 0; min-height: 44px; accent-color: var(--gold); cursor: pointer; }
+.dial-pair .aligned input { accent-color: var(--aqua); }
+.dial-pair input:disabled { cursor: default; }
+#relay-07 .instrument p { font-size: .9rem; color: var(--ice); margin-top: .4rem; }
+.instrument .relay-reader { margin-block: .9rem; }
+[data-stage="tune"] .tuning, [data-stage="bay"] .locker-panel { border-color: var(--aqua); }
+.run-controls button:disabled { opacity: .65; cursor: default; }
+.relay-layout:not(:has(.relay-keys:not([hidden]))) { grid-template-columns: 1fr; }
+
 .relay-strip.relay-foot {
   padding: 0;
   border: none;
@@ -282,16 +289,17 @@
 
 @media (max-width: 1090px) {
   .relay-layout { grid-template-columns: minmax(0, 1fr); }
+  .relay-layout .relay-keys { display: none; }
+  .relay-run .instrument { width: 100%; }
+  .relay-map .relay-run:has(.instrument) { flex-direction: column; align-items: stretch; }
   .relay-intro { grid-template-columns: 38fr 62fr; }
   .relay-plot { min-height: 0; }
-  .relay-trial span { font-size: .94em; }
 }
 @media (max-width: 800px) {
-  .relay-intro, .relay-steps { grid-template-columns: minmax(0, 1fr); }
+  .relay-intro { grid-template-columns: minmax(0, 1fr); }
   .relay-intro { gap: .7rem; }
   .relay-strip { font-size: .7rem; }
   .relay-strip b { margin-right: .5rem; }
-  .relay-steps > div { padding-block: var(--inset); }
 }
 
 /* Give small touch screens wider rooms while retaining the same route layout. */
@@ -333,20 +341,12 @@
   .relay-plot .relay-cctv { left: 17%; width: 31%; }
   .relay-bay small { font-size: clamp(.62rem, 3.6cqi, .72rem); letter-spacing: .015em; }
   .relay-plot .relay-sample small { font-size: clamp(.61rem, 3.65cqi, .72rem); }
-  .relay-notes { min-height: 5.8em; }
+  .relay-notes { min-height: 3em; }
 }
 @media (max-width: 480px) {
   #relay-07 { --inset: .88rem; }
   .relay-map { gap: .75rem; }
-  .relay-options label { font-size: .94em; gap: .48em; padding-inline: .58em; min-height: 44px; }
-  .relay-trial { gap: .6em; }
-  .relay-trial .btn { font-size: .9rem; padding-inline: .75em; }
-  .relay-trial span { font-size: .81em; }
   .relay-foot span + span { display: none; }
-}
-@media (max-width: 375px) {
-  .relay-options label { display: grid; grid-template-columns: auto auto 1fr; row-gap: 0; }
-  .relay-options small { grid-column: 3; margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .relay-plot label { transition: none; }
@@ -372,6 +372,54 @@
 .run-controls { gap: .5rem; flex-shrink: 0; }
 [data-stage="bay"] .relay-run { flex-direction: column; align-items: stretch; }
 [data-stage="bay"] .run-controls { flex-wrap: wrap; }
+[data-stage="repair"] .relay-run { flex-wrap: wrap; }
+.repair-rails {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .5rem 1rem;
+  justify-items: center;
+  color: var(--ice);
+  font: 600 .85rem/1.3 var(--mono);
+}
+.repair-rails label { display: grid; justify-items: center; gap: .4rem; }
+.repair-rails input {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  margin: 0;
+  cursor: pointer;
+  width: 54px;
+  height: 8.5rem;
+  --band: 72%;
+  --pin: var(--gold);
+  appearance: none;
+  border-radius: .45rem;
+  background:
+    linear-gradient(to top, transparent calc(var(--band) - 10.5%), #217e76 0 calc(var(--band) + 10.5%), transparent 0)
+      center / 100% calc(100% - 12px) no-repeat,
+    linear-gradient(90deg, #102939 45%, #486376 45% 55%, #102939 55%);
+}
+.repair-rails label + label input { --band: 36%; }
+.repair-rails input::-webkit-slider-thumb {
+  appearance: none;
+  width: 44px;
+  height: 12px;
+  border-radius: .25rem;
+  background: var(--pin);
+  border: 1px solid #fff;
+}
+.repair-rails input::-moz-range-thumb {
+  width: 42px;
+  height: 10px;
+  border-radius: .25rem;
+  background: var(--pin);
+  border: 1px solid #fff;
+}
+.repair-rails .aligned input { --pin: var(--aqua); }
+.repair-rails .aligned, #pin-hint { color: var(--aqua); }
+#pin-hint { grid-column: 1 / -1; }
+@media (forced-colors: active) {
+  .repair-rails input { appearance: auto; }
+}
 .run-controls .btn { padding: .58rem .87rem; }
 .run-next { background: var(--aqua); color: #0b181d; border-color: transparent; }
 .run-controls :is(.run-option, .run-leave), .run-reset { border: 1px solid #7393a5; color: #f5fbff; }
@@ -493,19 +541,12 @@
 }
 .reader-target { width: 4.4em; color: var(--gold); }
 .reader-target svg { width: 100%; display: block; stroke: currentColor; stroke-width: 2.5; fill: none; stroke-linejoin: round; }
-.reader-target .reader-radio, .relay-keys:has([value="bypass"]:checked) .reader-chest { display: none; }
-.relay-keys:has([value="bypass"]:checked) .reader-radio { display: block; }
 .reader-coins { opacity: 0; fill: var(--gold); stroke: #935b17; stroke-width: 1.5; }
 .reader-lid { transform-origin: 7px 22px; transition: transform .36s ease; }
 :is([data-result="open"], [data-result="shared"]) .reader-lid { transform: rotate(-19deg); }
 [data-result="open"] .reader-coins { opacity: 1; }
 [data-result] .reader-pulse { opacity: 1; }
-[data-result="radio"] .reader-target, [data-result="shared"] .reader-target { color: var(--aqua); }
-[data-result] .relay-keys:not(:has([value="reusable"]:checked)) .reader-card {
-  background: #98aeb9;
-  box-shadow: none;
-}
-[data-result] .relay-keys:not(:has([value="reusable"]:checked)) .reader-card i { background: #324955; box-shadow: none; border-color: #193040; }
+[data-result="shared"] .reader-target { color: var(--aqua); }
 
 /* A marked component in the artwork selects its corresponding field note. */
 .relay-gear {
@@ -555,7 +596,7 @@
 #relay-07 .gear-art a:focus-visible { outline-offset: -4px; }
 @media (min-width: 1091px) {
   .relay-map { gap: .82rem; }
-  .relay-keys { gap: .76em; }
+  .relay-keys { gap: 1rem; }
 }
 @media (max-width: 900px) {
   .relay-gear { grid-template-columns: minmax(0,1fr); }
@@ -599,11 +640,7 @@
   font: 700 1rem/1 var(--mono);
 }
 [data-revived] .relay-sample { border-color: var(--ice); box-shadow: inset 0 0 1em #bdd9ec38; }
-.relay-options label:has(:disabled) { cursor: default; }
-.relay-options label:has(:disabled:not(:checked)) { opacity: .72; }
-.relay-options input:disabled { cursor: default; }
 .relay-reader svg { overflow: visible; }
-.relay-trial button:disabled { cursor: default; background: #b0dace; opacity: .74; }
 .relay-reader .ai-mark {
   top: .3rem;
   right: .3rem;
@@ -616,10 +653,10 @@
 .relay-reader { padding-right: 2.4rem; }
 [data-stage="done"] .relay-pilot { opacity: 0; }
 @container (min-width: 43rem) {
-  .relay-run { min-height: 5.15rem; }
+  .relay-run { min-height: 5.15rem; flex-wrap: wrap; }
 }
 @container (max-width: 43rem) {
-  .run-message { min-height: 4.7em; align-content: start; }
+  .run-message { min-height: 3.25em; align-content: start; }
 }
 /* Short cues follow changes of location and equipment, never blocking input. */
 @media (prefers-reduced-motion: no-preference) {
@@ -635,14 +672,13 @@
   [data-stage="cover"] .sentry-shot { animation: relay-shot .5s .27s ease-out; }
   [data-stage="cover"] .relay-junction { animation: relay-impact .48s .39s ease-out; }
   [data-online] .relay-hall svg path:first-child,
-  [data-clear] .relay-switch svg path,
-  [data-result="radio"] .reader-radio path { animation: relay-broadcast 1.1s ease-in-out 3; transform-origin: center; }
+  [data-clear] .relay-switch svg path { animation: relay-broadcast 1.1s ease-in-out 3; transform-origin: center; }
   [data-stage="countdown"] .relay-pad svg circle {
     transform-origin: center;
-    animation: relay-spin 4s linear 2;
+    animation: relay-spin 5s linear 2;
   }
   [data-stage="done"] .relay-pilot { animation: relay-lift .86s ease-in forwards; }
-  [data-result="open"] .reader-card, [data-result="radio"] .reader-card { animation: relay-swipe .66s ease; }
+  [data-result="open"] .reader-card { animation: relay-swipe .66s ease; }
   [data-result] .reader-pulse { animation: relay-power .7s linear 2; }
   [data-result="open"] .reader-coins { animation: relay-lock .5s ease-out; }
   [data-result="shared"] .reader-coins { animation: relay-pickup .7s ease-in both; }

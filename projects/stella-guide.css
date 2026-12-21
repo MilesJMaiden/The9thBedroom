@@ -67,7 +67,7 @@
 .rescue-brief p:last-child { margin: 0; }
 
 /* The armoury */
-.kit-console, .lift-console {
+.kit-console, .lift-console, .drill-console {
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   --panel-inset: clamp(1.5rem, 3.3vw, 3rem);
 }
@@ -196,8 +196,8 @@
   .kit-switches label { padding-inline: .75rem; }
 }
 @media (max-width: 800px) {
-  .kit-console, .lift-console, .rescue-brief, .field-columns { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .kit-console, .lift-console { --panel-inset: 1.15rem; }
+  .kit-console, .lift-console, .drill-console, .rescue-brief, .field-columns { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .kit-console, .lift-console, .drill-console { --panel-inset: 1.15rem; }
   .field-columns, .rescue-brief { gap: 1rem; }
   .kit-switches fieldset + fieldset { margin-top: 1rem; }
   .lift-shaft { height: 12rem; }
@@ -212,4 +212,107 @@
   .guide-fold > .table-scroll { margin: 0 .45rem .9rem; }
   .guide-fold :is(td, th) { padding: .55rem .35rem; font-size: .87rem; }
   .guide-fold tr > :first-child { width: 18%; }
+}
+.kit-metrics { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: .3rem 0 1rem; }
+.kit-metrics span { font: 600 .8rem/1.4 var(--mono); color: #c4d7d5; text-transform: uppercase; }
+.kit-metrics b { display: block; font-size: 1.25rem; color: var(--signal); text-transform: none; }
+#gear-effect { font-size: .98rem; }
+
+/* Ship bridge. The ticks are 5° apart, with a fixed centre mark at 0°. */
+.drill-screen, .drill-panel { padding: var(--panel-inset); display: grid; align-content: center; gap: .9rem; }
+.drill-screen { background: #04151899; }
+.drill-label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .3rem;
+  color: var(--mint);
+  font: 700 clamp(.8rem, 1.4vw, 1rem)/1.4 var(--mono);
+  text-transform: uppercase;
+}
+.drill-label :is(#flight-time, #target) { color: #ffc766; }
+.drill-console .sight {
+  position: relative;
+  height: clamp(8rem, 15vw, 14rem);
+  background: linear-gradient(#97fff212 1px, transparent 1px) center / 100% 25%,
+              linear-gradient(90deg, #97fff212 1px, transparent 1px) center / 25% 100%,
+              radial-gradient(ellipse, #144649, #061a21);
+  border: 1px solid #678e8e;
+  border-radius: .45rem;
+}
+.sight::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: var(--time);
+  height: .25rem;
+  background: var(--mint);
+}
+.sight .heading-line {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: .5rem;
+  border-top: 1px solid #99b7ba;
+  background: linear-gradient(90deg, #99b7ba 1px, transparent 1px) 0 0 / calc(100% / 24) 100%;
+}
+.sight .contact, .sight .needle {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.sight .contact {
+  left: var(--target);
+  width: 1.25rem;
+  height: 1.25rem;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border: 2px solid #ffc766;
+  background: #402a09;
+}
+.sight .needle {
+  left: var(--aim);
+  height: 66%;
+  width: 2px;
+  background: var(--mint);
+  box-shadow: 0 0 8px #6effe4;
+}
+.sight .needle::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  height: 2.4rem;
+  width: 2.4rem;
+  border: 2px solid var(--mint);
+  border-radius: 50%;
+}
+.sight.on-target .contact { background: var(--mint); border-color: white; }
+.drill-console:is([data-phase="Clear"], [data-phase="Breach"], [data-phase="Docked"]) .sight::after,
+.drill-console[data-phase="Breach"]:has([data-station="gun"][aria-pressed="true"]) .sight > * { display: none; }
+.drill-console[data-phase="Breach"]:has([data-station="gun"][aria-pressed="true"]) .sight::before {
+  content: "Welder aboard";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: bold 1rem var(--mono);
+  color: #ffc766;
+}
+.drill-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.drill-panel button {
+  background: #0e262d;
+  color: white;
+  border: 1px solid #87a4a8;
+  border-radius: .45rem;
+  font-weight: 700;
+  min-height: 44px;
+  cursor: pointer;
+}
+.drill-panel button[aria-pressed="true"] { color: var(--mint); border-color: currentColor; background: #19433f; }
+.drill-panel .drill-action { background: var(--mint); color: var(--night); border-color: transparent; }
+.drill-panel button:enabled:is(:hover, :focus-visible) { background: white; color: var(--night); }
+.drill-panel .drill-reset { background: transparent; border-color: transparent; text-decoration: underline; }
+.drill-panel button:disabled { opacity: .55; cursor: default; }
+.drill-panel #drill-cue { margin: 0; min-height: 3em; color: white; }
+@media (prefers-reduced-motion: no-preference) {
+  .sight .needle { transition: left .14s ease-out; }
 }

@@ -6,8 +6,8 @@ const catalogue = [
     name: "Building Stella Heroes for VR and desktop",
     image: "preview/stella-heroes-revived.webp",
     aiGenerated: true,
-    topic: "Godot · Relay 07",
-    description: "Two pilots got out of Relay 07 together. Why did one earn less XP? See the desktop prototype and follow a rescue from the ship to extraction."
+    topic: "Godot · Stella Heroes",
+    description: "Compare eight concept paintings with their Godot captures. Explore Orbital Run, try the Relay 07 map and see how the controls work in VR and on desktop."
   },
   {
     file: "12_PROFESSIONAL_industrialDigitalTwin",

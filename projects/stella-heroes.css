@@ -233,7 +233,7 @@
   :is(.rescue-sequence, .story-index) label:has(:checked) { border: 3px solid Highlight; }
 }
 
-/* The three inputs control both the diagram and the explanation, even offline. */
+/* Pickup terminal and two independent pilot markers. */
 .terminal {
   grid-template-columns: 1.2fr 1fr;
   margin-top: 1.8rem;
@@ -264,66 +264,31 @@
 .player path { opacity: 0; }
 .crewmate { transform: translate(466px, 150px); color: #ffb166; }
 .route { stroke: #ffb166; transform-origin: 175px 150px; }
-.terminal:has([value="reset"]:checked) .crewmate { transform: translate(315px, 150px); }
-.terminal:has([value="reset"]:checked) .route { stroke: var(--mint); transform: scaleX(.43); }
-.terminal:has([value="return"]:checked) .player { transform: translate(380px, 150px); }
-.terminal:has([value="return"]:checked) .player text { transform: translateY(45px); }
-.terminal:has([value="return"]:checked) .player path { opacity: 1; }
-.terminal:has([value="return"]:checked) .pad { color: #789296; }
-.terminal:has([value="return"]:checked) .route { stroke: #789296; transform: scaleX(.67); }
-.terminal-panel { padding: clamp(1.25rem, 3vw, 2.8rem); }
-.terminal fieldset { display: grid; gap: .6rem; min-width: 0; margin: 0; padding: 0; border: none; }
-.terminal legend, .outcome strong {
-  display: block;
-  font: 700 .82rem/1.4 var(--mono);
-  letter-spacing: .07em;
-  color: var(--mint);
-  text-transform: uppercase;
-  padding: 0;
-  margin-bottom: .9rem;
+.terminal[data-together] .crewmate { transform: translate(197px, 150px); color: var(--mint); }
+.terminal[data-together] .player { transform: translate(97px, 150px); }
+.terminal[data-away] .player { transform: translate(374px, 150px); }
+.terminal[data-away]:not([data-together]) .pad { color: #849ca3; }
+.terminal[data-running] .pad { color: #ffbc78; }
+.terminal:is([data-together], [data-away]) .route { opacity: 0; }
+.terminal-panel { padding: clamp(1.15rem, 3vw, 2.6rem); }
+.pickup-facts { display: flex; gap: 1rem; justify-content: space-between; font: 600 .85rem/1.4 var(--mono); }
+.pickup-facts b, .pickup-time, .terminal-panel .text-link { color: var(--mint); }
+.pickup-time { font: 800 clamp(2.6rem, 5vw, 4rem)/1.35 var(--mono); }
+.pickup-meter { height: .65rem; background: linear-gradient(90deg, var(--mint) var(--remaining), #ffffff26 0); }
+.pickup-feedback { font-size: 1rem; min-height: 2.8em; line-height: 1.4; }
+.pickup-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin-bottom: 1rem; }
+.pickup-actions .btn { padding: .5rem; font-size: .95rem; line-height: 1.25; color: white; border: 1px solid #ffffff85; }
+.pickup-actions .call-pilot { color: var(--night); background: var(--mint); }
+.pickup-actions .btn:disabled { opacity: .5; cursor: default; pointer-events: none; }
+.pickup-actions .btn:enabled:hover { color: var(--night); background: white; }
+@media (prefers-reduced-motion: reduce) {
+  .terminal .player, .terminal .crewmate, .terminal .pad { transition: none; }
 }
-.terminal label {
-  display: flex;
-  align-items: center;
-  gap: .8rem;
-  border: 1px solid #bce3d969;
-  border-radius: 6px;
-  padding: .63rem 1rem;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-.terminal label:hover { border-color: var(--mint); }
-.terminal label:has(:checked) { background: var(--mint); color: var(--night); border-color: var(--mint); }
-.terminal label:has(:focus-visible) { outline: 2px solid white; outline-offset: 3px; }
-.terminal input {
-  appearance: none;
-  order: 1;
-  width: 1rem;
-  height: 1rem;
-  margin: 0 0 0 auto;
-  border-radius: 50%;
-  border: 1px solid currentColor;
-  opacity: .7;
-  cursor: pointer;
-}
-.terminal input:checked { background: currentColor; box-shadow: inset 0 0 0 3px var(--mint); opacity: 1; }
-.terminal label svg {
-  width: 1.3rem;
-  height: 1.3rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+
+
 /* Stack captions in one cell so changing a decision doesn't shift the page. */
 .outcome { display: grid; margin-top: 1.6rem; color: #e0ebea; font-size: 1rem; line-height: 1.55; }
 .outcome p { grid-area: 1 / 1; margin: 0; visibility: hidden; }
-.outcome strong { margin-bottom: .4rem; color: #ffbf7f; }
-.terminal-panel:has([value="hold"]:checked) #hold,
-.terminal-panel:has([value="reset"]:checked) #reset,
-.terminal-panel:has([value="return"]:checked) #return { visibility: visible; }
 
 /* Follow the choice at the terminal, or browse the scenes in any order. */
 #return .text-link { display: inline-block; color: var(--mint); }
@@ -490,28 +455,12 @@
   .game-chapter .art-frame, .game-chapter:nth-of-type(odd) .art-frame { grid-area: auto; margin-top: 1.6rem; }
   .terminal-display { border: none; border-bottom: 1px solid #a2f5d42a; padding: 2%; }
   .terminal-display svg { max-height: 17rem; }
-  .terminal fieldset { grid-template-columns: repeat(3, 1fr); gap: .5rem; }
-  .terminal label {
-    flex-direction: column;
-    justify-content: center;
-    gap: .3rem;
-    padding: .7rem .25rem;
-    font-size: .9rem;
-    text-align: center;
-  }
-  .terminal label input { position: absolute; opacity: 0; }
   .outcome { margin-top: 1.1rem; }
-}
-@media (max-width: 600px) {
-  .terminal label span span { display: none; }
 }
 @media (max-width: 480px) {
   .game-intro .game-facts { gap: .5rem; }
   .game-intro .game-facts li + li { padding-left: .5rem; }
   .game-intro .feature-meta { font-size: clamp(.6rem, 2.8vw, .7rem); }
-  .terminal label { font-size: .85rem; }
-}
-@media (forced-colors: active) {
-  .terminal label input { appearance: auto; position: static; opacity: 1; margin: 0; }
+  .pickup-actions .btn { font-size: .875rem; }
 }
 
