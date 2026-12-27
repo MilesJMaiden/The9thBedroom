@@ -434,6 +434,23 @@ function enableSwipe(element, move) {
   element.addEventListener("touchcancel", () => { start = null; });
 }
 
+// Let touch users browse a project without opening the full-size viewer.
+document.querySelectorAll(".project-scenes").forEach(gallery => {
+  const scenes = [...gallery.querySelectorAll('input[type="radio"]')];
+  function showCaption() {
+    for (const scene of scenes) {
+      const id = scene.getAttribute("aria-describedby");
+      if (id) document.getElementById(id).setAttribute("aria-hidden", String(!scene.checked));
+    }
+  }
+  gallery.addEventListener("change", showCaption);
+  window.addEventListener("pageshow", showCaption);
+  enableSwipe(gallery, direction => {
+    const index = scenes.findIndex(scene => scene.checked);
+    scenes[(index + direction + scenes.length) % scenes.length].click();
+  });
+});
+
 // Derive filter choices from actual entries. Keep the choice on return from a project.
 function setupFilters(entries, render) {
   const bar = document.querySelector(".filter-bar");

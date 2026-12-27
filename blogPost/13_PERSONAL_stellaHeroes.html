@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="../images/logo.svg">
   <title>Building Stella Heroes for VR and desktop | 9TH BEDROOM</title>
-  <meta name="description" content="Compare eight Stella Heroes concepts with Godot test captures from Orbital Run and Relay 07. Try the mission map and compare desktop and VR controls.">
+  <meta name="description" content="Watch short Godot clips from Stella Heroes, compare concept art with prototype captures and tune the Relay 07 receiver.">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../article.css">
   <link rel="stylesheet" href="stella-heroes.css">
@@ -15,7 +15,6 @@
   <script defer src="../js/blogpost.js"></script>
   <script defer src="../js/prototype.js"></script>
   <script defer src="../js/stella-comparison.js"></script>
-  <script defer src="../js/pickup.js"></script>
   <script defer src="../js/relay-07.js"></script>
 </head>
 <body class="blog-post-page" data-page="studies" data-stella="notes">
@@ -26,12 +25,12 @@
         <div class="post-kicker"><span class="category personal">Personal</span> Godot · Orbital Run and Relay 07</div>
         <h1 class="post-title">Building <em>Stella Heroes</em> for VR and desktop</h1>
         <p class="post-subtitle">
-          On desktop, a key opens the map. In VR, you raise your wrist. Here’s how the controls work in Godot and how I used test captures to plan the artwork for Relay 07 and Orbital Run.
+          How do you spot a teammate who needs help when you’re looking through a visor? I’m testing what the shape of a glove, the colour of a suit and a change in light can tell you.
         </p>
         <div class="post-actions">
-          <a class="btn" href="#prototype">See the prototype ↓</a>
+          <a class="btn" href="#shorts">Godot clips ↓</a>
           <a class="btn" href="#comparison">Compare artwork ↓</a>
-          <a class="btn" href="#relay-07">Relay 07 map ↓</a>
+          <a class="btn" href="#relay-07">Relay 07 ↓</a>
           <a class="btn" href="../projects/stella-heroes.html">Explore the game ↗</a>
         </div>
         <figure class="art-frame">
@@ -61,137 +60,91 @@
           </div>
         </div>
         <nav class="post-toc" aria-label="In this article">
-          <a href="#prototype">In-game screenshots</a>
-          <a href="#comparison">Concept art and Godot captures</a>
-          <a href="#debrief">Rescue debrief</a>
-          <a href="#input">Desktop and VR controls</a>
-          <a href="#rescue">Revive input</a>
-          <a href="#interrupted">Station repair</a>
-          <a href="#tracking">Tracking loss</a>
-          <a href="#extraction">Pickup timer</a>
-          <a href="#loot">Loot and credits</a>
-          <a href="#playtest">Test coverage</a>
-          <a href="#relay-07">Relay 07 mission map</a>
-          <a href="#future-missions">Crew connections</a>
+          <a href="#shorts">Godot clips</a>
+          <a href="#prototype">Prototype stills</a>
+          <a href="#comparison">Concept art and Godot</a>
+          <a href="#input">Rescue in VR and on desktop</a>
+          <a href="#relay-07">Relay 07 receiver</a>
+          <a href="#field-equipment">Equipment concepts</a>
+          <a href="#playtest">Playtesting</a>
         </nav>
       </section>
 
-      <section class="post-section" id="prototype">
-        <h2>Inside the Godot build</h2>
-        <p>Desktop screenshots from Godot. Select an image to enlarge it.</p>
-        <div class="capture-bar" hidden>
-          <div class="capture-filter" role="group" aria-label="Screenshot groups">
-            <button type="button" id="captures-ship" aria-pressed="true">Crew ship</button>
-            <button type="button" id="captures-bridge" aria-pressed="false">Bridge drill</button>
-            <button type="button" id="captures-instruments" aria-pressed="false">Instruments</button>
-            <button type="button" id="captures-encounters" aria-pressed="false">Encounters</button>
-            <button type="button" id="captures-recovery" aria-pressed="false">Recovery &amp; loot</button>
+      <section class="post-section" id="shorts" aria-labelledby="shorts-heading">
+        <h2 id="shorts-heading">Inside the Godot prototype</h2>
+        <p>I staged these silent close-ups in Godot using the prototype’s models and effects. <span class="short-hint" hidden>Choose a clip and press Play to watch it once.</span></p>
+        <div class="short-player game-spotlight">
+          <div class="short-choices" role="group" aria-label="Choose a clip" hidden></div>
+          <div class="short-stage" id="short-stage">
+            <figure id="clip-1" data-gif="../images/preview/stella-short-1.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-1.webp" alt="The mission table aboard the crew ship." loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Mission table</strong> <span class="short-duration">4 s</span>
+                <span>A close pass around the holographic planets on the flight deck.</span>
+              </figcaption>
+            </figure>
+            <figure id="clip-2" data-gif="../images/preview/stella-short-2.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-2.webp" alt="An ivory Rigger and an orange Runner stand side by side." loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Pilot suits</strong> <span class="short-duration">4 s</span>
+                <span>The Rigger and Runner turn side by side. Look for the Runner’s scarf.</span>
+              </figcaption>
+            </figure>
+            <figure id="clip-3" data-gif="../images/preview/stella-short-3.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-3.webp" alt="A violet Chimepod hangs above the deck." loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Chimepod</strong> <span class="short-duration">4 s</span>
+                <span>The pod changes colour and a ring appears on the floor before it drops.</span>
+              </figcaption>
+            </figure>
           </div>
-          <span role="status"></span>
+          <div class="short-controls" hidden>
+            <button type="button" aria-controls="short-stage">Play</button>
+            <span role="status" aria-atomic="true"></span>
+          </div>
         </div>
+      </section>
+
+      <section class="post-section" id="prototype">
+        <h2>Prototype stills</h2>
+        <p>Details from desktop tests in Godot. These are early models with temporary materials.</p>
         <div class="prototype-shots">
-          <figure>
-            <a href="../images/preview/relay-07-armoury.png" data-lightbox="prototype" data-title="Armoury · Godot desktop prototype">
-              <img src="../images/preview/relay-07-armoury.png" width="1440" height="900" loading="lazy" alt="An orange Runner stands in the quarters mirror next to the armour controls.">
+          <figure id="captures-switchyard">
+            <a href="../images/preview/relay-07-switchyard-detail.webp" data-lightbox="prototype" data-title="Switchyard · Godot prototype">
+              <img src="../images/preview/relay-07-switchyard-detail.webp" loading="lazy" alt="A blocky purple machine advances between pillars.">
             </a>
-            <figcaption><strong>Armoury</strong>The mirror shows each fitted piece alongside the equipment controls.</figcaption>
+            <figcaption><strong>Switchyard</strong> The Ram stands out in purple against the blue steel.</figcaption>
           </figure>
-          <figure>
-            <a href="../images/preview/relay-07-crew.png" data-lightbox="prototype" data-title="Crew suits · Godot desktop prototype">
-              <img src="../images/preview/relay-07-crew.png" width="1600" height="900" loading="lazy" alt="Four pilots in orange and ivory suits line up on the crew ship.">
+          <figure id="captures-ship">
+            <a href="../images/preview/relay-07-crew.png" data-lightbox="prototype" data-title="Crew colours · Godot prototype">
+              <img src="../images/preview/relay-07-crew.png" loading="lazy" alt="Orange Runners and ivory Riggers lined up in the test scene.">
             </a>
-            <figcaption><strong>Crew suits</strong>Runner and Rigger suits have different helmets, colours and cannon fittings.</figcaption>
+            <figcaption><strong>Crew colours</strong> A lineup in Godot lets me check the suits side by side.</figcaption>
           </figure>
-          <figure>
-            <a href="../images/preview/relay-07-chart.png" data-lightbox="prototype" data-title="Flight chart · Godot desktop prototype">
-              <img src="../images/preview/relay-07-chart.png" width="1280" height="720" loading="lazy" alt="A lit flight chart in the central corridor, between the quarters and drop bay.">
+          <figure id="captures-field">
+            <a href="../images/preview/relay-07-trophy-cabin.png" data-lightbox="prototype" data-title="Back in quarters · Godot prototype">
+              <img src="../images/preview/relay-07-trophy-cabin.png" loading="lazy" alt="A small glowing trophy beside a model planet on the cabin shelf.">
             </a>
-            <figcaption><strong>Flight chart</strong>The chart shows the route and crew status before boarding.</figcaption>
-          </figure>
-          <figure>
-            <a href="../images/preview/bridge-helm.png" data-lightbox="prototype" data-title="Helm · Godot desktop prototype">
-              <img src="../images/preview/bridge-helm.png" width="1600" height="900" loading="lazy" alt="Two instrument panels at the bridge window. The pilot faces the helm.">
-            </a>
-            <figcaption><strong>Helm</strong>The host starts practice here. A pilot leaving the helm keeps the last heading.</figcaption>
-          </figure>
-          <figure>
-            <a href="../images/preview/bridge-side.png" data-lightbox="prototype" data-title="Side gun · Godot desktop prototype">
-              <img src="../images/preview/bridge-side.png" width="1600" height="900" loading="lazy" alt="The side gun panel displays a jam warning and a handle prompt.">
-            </a>
-            <figcaption><strong>Side gun</strong>Pull and return the handle to clear the jam. The gun has its own bearing.</figcaption>
-          </figure>
-          <figure>
-            <a href="../images/preview/bridge-intercept.png" data-lightbox="prototype" data-title="Intercept · Godot desktop prototype">
-              <img src="../images/preview/bridge-intercept.png" width="1600" height="900" loading="lazy" alt="The gun bearing lines up with a target at 30 degrees during approach.">
-            </a>
-            <figcaption><strong>Intercept</strong>The approach lasts 12 seconds. A hit at +30° prevents a Welder from boarding.</figcaption>
-          </figure>
-          <figure>
-            <a href="../images/preview/relay-07-wrist.png" data-lightbox="prototype" data-title="Wrist display · Godot desktop prototype">
-              <img src="../images/preview/relay-07-wrist.png" width="1280" height="720" loading="lazy" alt="A player raises the left wrist, projecting a map above the glove.">
-            </a>
-            <figcaption><strong>Wrist display</strong>The map sits above the off hand. Turning the wrist brings the equipment readout into view.</figcaption>
-          </figure>
-          <figure>
-            <a href="../images/preview/relay-07-map.png" data-lightbox="prototype" data-title="Station map · Godot desktop prototype">
-              <img src="../images/preview/relay-07-map.png" width="1280" height="720" loading="lazy" alt="A tilted plan of connected rooms and passages on a grid.">
-            </a>
-            <figcaption><strong>Station map</strong>Explored rooms connect on a 3D plan. Locking the bearing reveals the rest.</figcaption>
-          </figure>
-          <figure>
-            <a href="../images/preview/relay-07-antenna.png" data-lightbox="prototype" data-title="Antenna panel · Godot desktop prototype">
-              <img src="../images/preview/relay-07-antenna.png" width="1280" height="720" loading="lazy" alt="The uplink panel shows azimuth, elevation and a 50% signal.">
-            </a>
-            <figcaption><strong>Antenna panel</strong>Signal strength changes as either dial turns. Lock confirms the setting.</figcaption>
-          </figure>
-          <figure>
-            <a href="../images/preview/relay-07-foldmantle.png" data-lightbox="prototype" data-title="Foldmantle · Godot desktop prototype">
-              <img src="../images/preview/relay-07-foldmantle.png" width="1280" height="720" loading="lazy" alt="A purple creature spreads three luminous fins across the service lane.">
-            </a>
-            <figcaption><strong>Foldmantle</strong>The fins block fire in both directions. The tips curl before the lane opens.</figcaption>
-          </figure>
-          <figure>
-            <a href="../images/preview/relay-07-citadel.png" data-lightbox="prototype" data-title="Citadel · Godot desktop prototype">
-              <img src="../images/preview/relay-07-citadel.png" width="1280" height="720" loading="lazy" alt="Crucible waits in a red industrial hall beyond the engagement line.">
-            </a>
-            <figcaption><strong>Citadel</strong>The floor line marks the start of the optional Crucible fight.</figcaption>
-          </figure>
-          <figure>
-            <a href="../images/preview/relay-07-ascent.png" data-lightbox="prototype" data-title="Lava Ascent · Godot desktop prototype">
-              <img src="../images/preview/relay-07-ascent.png" width="1280" height="720" loading="lazy" alt="Narrow platforms lead across a chamber of rising lava.">
-            </a>
-            <figcaption><strong>Lava Ascent</strong>The lava rises as the crew climbs to the exit. Standard jumps clear the gaps.</figcaption>
-          </figure>
-          <figure>
-            <a href="../images/preview/relay-07-cargo.png" data-lightbox="prototype" data-title="Cargo bay · Godot desktop prototype">
-              <img src="../images/preview/relay-07-cargo.png" width="1280" height="720" loading="lazy" alt="A gold orbital instrument holds a blue crystal above a spare card.">
-            </a>
-            <figcaption><strong>Cargo bay</strong>The Heliograph appears with a spare card on certain Extended layouts.</figcaption>
-          </figure>
-          <figure>
-            <a href="../images/preview/relay-07-welder.png" data-lightbox="prototype" data-title="Pad defence · Godot desktop prototype">
-              <img src="../images/preview/relay-07-welder.png" width="1280" height="720" loading="lazy" alt="A hovering Welder aims at the player while the pickup timer runs.">
-            </a>
-            <figcaption><strong>Pad defence</strong>Calling for pickup lets pursuing Welders enter the landing room.</figcaption>
-          </figure>
-          <figure>
-            <a href="../images/preview/relay-07-rejoin.png" data-lightbox="prototype" data-title="Reserved pod · Godot desktop prototype">
-              <img src="../images/preview/relay-07-rejoin.png" width="1600" height="900" loading="lazy" alt="Numbered pods in the return bay with a lit floor ring.">
-            </a>
-            <figcaption><strong>Reserved pod</strong>A ring marks the pod a returning pilot can use to rejoin the crew.</figcaption>
+            <figcaption><strong>Back in quarters</strong> A trophy gives the cabin a little history between missions.</figcaption>
           </figure>
         </div>
       </section>
 
       <section class="post-section" id="comparison">
         <h2>Concept art and Godot captures</h2>
-        <p>I used screenshots from Godot tests to plan the layout of these eight AI-generated paintings. Some scenes change the camera angle to show what the player is doing. I’ll replace the concepts with original artwork.</p>
+        <p>Drag the divider to compare details from Godot with the AI concepts. The Foldmantle image is from an earlier build.</p>
         <div class="comparison" role="group" aria-label="Compare the eight scenes">
           <div class="comparison-images">
             <figure class="scene-pair" id="compare-mission-table" data-mission="Orbital Run">
               <div class="pair-capture">
-                <a href="../images/preview/orbital-mission-table.png" data-lightbox="comparison-captures" data-title="Mission table · Godot test capture">
-                  <img src="../images/preview/orbital-mission-table.png" width="1600" height="900" loading="lazy" alt="Three mission choices float above the flight chart between quarters and the pod bay.">
+                <a href="../images/preview/stella-short-1.webp" data-lightbox="comparison-captures" data-title="Mission table · Godot detail">
+                  <img src="../images/preview/stella-short-1.webp" width="1024" height="576" loading="lazy" alt="Projected planets above the mission table.">
                 </a>
                 <span>Godot</span>
               </div>
@@ -201,12 +154,12 @@
                 </a>
                 <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
               </div>
-              <figcaption><strong>Mission table</strong> <span>Each planet selects a mission. The crew can see all three choices from either side of the table.</span></figcaption>
+              <figcaption><strong>Mission table</strong> <span>In the concept, the pilots lean in around the same glowing planets.</span></figcaption>
             </figure>
             <figure class="scene-pair" id="compare-starboard-gauss" data-mission="Orbital Run">
               <div class="pair-capture">
-                <a href="../images/preview/orbital-starboard-gauss.png" data-lightbox="comparison-captures" data-title="Starboard intercept · Godot test capture">
-                  <img src="../images/preview/orbital-starboard-gauss.png" width="1600" height="900" loading="lazy" alt="The starboard controls show the incoming craft at a bearing of 30 degrees.">
+                <a href="../images/preview/orbital-starboard-gauss-detail.webp" data-lightbox="comparison-captures" data-title="Starboard intercept · Godot detail">
+                  <img src="../images/preview/orbital-starboard-gauss-detail.webp" width="1024" height="576" loading="lazy" alt="A small craft inside the gunner’s green sight.">
                 </a>
                 <span>Godot</span>
               </div>
@@ -216,12 +169,12 @@
                 </a>
                 <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
               </div>
-              <figcaption><strong>Starboard intercept</strong> <span>Moving the sight onto the glass keeps the boarding craft and docking ring in view together.</span></figcaption>
+              <figcaption><strong>Starboard intercept</strong> <span>The craft is easy to lose against the station. Orange thrusters help it stand out.</span></figcaption>
             </figure>
             <figure class="scene-pair" id="compare-vault" data-mission="Orbital Run">
               <div class="pair-capture">
-                <a href="../images/preview/orbital-vault.png" data-lightbox="comparison-captures" data-title="Station relic · Godot test capture">
-                  <img src="../images/preview/orbital-vault.png" width="1600" height="900" loading="lazy" alt="A gold relic floats above a floor disc in front of the vault’s illuminated rings.">
+                <a href="../images/preview/orbital-vault-detail.webp" data-lightbox="comparison-captures" data-title="Station relic · Godot detail">
+                  <img src="../images/preview/orbital-vault-detail.webp" width="1024" height="576" loading="lazy" alt="A gold crystal framed by a circular vault door.">
                 </a>
                 <span>Godot</span>
               </div>
@@ -231,12 +184,12 @@
                 </a>
                 <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
               </div>
-              <figcaption><strong>Station relic</strong> <span>The vault door frames the relic. The pilot’s hand gives a sense of its size before pickup.</span></figcaption>
+              <figcaption><strong>Station relic</strong> <span>Adding a hand beside the relic gives it a sense of scale.</span></figcaption>
             </figure>
             <figure class="scene-pair" id="compare-hatch" data-mission="Orbital Run">
               <div class="pair-capture">
-                <a href="../images/preview/orbital-hatch.png" data-lightbox="comparison-captures" data-title="Covering the hatch · Godot test capture">
-                  <img src="../images/preview/orbital-hatch.png" width="1600" height="900" loading="lazy" alt="Guards approach along the gallery with a freight crate to the left and the vault behind them.">
+                <a href="../images/preview/orbital-hatch-detail.webp" data-lightbox="comparison-captures" data-title="Covering the hatch · Godot detail">
+                  <img src="../images/preview/orbital-hatch-detail.webp" width="1024" height="576" loading="lazy" alt="A group of guards in a station corridor.">
                 </a>
                 <span>Godot</span>
               </div>
@@ -246,12 +199,12 @@
                 </a>
                 <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
               </div>
-              <figcaption><strong>Covering the hatch</strong> <span>From the hatch you can see back to the vault. The crate on the left gives the crew cover.</span></figcaption>
+              <figcaption><strong>Covering the hatch</strong> <span>The orange jacket draws your eye to the pilot covering the hatch.</span></figcaption>
             </figure>
-            <figure class="scene-pair" id="compare-wrist-map" data-mission="Extended Relay 07">
+            <figure class="scene-pair" id="compare-wrist-map" data-mission="Relay 07">
               <div class="pair-capture">
-                <a href="../images/preview/relay-07-wrist.png" data-lightbox="comparison-captures" data-title="Wrist map · Godot test capture">
-                  <img src="../images/preview/relay-07-wrist.png" width="1280" height="720" loading="lazy" alt="A green room plan with four blocks floats above the pilot’s wrist at landing pad 07.">
+                <a href="../images/preview/relay-07-wrist-detail.webp" data-lightbox="comparison-captures" data-title="Wrist map · Godot detail">
+                  <img src="../images/preview/relay-07-wrist-detail.webp" width="1024" height="576" loading="lazy" alt="A small section of a hologram floating above a pilot’s wrist.">
                 </a>
                 <span>Godot</span>
               </div>
@@ -261,12 +214,12 @@
                 </a>
                 <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
               </div>
-              <figcaption><strong>Wrist map</strong> <span>Four blocks mark cover on the pad. The free hand can grip the edge of the map and turn it.</span></figcaption>
+              <figcaption><strong>Wrist map</strong> <span>The projection sits above the glove so you can glance down at it.</span></figcaption>
             </figure>
-            <figure class="scene-pair" id="compare-foldmantle" data-mission="Extended Relay 07">
+            <figure class="scene-pair" id="compare-foldmantle" data-mission="Earlier build · Relay 07">
               <div class="pair-capture">
-                <a href="../images/preview/relay-07-foldmantle.png" data-lightbox="comparison-captures" data-title="Foldmantle crossing · Godot test capture">
-                  <img src="../images/preview/relay-07-foldmantle.png" width="1280" height="720" loading="lazy" alt="A three-finned Foldmantle blocks the service bay lane.">
+                <a href="../images/preview/relay-07-foldmantle-detail.webp" data-lightbox="comparison-captures" data-title="Foldmantle crossing · Earlier Godot build">
+                  <img src="../images/preview/relay-07-foldmantle-detail.webp" width="1024" height="576" loading="lazy" alt="Purple fins on the Foldmantle in an earlier build.">
                 </a>
                 <span>Godot</span>
               </div>
@@ -276,12 +229,12 @@
                 </a>
                 <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
               </div>
-              <figcaption><strong>Foldmantle crossing</strong> <span>The side view shows how the pilot crosses safely. The Sentry’s shot stops at the outer fin.</span></figcaption>
+              <figcaption><strong>Foldmantle crossing</strong> <span>The Foldmantle is from an earlier build. The Chimepod now hangs overhead.</span></figcaption>
             </figure>
-            <figure class="scene-pair" id="compare-crucible" data-mission="Extended Relay 07">
+            <figure class="scene-pair" id="compare-crucible" data-mission="Relay 07">
               <div class="pair-capture">
-                <a href="../images/preview/relay-07-citadel.png" data-lightbox="comparison-captures" data-title="Crucible’s shockwave · Godot test capture">
-                  <img src="../images/preview/relay-07-citadel.png" width="1280" height="720" loading="lazy" alt="Crucible stands beyond the engagement line between two rows of pillars.">
+                <a href="../images/preview/relay-07-citadel-detail.webp" data-lightbox="comparison-captures" data-title="Crucible’s shockwave · Godot detail">
+                  <img src="../images/preview/relay-07-citadel-detail.webp" width="1024" height="576" loading="lazy" alt="Crucible under glowing hoops of light.">
                 </a>
                 <span>Godot</span>
               </div>
@@ -291,12 +244,12 @@
                 </a>
                 <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
               </div>
-              <figcaption><strong>Crucible’s shockwave</strong> <span>The test shows the arena before combat. The painting shows how far the first slam reaches.</span></figcaption>
+              <figcaption><strong>Crucible’s shockwave</strong> <span>The concept carries the rings of light into the shockwave.</span></figcaption>
             </figure>
-            <figure class="scene-pair" id="compare-lava-ascent" data-mission="Extended Relay 07">
+            <figure class="scene-pair" id="compare-lava-ascent" data-mission="Relay 07">
               <div class="pair-capture">
-                <a href="../images/preview/relay-07-ascent.png" data-lightbox="comparison-captures" data-title="Lava Ascent · Godot test capture">
-                  <img src="../images/preview/relay-07-ascent.png" width="1280" height="720" loading="lazy" alt="Staggered platforms with mint edges rise above lava in a sealed chamber.">
+                <a href="../images/preview/relay-07-ascent-detail.webp" data-lightbox="comparison-captures" data-title="Lava Ascent · Godot detail">
+                  <img src="../images/preview/relay-07-ascent-detail.webp" width="1024" height="576" loading="lazy" alt="Dark platforms over bright lava.">
                 </a>
                 <span>Godot</span>
               </div>
@@ -306,7 +259,7 @@
                 </a>
                 <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
               </div>
-              <figcaption><strong>Lava Ascent</strong> <span>Looking back from the top, you can see the mint edges of each step above the rising lava.</span></figcaption>
+              <figcaption><strong>Lava Ascent</strong> <span>In the painting, the pilot above you is reaching down to help.</span></figcaption>
             </figure>
             <div class="comparison-handle" aria-hidden="true" hidden></div>
             <input class="comparison-slider" type="range" min="0" max="100" value="46" aria-label="Reveal Godot capture from the left" aria-describedby="comparison-hint" hidden>
@@ -333,88 +286,12 @@
         </div>
       </section>
 
-      <section class="post-section" id="debrief">
-        <h2>Co-op XP breakdown</h2>
-        <p>In a two-player test, the Runner died before the Rigger activated the bypass. The Rigger repaired the sample before locking the antenna. Both pilots extracted.</p>
-        <div class="table-scroll">
-          <table aria-label="Class experience earned in the two-pilot Relay 07 test">
-            <thead>
-              <tr><th scope="col">Award</th><th scope="col">Rigger</th><th scope="col">Runner</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Radio bypass</th><td>10 XP</td><td>0 XP</td></tr>
-              <tr><th scope="row">Uplink</th><td>40 XP</td><td>40 XP</td></tr>
-              <tr><th scope="row">Extraction</th><td>60 XP</td><td>60 XP</td></tr>
-            </tbody>
-            <tfoot>
-              <tr><th scope="row">Total</th><td>110 XP</td><td>100 XP</td></tr>
-            </tfoot>
-          </table>
-        </div>
-        <p>Downed players still earn objective XP. Dead players miss objectives completed before their return. That accounts for the 10 XP difference.</p>
-      </section>
-
-      <section class="post-section" id="input">
-        <h2>Desktop and VR controls</h2>
-        <p>Choose an action to compare the desktop controls and OpenXR bindings.</p>
-        <fieldset class="input-test">
-          <legend class="sr-only">Compare controls by action</legend>
-          <div class="action-picker">
-            <label><input type="radio" name="action" value="revive" aria-describedby="pair-revive" checked>Revive</label>
-            <div class="action-pair" id="pair-revive">
-              <p><strong>Desktop</strong>Hold Space within 1.5 m.</p>
-              <p><strong>OpenXR</strong>Grip the raised palm with the primary hand.</p>
-              <p>3 s hold · 35% health</p>
-            </div>
-            <label><input type="radio" name="action" value="tune" aria-describedby="pair-tune">Antenna</label>
-            <div class="action-pair" id="pair-tune">
-              <p><strong>Desktop</strong>Drag a dial. Scroll or use Q and F to fine-tune.</p>
-              <p><strong>OpenXR</strong>Hold the trigger on a dial and turn your wrist.</p>
-              <p>Align both dials, then press Lock.</p>
-            </div>
-            <label><input type="radio" name="action" value="repair" aria-describedby="pair-repair">Repair</label>
-            <div class="action-pair" id="pair-repair">
-              <p><strong>Desktop</strong>Hold F, then add J.</p>
-              <p><strong>OpenXR</strong>Grip both sliders.</p>
-              <p>Keep both pins in the green bands.</p>
-            </div>
-            <label><input type="radio" name="action" value="gear" aria-describedby="pair-gear">Gear</label>
-            <div class="action-pair" id="pair-gear">
-              <p><strong>Desktop</strong>Press Shift.</p>
-              <p><strong>OpenXR</strong>Press the secondary button on the main controller.</p>
-              <p>Dash or hover with the equipped gear.</p>
-            </div>
-            <label><input type="radio" name="action" value="skill" aria-describedby="pair-skill">Ability</label>
-            <div class="action-pair" id="pair-skill">
-              <p><strong>Desktop</strong>Press V.</p>
-              <p><strong>OpenXR</strong>Press the off-hand trigger.</p>
-              <p>Activate the equipped class ability.</p>
-            </div>
-            <label><input type="radio" name="action" value="pickup" aria-describedby="pair-pickup">Pickup</label>
-            <div class="action-pair" id="pair-pickup">
-              <p><strong>Desktop</strong>Aim at the terminal. E calls, R resets.</p>
-              <p><strong>OpenXR</strong>Touch Call or Reset and press the trigger.</p>
-              <p>10 s pickup · 2 manual resets</p>
-            </div>
-          </div>
-        </fieldset>
-        <h3>Ship bridge</h3>
-        <p>At the side gun, press <kbd>E</kbd> to pull the handle and again to push it back. The prompt changes to Fire once the gun is clear and the target is approaching. In VR, grip the handle to move it and use the trigger to fire.</p>
-        <a href="../projects/stella-heroes-guide.html#drill">Try the ship drill ↗</a>
-        <h3>Wrist map</h3>
-        <p>On desktop, <kbd>M</kbd> opens the map. In VR, look at the display on your off hand, grip the projection and turn or pull it. While you’re holding the map, the same hand can’t fire the cannon or start a revive.</p>
-        <details class="test-source">
-          <summary>What the input tests cover</summary>
-          <p>The C# tests compare commands from desktop and simulated XR inputs. A matching command confirms the binding. It can’t tell me whether a seated player can reach the target.</p>
-        </details>
-      </section>
-
-      <section class="post-section illustrated" id="rescue">
-        <div>
-          <h2>Revive input</h2>
-          <p>Space normally jumps. Within reach of a downed teammate, it starts a revive instead. The pilot stays on the ground while the progress indicator fills.</p>
-          <p>The downed pilot’s glove stays at a fixed height even if their controller loses tracking. The rescuer has to maintain contact for three seconds within the 30-second window.</p>
-          <a href="../projects/stella-heroes.html#rescue">View the two hand positions ↗</a>
+      <section class="post-section illustrated" id="input">
+        <div id="rescue">
+          <h2>Reaching for a teammate</h2>
+          <p>When a pilot goes down, their hand stays raised. I want you to be able to see that glove from across the room, even if you can’t hear the other player.</p>
+          <p id="tracking">In VR, I want the rescue to feel like taking someone’s hand. On desktop, the challenge is making it just as clear when you’re close enough to help.</p>
+          <a class="text-link" href="../projects/stella-heroes.html#rescue">Compare the two poses ↗</a>
         </div>
         <figure class="art-frame">
           <a href="../images/preview/stella-heroes-revive.webp" data-lightbox data-title="Stella Heroes · Before contact · Concept art">
@@ -425,241 +302,30 @@
         </figure>
       </section>
 
-      <section class="post-section" id="interrupted">
-        <h2>Station repair</h2>
-        <p>If the operator disconnects, the station keeps the sample and both pin positions. The next operator takes both controls and starts a fresh hold.</p>
-        <p>At completion, the station tries pad A, then pad B. If both are blocked, it keeps the sample until one clears.</p>
-        <a href="../projects/stella-heroes-guide.html#recovery">Crew Recovery controls ↗</a>
-      </section>
-
-      <section class="post-section" id="tracking">
-        <h2>Tracking loss</h2>
-        <p>OpenXR supplies hand position through <code>grip_pose</code> and squeeze pressure through <code>grip</code>. Losing contact interrupts the revive after a 100 ms grace period. The downed pilot’s timer continues.</p>
-        <p>The antenna also checks contact. If tracking drops while turning a dial, the player must press the trigger again to resume.</p>
-      </section>
-
-      <section class="post-section illustrated" id="extraction">
-        <div>
-          <h2>Pickup timer</h2>
-          <p>The terminal shows time remaining, pilots on the pad and manual resets. Resetting adds a fresh 10 seconds and spends one of the crew’s two resets.</p>
-          <p>If the last living, connected pilot leaves, pickup cancels. Returning requires a new call. That doesn’t spend a reset.</p>
-          <a href="../projects/stella-heroes.html#extraction">Test the two-pilot terminal ↗</a>
-        </div>
-        <figure class="art-frame">
-          <a href="../images/preview/stella-heroes-terminal.webp" data-lightbox data-title="Stella Heroes · The last reset · Concept art">
-            <img src="../images/preview/stella-heroes-terminal.webp" width="1672" height="941" loading="lazy" alt="A gloved finger hovers over the glowing extraction button as a crewmate runs across a burning bridge.">
-            <span>Concept art ↗</span>
-          </a>
-          <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
-        </figure>
-      </section>
-
-      <section class="post-section illustrated" id="loot">
-        <div>
-          <h2>Loot and credits</h2>
-          <p>Each crew member starts with a protected keycard. A spare found during a run is personal loot. It drops in a field bag on death and belongs to whoever extracts with it.</p>
-          <p>The locker contains 60 shared credits. Opening it costs one charge. Collecting the credits takes a separate action.</p>
-        </div>
-        <figure class="art-frame">
-          <a href="../images/preview/stella-heroes-quarters.webp" data-lightbox data-title="Stella Heroes · Back in quarters · Concept art">
-            <img src="../images/preview/stella-heroes-quarters.webp" width="1672" height="941" loading="lazy" alt="An orange helmet, a red scarf and an arm cannon sit beside an open case containing the wrist map.">
-            <span>Concept art ↗</span>
-          </a>
-          <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
-        </figure>
-      </section>
-
-      <section class="post-section" id="playtest">
-        <h2>Test coverage</h2>
-        <p>Five local game instances have boarded the same ship and deployed together. The two-player rescue test used separate instances on one PC.</p>
-        <p>Headset reach, tracking interruptions and host transfer between separate PCs still need live testing. The screenshots show the interface and room layouts at the time of each test.</p>
-      </section>
-
       <section class="post-section" id="relay-07" aria-labelledby="relay-title">
-        <div class="relay-strip">
-          <span><b aria-hidden="true">✦</b> Stella Heroes &nbsp;/&nbsp; Mission design</span>
-          <span>Classic route &nbsp;·&nbsp; Walkthrough</span>
-        </div>
-        <div class="relay-intro">
-          <h2 id="relay-title">Relay <span>07</span></h2>
-          <p>
-            Classic route schematic. Restore the uplink, then return to the pad. The service bay is optional.
-          </p>
-        </div>
-
-        <div class="relay-layout">
-          <div class="relay-map">
-            <div class="relay-run" role="group" aria-label="Mission walkthrough" hidden>
-              <div class="run-message" role="status" aria-atomic="true">
-                <strong>Landing pad</strong>
-                <span>Choose a route.</span>
-              </div>
-              <div class="repair-rails" hidden>
-                <label>Left
-                  <input type="range" min="0" max="100" value="0" aria-label="Left pin" aria-describedby="pin-hint">
-                </label>
-                <label>Right
-                  <input type="range" min="0" max="100" value="0" aria-label="Right pin" aria-describedby="pin-hint">
-                </label>
-                <span id="pin-hint" role="status"></span>
-              </div>
-              <div class="run-controls">
-                <button type="button" class="btn run-next">To junction</button>
-                <button type="button" class="btn run-option">Service bay</button>
-                <button type="button" class="btn run-leave" hidden></button>
-                <button type="button" class="run-reset" aria-label="Reset mission" title="Reset mission" hidden>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
-                </button>
-              </div>
-            </div>
-            <div class="relay-legend">
-              <span>Required route</span>
-              <span>Optional detour</span>
-              <span>Co-op only</span>
-              <span id="relay-help">Select a location</span>
-            </div>
-            <div class="relay-plot art-frame" role="radiogroup" aria-label="Explore Relay 07" aria-describedby="relay-help">
-              <svg class="relay-paths" aria-hidden="true" viewBox="0 0 754 462" preserveAspectRatio="none" fill="none">
-                <defs>
-                  <path id="relay-main" d="M115 255H629"/>
-                  <path id="relay-detour" d="M115 255V80H629V255"/>
-                  <path id="relay-branch" d="M356 255V410"/>
-                  <g id="relay-corridors">
-                    <use href="#relay-detour"/>
-                    <use href="#relay-branch"/>
-                    <use href="#relay-main"/>
-                  </g>
-                </defs>
-                <use href="#relay-corridors" stroke="#294253" stroke-width="36" stroke-linejoin="round"/>
-                <use href="#relay-corridors" stroke="#172b3a" stroke-width="32" stroke-linejoin="round"/>
-                <use href="#relay-main" stroke="var(--aqua)" stroke-width="4"/>
-                <use class="relay-dashes" href="#relay-detour" stroke="var(--gold)" stroke-width="3" stroke-dasharray="10 7"/>
-                <use class="relay-dots" href="#relay-branch" stroke="var(--ice)" stroke-width="3" stroke-dasharray="3 7"/>
-                <use class="relay-flow" href="#relay-main" stroke="#e5fff9" stroke-width="6" stroke-dasharray="24 490"/>
-                <g class="sentry-sight">
-                  <path d="M513 254H357" stroke="#ff7759" stroke-width="5" stroke-dasharray="9 5"/>
-                  <path d="M514 255H420" stroke="#ffbf89" stroke-width="9" class="sentry-shot"/>
-                </g>
-              </svg>
-              <div class="relay-pilot" aria-hidden="true" hidden>
-                <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M7 20V17a11 11 0 0 1 22 0v6l-7 7h-8l-7-7z" fill="#143c43"/>
-                  <path d="M8 15q10-3 20 0l-3 6-7 2-7-2z" fill="currentColor"/>
-                  <path d="M4 17v6m28-6v6M17 5h2"/>
-                </svg>
-              </div>
-              <div class="relay-reticle" aria-hidden="true"></div>
-
-              <label class="relay-room relay-pad">
-                <input class="sr-only" type="radio" name="relay-room" value="pad" aria-describedby="pad-note" checked>
-                <small>Start / Return</small>
-                <svg aria-hidden="true" viewBox="0 0 64 64">
-                  <circle cx="32" cy="32" r="29" stroke-dasharray="39.5 6" stroke-dashoffset="-3"/>
-                  <path d="m19 35 13-15 13 15m-25 8h24"/>
-                </svg>
-                <strong>Landing pad</strong>
-                <span>Timed extraction</span>
-                <span class="relay-clock" hidden></span>
-              </label>
-              <label class="relay-room relay-junction">
-                <input class="sr-only" type="radio" name="relay-room" value="junction" aria-describedby="junction-note">
-                <strong>Junction</strong>
-                <span>Solid cover</span>
-              </label>
-              <label class="relay-room relay-hall">
-                <input class="sr-only" type="radio" name="relay-room" value="hall" aria-describedby="hall-note">
-                <small>Required</small>
-                <svg aria-hidden="true" viewBox="0 0 64 64">
-                  <path d="M11 10q21-15 42 0M20 17q12-9 24 0"/>
-                  <path d="M22 60l10-31 10 31M16 60h32"/>
-                  <circle cx="32" cy="29" r="5" fill="currentColor" stroke="none"/>
-                </svg>
-                <strong>Relay hall</strong>
-                <span>Tune antenna</span>
-              </label>
-              <div class="relay-bay">
-                <small>Optional · Service bay</small>
-                <label class="relay-switch">
-                  <input class="sr-only" type="radio" name="relay-room" value="radio" aria-describedby="radio-note">
-                  <svg aria-hidden="true" viewBox="0 0 48 36">
-                    <path d="M8 5q-10 13 0 26m7-21q-6 8 0 16M40 5q10 13 0 26m-7-21q6 8 0 16"/>
-                    <circle cx="24" cy="18" r="4.5" fill="currentColor" stroke="none"/>
-                  </svg>
-                  <span>Radio switch</span>
-                </label>
-                <label class="relay-locker">
-                  <input class="sr-only" type="radio" name="relay-room" value="locker" aria-describedby="locker-note">
-                  <svg aria-hidden="true" viewBox="0 0 48 36">
-                    <path d="M4 15v13q0 4 4 4h32q4 0 4-4V15Z"/>
-                    <path class="relay-lid" d="M4 15V8q0-4 4-4h32q4 0 4 4v7M20 15v7h8v-7"/>
-                  </svg>
-                  <span>Credit locker</span>
-                </label>
-              </div>
-              <label class="relay-room relay-sample">
-                <input class="sr-only" type="radio" name="relay-room" value="sample" aria-describedby="sample-note">
-                <small>Co-op · Sample station</small>
-                <span>Crew Recovery</span>
-              </label>
-              <label class="relay-room relay-cctv">
-                <input class="sr-only" type="radio" name="relay-room" value="cctv" aria-describedby="cctv-note">
-                <small>CCTV room</small>
-                <span>Spectators</span>
-              </label>
-              <small class="relay-scale">Plan · Not to scale</small>
-              <button type="button" class="ai-mark" aria-label="AI-generated map illustration" title="This image was AI-generated.">AI</button>
-            </div>
-            <div class="relay-hud" hidden>
-              <span class="uplink-meter"><i></i>Uplink <b>Offline</b></span>
-              <span class="signal-meter"><i></i>Bypass <b>Off</b></span>
-              <span class="gold-meter"><i></i>Credits <b>0</b></span>
-            </div>
-            <div class="relay-notes">
-              <p id="pad-note">An empty pad cancels pickup. Call again for a full 10 seconds.</p>
-              <p id="junction-note">The barrier blocks the Sentry’s shot.</p>
-              <p id="hall-note">Set both dials within range and press Lock.</p>
-              <p id="radio-note">The bypass switch clears static without using a charge.</p>
-              <p id="locker-note">A keycard opens the locker. Any pilot can collect the credits.</p>
-              <p id="sample-note">One sample uses one slot. Leave a return pad clear.</p>
-              <p id="cctv-note">Dead pilots can watch the crew on the monitors.</p>
-            </div>
+        <h2 id="relay-title">Relay <span>07</span></h2>
+        <p>This crew radio is an interactive concept for the website. <span class="radio-hint" hidden>Move the dial or pick a channel to tune in.</span></p>
+        <div class="receiver">
+          <div class="signal-screen art-frame">
+            <img src="../images/preview/stella-heroes-rescue-look-up.webp" width="1672" height="941" loading="lazy" alt="A rescuer reaches down towards your glove in a flooded tunnel.">
+            <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
+            <span class="signal-tag">Concept art</span>
           </div>
-
-          <div class="relay-keys" hidden>
-            <div class="instrument tuning">
-              <div class="meter-head"><h3>Uplink</h3><span class="tune-value"></span></div>
-              <div class="signal-strip" aria-hidden="true"></div>
-              <div class="dial-pair">
-                <label>Azimuth<span class="knob" aria-hidden="true"></span>
-                  <input type="range" min="0" max="100" value="50" aria-label="Azimuth" aria-describedby="dial-help">
-                </label>
-                <label>Elevation<span class="knob" aria-hidden="true"></span>
-                  <input type="range" min="0" max="100" value="50" aria-label="Elevation" aria-describedby="dial-help">
-                </label>
-              </div>
-              <p id="dial-help" role="status"></p>
+          <div class="receiver-panel" hidden>
+            <label for="receiver-dial">Crew radio</label>
+            <div class="signal-scale" aria-hidden="true"></div>
+            <input type="range" id="receiver-dial" min="0" max="100" value="50" aria-label="Crew radio dial">
+            <div class="channels" role="group" aria-label="Tune to a channel">
+              <button type="button">Drop</button>
+              <button type="button">Rescue</button>
+              <button type="button">Pickup</button>
             </div>
-            <div class="instrument locker-panel">
-              <div class="meter-head"><h3>Service locker</h3><span class="charge-count"></span></div>
-              <div class="relay-reader art-frame">
-                <button type="button" class="ai-mark" aria-label="AI-generated keycard illustration" title="This image was AI-generated.">AI</button>
-                <div class="reader-card" aria-hidden="true">
-                  <span>07</span><i></i>
-                </div>
-                <span class="reader-pulse"></span>
-                <div class="reader-target" aria-hidden="true">
-                  <svg class="reader-chest" viewBox="0 0 64 48">
-                    <path d="M7 22v20h50V22Z"/>
-                    <path class="reader-lid" d="M7 22V10h50v12H7m20 0v9h10v-9"/>
-                    <g class="reader-coins"><circle cx="19" cy="17" r="5"/><circle cx="32" cy="12" r="5"/><circle cx="45" cy="17" r="5"/></g>
-                  </svg>
-                </div>
-              </div>
-              <p class="card-state"></p>
+            <div class="signal-copy" role="status" aria-atomic="true">
+              <h3></h3>
+              <p></p>
             </div>
           </div>
         </div>
-
         <div class="relay-gear" id="field-equipment">
           <div class="gear-copy">
             <h3>Equipment concepts</h3>
@@ -667,11 +333,11 @@
             <div class="gear-details">
               <div id="gear-skiff">
                 <h4>01 / Rescue skiff</h4>
-                <p>The skiff is concept art. Pickup in Relay 07 uses a fixed terminal and a timed zone.</p>
+                <p>The skiff is an idea for the artwork. In the prototype you call for pickup from the pad.</p>
               </div>
               <div id="gear-scout">
-                <h4>02 / Jetpack</h4>
-                <p>Both classes can equip a jetpack for a higher jump and a short hover.</p>
+                <h4>02 / Flight chest</h4>
+                <p>I wanted the chest jets to make the pilot’s hover easy to spot.</p>
               </div>
               <div id="gear-rifle">
                 <h4>03 / Split-ring rifle</h4>
@@ -679,7 +345,7 @@
               </div>
               <div id="gear-boots">
                 <h4>04 / Dash boots</h4>
-                <p>Dash boots move the pilot forward or sideways. They recharge in 2.5 seconds.</p>
+                <p>A flash at the heel shows the instant a pilot dashes.</p>
               </div>
             </div>
           </div>
@@ -693,22 +359,18 @@
               <path d="M9 12V27 M18 46L23 28 M60 77V59 M91 62L83 71"/>
             </svg>
             <label style="--x: 9%; --y: 12%"><input class="sr-only" type="radio" name="relay-gear" aria-label="Rescue skiff" aria-describedby="gear-skiff">1</label>
-            <label style="--x: 18%; --y: 46%"><input class="sr-only" type="radio" name="relay-gear" aria-label="Jetpack" aria-describedby="gear-scout">2</label>
+            <label style="--x: 18%; --y: 46%"><input class="sr-only" type="radio" name="relay-gear" aria-label="Flight chest" aria-describedby="gear-scout">2</label>
             <label style="--x: 60%; --y: 77%"><input class="sr-only" type="radio" name="relay-gear" aria-label="Split-ring rifle" aria-describedby="gear-rifle" checked>3</label>
             <label style="--x: 91%; --y: 62%"><input class="sr-only" type="radio" name="relay-gear" aria-label="Dash boots" aria-describedby="gear-boots">4</label>
           </div>
         </div>
-        <div class="relay-strip relay-foot">
-          <span>Classic Relay 07</span>
-          <span>Simplified walkthrough</span>
-        </div>
       </section>
 
-      <section class="post-section" id="future-missions">
-        <h2>Crew connections</h2>
-        <p>After a change of host, the ship stays private. If a seat is free and the crew is waiting, the new host can select <strong>Copy LAN invite</strong> at the chart, confirm and share the invitation.</p>
-        <p>A new player takes a vacant cabin. A returning pilot keeps their original pod while the reservation is active. The 45-second deadline carries over when the host changes.</p>
-        <a class="btn" href="../projects/stella-heroes-guide.html#rejoin">Rejoining a crew ↗</a>
+      <section class="post-section" id="playtest">
+        <h2>Playtesting</h2>
+        <p>I’m testing the desktop build with a mouse and keyboard. Local sessions let me check what each pilot sees when a teammate joins, drops out or comes back.</p>
+        <p id="future-missions">Steam Frame is my target for OpenXR. I still need to try the rescue in a headset and test a change of host across separate PCs.</p>
+        <a class="text-link" href="../projects/stella-heroes-guide.html">Meet the pilots ↗</a>
       </section>
 
       <nav class="post-nav" aria-label="Case study navigation">

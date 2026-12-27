@@ -32,7 +32,7 @@
               <span class="feature-topic">1–5 players</span>
             </div>
             <h2><a href="projects/stella-heroes.html">Stella Heroes</a></h2>
-            <p>In this VR-first extraction game, the Welders you dodge on the way in can chase you back to the pad.</p>
+            <p>You’ve reached the landing pad. Your teammate is still running through the fire.</p>
           </div>
         </div>
         <div class="slider-controls" hidden>
@@ -65,7 +65,7 @@
         </div>
         <div>
           <h2 class="chapter"><span aria-hidden="true">01</span>About the studio</h2>
-          <p>I’m Joshua Davies, the developer behind 9TH BEDROOM. I build games, simulations and immersive training tools. My current project is <a class="text-link" href="projects/stella-heroes.html">Stella Heroes</a>, a VR-first extraction game I’m designing for Steam Frame. Take a look at the <a class="text-link" href="blogPost/13_PERSONAL_stellaHeroes.html#prototype">first mission in Godot</a>.</p>
+          <p>I’m Joshua Davies, the developer behind 9TH BEDROOM. I build games, simulations and immersive training tools. My current project is <a class="text-link" href="projects/stella-heroes.html">Stella Heroes</a>, a VR-first extraction game I’m designing for Steam Frame. See the <a class="text-link" href="blogPost/13_PERSONAL_stellaHeroes.html#prototype">latest Godot screenshots</a>.</p>
           <p><a class="text-link" href="blogPost/6_ACADEMIC_beatboxVR.html">BeatBox VR</a> began as a group project at Goldsmiths. I kept working on the drum kit in my own time. In <a class="text-link" href="blogPost/10_PROFESSIONAL_saimeWarehouseSimulation.html">SAIME</a>, I taught robots to share warehouse aisles.</p>
           <p>I work directly with collaborators from the first prototype through to the final build, on PC and in virtual, augmented and mixed reality.</p>
           <div class="about-actions">
@@ -103,28 +103,77 @@
                 OpenXR
               </li>
             </ul>
-            <p class="game-story" role="status">
-              <span>Restore the uplink on Relay 07 and extract with your crew. A field revive takes three seconds.</span>
-              <span>Your teammate is back on their feet with 35% health and no shield.</span>
+            <p class="game-story" aria-live="polite" aria-atomic="true">
+              <span id="scene-1">Restore the uplink on Relay 07 or steal a relic from an orbital station. Play solo or bring up to four friends.</span>
+              <span id="scene-2" aria-hidden="true">Choose your pilot and suit up in the crew quarters. Everyone has their own pod in the launch bay.</span>
+              <span id="scene-3" aria-hidden="true">A teammate reaches up through the smoke. Take their hand to pull them back into the fight.</span>
+              <span id="scene-4" aria-hidden="true">The crew is after a relic on an orbital station. Can you make it back to the ship under fire?</span>
+              <span id="scene-5" aria-hidden="true">You’re on the pad, but your teammate is still on the bridge. Stay put or go back for them?</span>
             </p>
             <div class="game-links">
-              <a class="btn" href="projects/stella-heroes.html">Explore the game <span aria-hidden="true">↗</span></a>
-              <a class="btn" href="blogPost/13_PERSONAL_stellaHeroes.html#relay-07">Relay 07 map</a>
+              <a class="btn studio-project" href="projects/stella-heroes.html">Explore the game <span aria-hidden="true">↗</span></a>
+              <a class="btn" href="projects/stella-heroes-guide.html">Pilot guide</a>
+              <a class="btn" href="blogPost/13_PERSONAL_stellaHeroes.html#relay-07">Relay 07</a>
+              <a class="btn" href="blogPost/13_PERSONAL_stellaHeroes.html#shorts">Godot clips</a>
             </div>
           </div>
-          <div class="rescue-scene">
-            <img src="images/preview/stella-heroes-revive.webp" width="1672" height="941" alt="" loading="lazy">
-            <img class="rescue-result" src="images/preview/stella-heroes-revived.webp" width="1671" height="941" alt="" loading="lazy">
-            <button type="button" class="rescue-action" hidden>
-              <svg viewBox="0 0 36 36" aria-hidden="true">
-                <circle cx="18" cy="18" r="16" opacity=".35"/>
-                <circle class="rescue-progress" cx="18" cy="18" r="16" pathLength="1" transform="rotate(-90 18 18)"/>
-                <path class="revive-icon" d="M18 11v14M11 18h14"/>
-                <path class="reset-icon" d="M12 14a7.5 7.5 0 1 1-1 7m0-12v6h6"/>
-              </svg>
-              <span>Try a revive · 3s</span>
-            </button>
+          <div class="project-scenes" role="group" aria-label="Stella Heroes concept art">
             <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
+            <div class="scene-thumb">
+              <label>
+                <input class="sr-only" type="radio" name="stella-scene" aria-describedby="scene-1" aria-label="Relay 07" checked>
+                <img src="images/preview/stella-heroes-relay-07-arm-cannon-sm.webp" loading="lazy" alt="">
+              </label>
+              <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
+            </div>
+            <a href="images/preview/stella-heroes-relay-07-arm-cannon.webp" data-lightbox="stella" data-title="Stella Heroes · Relay 07 · Concept art">
+              <img src="images/preview/stella-heroes-relay-07-arm-cannon.webp" srcset="images/preview/stella-heroes-relay-07-arm-cannon-sm.webp 560w, images/preview/stella-heroes-relay-07-arm-cannon.webp 1671w" sizes="(max-width: 850px) 90vw, min(66vw, 1870px)" width="1671" height="941" loading="lazy" alt="A scout flies in on a jetpack. The pilot in the ivory helmet braces a coil rifle while the orange pilot aims an arm cannon with a glowing spiral inside the muzzle.">
+              <span>Relay 07</span>
+            </a>
+            <div class="scene-thumb">
+              <label>
+                <input class="sr-only" type="radio" name="stella-scene" aria-describedby="scene-2" aria-label="Launch bay">
+                <img src="images/preview/stella-heroes-launch-sm.webp" loading="lazy" alt="">
+              </label>
+              <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
+            </div>
+            <a href="images/preview/stella-heroes-launch.webp" data-lightbox="stella" data-title="Stella Heroes · Launch bay · Concept art">
+              <img src="images/preview/stella-heroes-launch.webp" srcset="images/preview/stella-heroes-launch-sm.webp 560w, images/preview/stella-heroes-launch.webp 1672w" sizes="(max-width: 850px) 90vw, min(66vw, 1870px)" width="1672" height="941" loading="lazy" alt="Three pilots head for their pods with a crescent pistol, a rifle slung across a backpack and an arm cannon.">
+              <span>Launch bay</span>
+            </a>
+            <div class="scene-thumb">
+              <label>
+                <input class="sr-only" type="radio" name="stella-scene" aria-describedby="scene-3" aria-label="The rescue">
+                <img src="images/preview/stella-heroes-revive-sm.webp" loading="lazy" alt="">
+              </label>
+              <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
+            </div>
+            <a href="images/preview/stella-heroes-revive.webp" data-lightbox="stella" data-title="Stella Heroes · The rescue · Concept art">
+              <img src="images/preview/stella-heroes-revive.webp" srcset="images/preview/stella-heroes-revive-sm.webp 560w, images/preview/stella-heroes-revive.webp 1672w" sizes="(max-width: 850px) 90vw, min(66vw, 1870px)" width="1672" height="941" loading="lazy" alt="Through your visor, a targeting line connects your wrist display to a downed pilot’s outstretched hand.">
+              <span>The rescue</span>
+            </a>
+            <div class="scene-thumb">
+              <label>
+                <input class="sr-only" type="radio" name="stella-scene" aria-describedby="scene-4" aria-label="Station vault">
+                <img src="images/preview/stella-heroes-vault-sm.webp" loading="lazy" alt="">
+              </label>
+              <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
+            </div>
+            <a href="images/preview/stella-heroes-vault.webp" data-lightbox="stella" data-title="Stella Heroes · Station vault · Concept art">
+              <img src="images/preview/stella-heroes-vault.webp" srcset="images/preview/stella-heroes-vault-sm.webp 560w, images/preview/stella-heroes-vault.webp 1672w" sizes="(max-width: 850px) 90vw, min(66vw, 1870px)" width="1672" height="941" loading="lazy" alt="A pilot in yellow reaches for a gold crystal inside the station vault.">
+              <span>Station vault</span>
+            </a>
+            <div class="scene-thumb">
+              <label>
+                <input class="sr-only" type="radio" name="stella-scene" aria-describedby="scene-5" aria-label="Extraction">
+                <img src="images/preview/stella-heroes-extraction-sm.webp" loading="lazy" alt="">
+              </label>
+              <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
+            </div>
+            <a href="images/preview/stella-heroes-extraction.webp" data-lightbox="stella" data-title="Stella Heroes · Extraction · Concept art">
+              <img src="images/preview/stella-heroes-extraction.webp" srcset="images/preview/stella-heroes-extraction-sm.webp 560w, images/preview/stella-heroes-extraction.webp 1670w" sizes="(max-width: 850px) 90vw, min(66vw, 1870px)" width="1670" height="942" loading="lazy" alt="One pilot reaches out from the extraction pad as another races across a burning bridge.">
+              <span>Extraction</span>
+            </a>
           </div>
         </article>
       </div>

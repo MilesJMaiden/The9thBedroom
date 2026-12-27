@@ -34,7 +34,7 @@ if (stellaPage) {
     <a class="stella-brand" data-view="game" href="../projects/stella-heroes.html#top">Stella Heroes</a>
     <nav class="stella-links" aria-label="Stella Heroes">
       <a data-view="guide" href="../projects/stella-heroes-guide.html#top">Pilot guide</a>
-      <a data-view="relay-07" href="../blogPost/13_PERSONAL_stellaHeroes.html#relay-07">Relay 07 map</a>
+      <a data-view="relay-07" href="../blogPost/13_PERSONAL_stellaHeroes.html#relay-07">Relay 07</a>
       <a data-view="rescue-gallery" href="../projects/stella-heroes.html#rescue-gallery">Rescue gallery</a>
       <a data-view="notes" href="../blogPost/13_PERSONAL_stellaHeroes.html#top">Dev notes</a>
     </nav>`);
@@ -104,7 +104,7 @@ function updateReadingPosition() {
   current?.link.setAttribute("aria-current", "location");
   currentLabel.textContent = current?.link.textContent || "";
   if (stellaPage) {
-    const id = current?.section.id;
+    const id = current?.section.closest(".post-section")?.id;
     const selected = id === "relay-07" || id === "rescue-gallery" ? id : stellaPage;
     for (const link of reader.querySelectorAll("[data-view]")) {
       if (link.dataset.view === selected) link.setAttribute("aria-current", selected === id ? "location" : "page");

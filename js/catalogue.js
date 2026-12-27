@@ -7,7 +7,7 @@ const catalogue = [
     image: "preview/stella-heroes-revived.webp",
     aiGenerated: true,
     topic: "Godot · Stella Heroes",
-    description: "Compare eight concept paintings with their Godot captures. Explore Orbital Run, try the Relay 07 map and see how the controls work in VR and on desktop."
+    description: "Watch short Godot clips, tune in to Relay 07 and compare prototype scenes with the concept art."
   },
   {
     file: "12_PROFESSIONAL_industrialDigitalTwin",

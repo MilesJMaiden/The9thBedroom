@@ -7,7 +7,7 @@
   const routes = {
     "go-back": [["Field revive", "look-up"], ["After death", "still-here"]],
     "look-up": [["Return to pad", "the-last-step"], ["After death", "still-here"]],
-    "still-here": [["Deliver sample", "through-the-glass"], ["Field revive", "look-up"]],
+    "still-here": [["Crew Recovery", "through-the-glass"], ["Field revive", "look-up"]],
     "through-the-glass": [["Return to pad", "the-last-step"], ["CCTV", "still-here"]]
   };
   let alternate = "still-here";
@@ -18,7 +18,7 @@
     if (scene === "look-up") alternate = "still-here";
     if (scene === "still-here" || scene === "through-the-glass") alternate = "look-up";
     const choices = scene === "the-last-step" ?
-      [["Start again", "go-back"], ["Other route", alternate]] : routes[scene];
+      [["Start again", "go-back"], ["Other view", alternate]] : routes[scene];
     choices.forEach(([label, target], index) => {
       const button = actions.children[index];
       button.textContent = label;

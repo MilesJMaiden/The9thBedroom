@@ -271,10 +271,8 @@
 .terminal[data-running] .pad { color: #ffbc78; }
 .terminal:is([data-together], [data-away]) .route { opacity: 0; }
 .terminal-panel { padding: clamp(1.15rem, 3vw, 2.6rem); }
-.pickup-facts { display: flex; gap: 1rem; justify-content: space-between; font: 600 .85rem/1.4 var(--mono); }
-.pickup-facts b, .pickup-time, .terminal-panel .text-link { color: var(--mint); }
-.pickup-time { font: 800 clamp(2.6rem, 5vw, 4rem)/1.35 var(--mono); }
-.pickup-meter { height: .65rem; background: linear-gradient(90deg, var(--mint) var(--remaining), #ffffff26 0); }
+.terminal-panel .text-link, .terminal-panel .pickup-state { color: var(--mint); }
+.terminal-panel .pickup-state { margin: 0; font-size: clamp(1.55rem, 3vw, 2.6rem); }
 .pickup-feedback { font-size: 1rem; min-height: 2.8em; line-height: 1.4; }
 .pickup-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin-bottom: 1rem; }
 .pickup-actions .btn { padding: .5rem; font-size: .95rem; line-height: 1.25; color: white; border: 1px solid #ffffff85; }
@@ -427,10 +425,10 @@
   .relay-preview .relay-intro { padding: 1.25rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .relay-preview a:is(:hover, :focus-visible) .relay-detour {
-    animation: trace-detour 1.2s linear infinite;
+  .relay-preview a:is(:hover, :focus-visible) .carrier {
+    stroke-dasharray: 560 36; animation: trace-signal 1.5s linear 2;
   }
-  @keyframes trace-detour { to { stroke-dashoffset: 30; } }
+  @keyframes trace-signal { to { stroke-dashoffset: -596; } }
 }
 
 @media (max-width: 1050px) {
@@ -463,4 +461,3 @@
   .game-intro .feature-meta { font-size: clamp(.6rem, 2.8vw, .7rem); }
   .pickup-actions .btn { font-size: .875rem; }
 }
-

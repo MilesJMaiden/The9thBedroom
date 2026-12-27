@@ -293,46 +293,6 @@ function setupPlayback(root, { name, duration, advance, live, hoverAreas, progre
   enableSwipe(hero, direction => select(requested + direction));
 })();
 
-// A single press also works with touch and keyboard. Only offer the rescue if both illustrations load.
-(() => {
-  const game = document.querySelector(".game-spotlight");
-  if (!game) return;
-  const action = game.querySelector(".rescue-action");
-  const label = action.querySelector("span");
-  const initialLabel = label.textContent;
-  const progress = action.querySelector(".rescue-progress");
-  const images = [...game.querySelectorAll(".rescue-scene img")];
-  function enableRescue() {
-    action.hidden = !images.every(image => image.complete && image.naturalWidth);
-  }
-  images.forEach(image => image.addEventListener("load", enableRescue, { once: true }));
-  enableRescue();
-
-  // A tap starts the web preview. A second tap interrupts the same three-second timer.
-  let interval;
-  action.addEventListener("click", () => {
-    if (interval || game.classList.contains("revived")) {
-      clearInterval(interval);
-      interval = null;
-      progress.style.removeProperty("stroke-dashoffset");
-      game.classList.remove("revived");
-      label.textContent = initialLabel;
-      return;
-    }
-    const started = performance.now();
-    label.textContent = "Cancel revive";
-    interval = setInterval(() => {
-      const fraction = Math.min(1, (performance.now() - started) / 3000);
-      if (!motion.matches) progress.style.strokeDashoffset = 1 - fraction;
-      if (fraction < 1) return;
-      clearInterval(interval);
-      interval = null;
-      game.classList.add("revived");
-      label.textContent = "Reset scene";
-    }, 50);
-  });
-})();
-
 // The strip itself scrolls, so touch and trackpad gestures keep their native momentum.
 (() => {
   const reel = document.querySelector(".reel");

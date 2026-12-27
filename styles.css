@@ -639,7 +639,7 @@ span.social-icon {
   list-style: none;
 }
 .game-facts li { gap: .4rem; }
-.game-facts svg, .rescue-action svg {
+.game-facts svg {
   width: 1.3em;
   height: 1.3em;
   fill: none;
@@ -657,35 +657,32 @@ span.social-icon {
   text-wrap: pretty;
   margin-block: 1.4em;
 }
-/* Reserve the taller of the two captions so the controls stay still. */
+/* Stack the captions so selecting a scene never moves the links below it. */
 .game-story span { grid-area: 1 / 1; }
-.game-spotlight:not(.revived) .game-story span:last-child,
-.game-spotlight.revived .game-story span:first-child { visibility: hidden; }
+.game-story [aria-hidden="true"] { visibility: hidden; }
 .game-intro .btn { color: var(--ink); background: var(--mint); border-color: transparent; gap: .8rem; }
 .game-intro .btn:is(:hover, :focus-visible) { background: white; }
 .game-spotlight :focus-visible { outline-color: white; }
 
 /* Keep the artwork and its controls in frame as the wide panels grow. */
 @media (min-width: 1563px) {
-  .container .game-spotlight { aspect-ratio: 2.8; }
-  .listing .game-spotlight { aspect-ratio: 2.5; }
+  #projects .game-spotlight { aspect-ratio: 2.5; }
   .container .game-intro { padding-left: 6%; }
   .about-layout p, .post-row .card-copy p { max-width: 80ch; }
 }
 
-/* On the listing, each thumbnail selects its adjacent full-size lightbox link. */
-.game-links { display: flex; flex-wrap: wrap; gap: .75rem; }
+.game-links { container-type: inline-size; display: flex; flex-wrap: wrap; gap: .75rem; }
 .game-links .btn + .btn { color: white; background: transparent; border-color: #ffffff80; }
 .game-links .btn + .btn:is(:hover, :focus-visible) { color: var(--mint); border-color: currentColor; }
-/* Leave a full row for the three secondary links, or use two pairs on a phone. */
-.listing .game-links { container-type: inline-size; }
-@container (max-width: 39rem) {
-  .listing .game-links .btn { flex: 1 1 auto; }
-  .listing .game-links .studio-project { flex-basis: 100%; }
+@media (min-width: 1900px) {
+  #projects .game-intro { font-size: clamp(1rem, .75vw, 1.45rem); }
+  #projects .game-intro :is(h2, h3) { font-size: 4.8em; }
+  #projects .game-facts, #projects .game-links .btn { font-size: .95em; }
+  #projects .game-intro .feature-meta { font-size: .78em; }
+  #projects .game-story { font-size: 1.18em; }
 }
-@container (max-width: 24rem) {
-  .listing .game-links .btn { flex: 1 1 calc(50% - .5rem); padding-inline: .5rem; }
-}
+
+/* Each thumbnail selects its adjacent full-size lightbox link. */
 .project-scenes {
   min-width: 0;
   position: absolute;
@@ -713,8 +710,8 @@ span.social-icon {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 64% top;
-  mask-image: linear-gradient(90deg, transparent 5%, #0006 24%, black 40%);
+  object-position: 75% top;
+  mask-image: linear-gradient(90deg, transparent 6%, #0003 23%, black 41%);
 }
 .project-scenes a[href$="stella-heroes-extraction.webp"] img { object-position: 92% top; }
 .project-scenes a::after {
@@ -762,58 +759,6 @@ span.social-icon {
 .scene-thumb:hover { transform: translateY(-4px); }
 .scene-thumb:has(:focus-visible) { outline: 2px solid white; outline-offset: 6px; }
 
-/* The homepage rescue uses the same panel with an action on the illustration. */
-.rescue-scene {
-  position: absolute;
-  inset: 0 0 0 34%;
-  z-index: -1;
-  mask-image: linear-gradient(90deg, transparent, black 20%);
-}
-.rescue-scene img, .rescue-scene::after {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 60% top;
-}
-.rescue-scene::after {
-  content: "";
-  background: linear-gradient(90deg, var(--night), transparent 21%),
-              linear-gradient(transparent 81%, #02111980);
-  pointer-events: none;
-}
-.rescue-result { opacity: 0; transition: opacity .4s; }
-.revived .rescue-result { opacity: 1; }
-.rescue-action {
-  position: absolute;
-  z-index: 1;
-  bottom: 11%;
-  left: 44%;
-  transform: translateX(-50%);
-  display: flex;
-  min-width: 13em;
-  min-height: 44px;
-  justify-content: center;
-  align-items: center;
-  gap: .65rem;
-  padding: .55rem 1rem .55rem .65rem;
-  white-space: nowrap;
-  font-weight: 600;
-  font-size: .95rem;
-  border: 1px solid #ffffff94;
-  border-radius: var(--radius);
-  background: #08151de0;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 4px 18px #0004;
-  transition: background .2s, border-color .2s;
-}
-.rescue-action:is(:hover, :focus-visible) { background: var(--night); border-color: var(--mint); }
-.rescue-action svg { width: 2rem; height: 2rem; stroke-width: 2.5; }
-.rescue-progress { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.revived .rescue-progress { stroke-dashoffset: 0; }
-.revived .revive-icon, .game-spotlight:not(.revived) .reset-icon { display: none; }
-
 @media (max-width: 1050px) {
   .game-facts { gap: .45rem .7rem; font-size: .8rem; }
   .game-links .btn { padding-inline: .8rem; font-size: .9rem; }
@@ -842,19 +787,28 @@ span.social-icon {
   .project-scenes a span { font-size: .68rem; top: .65rem; left: .7rem; right: auto; }
   .game-intro .feature-meta { padding-right: 0; margin: .6rem 0 .8rem; }
   .game-story { max-width: 54ch; margin-block: 1.1em; }
-  .rescue-scene { position: relative; inset: auto; grid-row: 1; aspect-ratio: 16 / 10; max-height: 24rem; width: 100%; mask-image: none; }
-  .rescue-scene::after { background: linear-gradient(transparent 74%, var(--night)); }
-  .rescue-action { bottom: 5%; left: 50%; font-size: .875rem; padding-block: .35rem; }
-  .rescue-action svg { width: 1.8rem; height: 1.8rem; }
 }
 @media (max-width: 420px) {
   .game-facts { gap: .4rem .7rem; font-size: .785rem; }
   .game-facts li { gap: .28rem; }
   .game-intro .feature-meta { gap: .35rem .5rem; font-size: .65rem; }
   .game-intro .feature-topic { padding-left: .5rem; }
-  .game-links .btn { flex: 1 1 auto; font-size: .88rem; padding-inline: .6rem; }
+  .game-links .btn { font-size: .88rem; }
   .project-scenes { gap: .5rem; padding-inline: .75rem; }
   .project-scenes a span { top: .5rem; left: .5rem; padding: .25rem .45rem; font-size: .65rem; }
+}
+/* Leave a full row for the three secondary links, or use two pairs on a phone. */
+@container (max-width: 39rem) {
+  .game-links .btn { flex: 1 1 auto; }
+  .game-links .studio-project { flex-basis: 100%; }
+}
+@container (max-width: 24rem) {
+  .game-links .btn { flex: 1 1 calc(50% - .5rem); padding-inline: .35rem; text-align: center; }
+  .game-links .studio-project span { display: none; }
+}
+
+@container (max-width: 19rem) {
+  .game-links .btn { font-size: .83rem; padding-inline: 0; letter-spacing: -.02em; }
 }
 
 /* Studio photo and the world inside the headset */
