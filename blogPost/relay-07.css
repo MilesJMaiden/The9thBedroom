@@ -20,92 +20,118 @@
 #relay-07 h2 { font-size: clamp(2.5rem, 4.5vw, 4rem); letter-spacing: -.045em; }
 #relay-07 h2 span { color: var(--aqua); }
 #relay-07 > p { color: #d3e2ee; margin: .6rem 0 1.6rem; max-width: 68ch; }
+/* Abstract wrist projection. Only the pilot moves when separation changes. */
 .receiver {
+  --signal: var(--aqua);
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(20rem, 2fr);
+  grid-template-columns: minmax(0, 3fr) minmax(22rem, 2fr);
   align-items: center;
   border: 1px solid var(--edge);
   border-radius: calc(var(--radius) + 6px);
   overflow: hidden;
-  background: radial-gradient(ellipse at 82% 0, #1c4048, transparent 55%), var(--panel);
+  background: var(--panel);
 }
-.receiver:has(.receiver-panel[hidden]) { grid-template-columns: 1fr; }
-.signal-screen { background: #061418; isolation: isolate; overflow: hidden; }
-#relay-07 .signal-screen img { width: 100%; aspect-ratio: 16/9; border-radius: 0; box-shadow: none; }
-.signal-screen::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(transparent 0 3px, #0006 3px 4px),
-    repeating-linear-gradient(130deg, #62b8b700 0 5px, #90e8dc44 6px 8px, transparent 9px 12px);
-  opacity: var(--noise, 0);
-}
-.signal-tag {
-  position: absolute;
-  bottom: .85rem;
-  left: .85rem;
-  padding: .38rem .7rem;
-  color: white;
-  background: #07181be6;
-  border-radius: 4px;
-  font: 600 .78rem/1.4 var(--mono);
-}
-.receiver-panel { padding: clamp(1.25rem, 2.5vw, 3rem); }
-.receiver-panel label {
-  display: block;
-  color: var(--aqua);
-  text-transform: uppercase;
-  font: 700 .85rem/1.4 var(--mono);
-  letter-spacing: .1em;
-}
-.signal-scale {
-  margin: 1.25rem .4rem 0;
-  height: clamp(3.25rem, 5vw, 5rem);
-  display: flex;
-  gap: 3px;
+.receiver[data-static="true"] { --signal: var(--gold); }
+.signal-screen {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
   align-items: center;
+  align-self: stretch;
+  background: radial-gradient(ellipse at 35% 60%, #11383e, transparent 70%), #07131d;
+}
+.map-heading, .map-key, .radio-heading, .radio-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .7rem;
+}
+.map-heading, .map-key, .signal-state, .receiver legend {
+  text-transform: uppercase;
+  letter-spacing: .055em;
+  font: 700 clamp(.75rem, .85vw, .93rem)/1.35 var(--mono);
+}
+.map-heading, .map-key { padding: 1.25rem var(--inset); color: var(--aqua); }
+.map-heading { padding-right: 5.5rem; }
+.map-heading span { color: var(--ice); font-weight: 500; }
+.map-key { letter-spacing: .025em; flex-wrap: wrap; }
+.map-key span { display: inline-flex; align-items: center; gap: .55em; }
+.map-key span::before { content: ""; width: .7em; height: .7em; background: currentColor; border-radius: 50%; }
+[data-jammed="true"] .fog-status { color: var(--ice); }
+[data-jammed="true"] .fog-status::before { border-radius: 0; background: repeating-linear-gradient(45deg,currentColor 0 2px,transparent 2px 4px); }
+[data-jammed="true"] .jammer-status { color: var(--gold); }
+.radio-map { width: 100%; display: block; }
+.radio-map text {
+  text-anchor: middle;
+  font: 700 21px var(--mono);
+  paint-order: stroke;
+  fill: currentColor;
+  stroke: #07131d;
+  stroke-width: 6px;
+}
+.radio-lost { color: var(--gold); }
+[data-jammed="true"] .hidden-decks {
+  fill: url(#map-fog);
+  stroke: #7094ad;
+  opacity: .36;
+}
+.remote-pilot { transform: translate(538px,173px); }
+[data-range="close"] .remote-pilot { transform: translate(173px,179px); }
+[data-range="near"] .remote-pilot { transform: translate(422px,115px); }
+[data-static="true"] .remote-pilot, [data-static="false"] .radio-lost { opacity: 0; }
+.receiver-panel { padding: clamp(1.25rem, 2.5vw, 2.8rem); }
+#relay-07 .radio-heading h3 { font-size: clamp(1.45rem, 2vw, 2.05rem); letter-spacing: -.035em; }
+.signal-state { color: var(--signal); padding: .38rem .55rem; border: 1px solid; border-radius: 5px; }
+.signal-scale { margin: 1.45rem 0 1rem; height: clamp(3rem, 4.5vw, 5.75rem); display: flex; gap: 3px; align-items: center; }
+.signal-scale i { flex: 1; background: var(--signal); border-radius: 4px; }
+#relay-07 .transmission { color: #eff8ff; font-weight: 500; min-height: 2.9em; }
+.receiver fieldset { margin: 1rem 0 0; padding: 0; border: none; min-width: 0; }
+.receiver legend { padding: 0; margin-bottom: .6rem; color: var(--ice); }
+.radio-range { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+.radio-range label, .radio-actions button {
   position: relative;
-}
-.signal-scale i { flex: 1; background: var(--aqua); opacity: .55; border-radius: 6px; }
-.signal-scale::after {
-  content: "";
-  height: 110%;
-  position: absolute;
-  width: 3px;
-  left: var(--tuning, 50%);
-  background: var(--gold);
-  box-shadow: 0 0 10px #ffca72;
-}
-#receiver-dial { display: block; margin: 0; accent-color: var(--gold); width: 100%; height: 44px; cursor: ew-resize; }
-.channels { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
-.channels button {
-  border: 1px solid #86a5b7;
+  display: grid;
+  place-items: center;
+  text-align: center;
   border-radius: 6px;
+  border: 1px solid #82a1b4;
   min-height: 44px;
-  font-size: clamp(.9rem, 1.2vw, 1.05rem);
+  padding: .5rem .25rem;
+  font-size: clamp(.9rem, 1.08vw, 1.1rem);
+  line-height: 1.25;
   font-weight: 700;
+  cursor: pointer;
 }
-.channels button:hover { border-color: white; }
-.channels [aria-pressed=true] { background: var(--aqua); border-color: var(--aqua); color: #071820; }
-.signal-copy { margin-top: 1.35rem; min-height: 5.8em; }
-#relay-07 .signal-copy h3 { font-size: clamp(1.4rem, 2vw, 1.9rem); }
-#relay-07 .signal-copy p { margin-top: .5rem; line-height: 1.5; color: #cfe0ec; }
+.radio-range label:hover, .radio-actions button:hover { border-color: white; }
+.radio-range label:has(:checked) { color: var(--aqua); background: #163937; border-color: currentColor; }
+.radio-range label:has(:focus-visible) { outline: 3px solid white; outline-offset: 3px; }
+.radio-actions { margin-top: 1rem; }
+.radio-actions .jammer-control { flex: 2; background: var(--aqua); color: #071820; border-color: transparent; }
+.radio-actions .jammer-control:hover { background: white; }
+.radio-actions .radio-reset { flex: 1; }
 @media (max-width: 900px) {
-  .receiver { grid-template-columns: minmax(0,1fr); }
-  .signal-scale { height: 2.7rem; margin-top: .75rem; }
-  .signal-copy { margin-top: 1rem; }
+  .receiver { grid-template-columns: minmax(0, 1fr); }
+  .signal-scale { height: 2.5rem; margin: .85rem 0; gap: 2px; }
+  .receiver fieldset { margin-top: .65rem; }
+  .map-heading, .map-key { padding-block: 1rem; }
+  .radio-map { max-height: 22rem; }
+}
+@media (max-width: 540px) {
+  .map-heading { justify-content: start; padding-right: 3.5rem; }
+  .map-heading span { font-size: .66rem; letter-spacing: 0; }
+  .map-heading, .map-key { padding-left: .85rem; }
+  .map-key { padding-right: .85rem; font-size: .68rem; }
+  .receiver-panel { padding: 1rem; }
+  .radio-range label, .radio-actions button { font-size: .86rem; }
+  .radio-map text { font-size: 26px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .signal-scale i { transition: height .15s; }
-  .receiver.tuned .signal-screen::after { animation: reception .5s both; }
-  @keyframes reception {
-    from { opacity: 1; background-position: 0 -48px; }
-    to { opacity: 0; background-position: 0 0; }
-  }
+  .hidden-decks, .remote-pilot, .radio-lost { transition: transform .5s ease, opacity .3s, stroke .4s; }
+  .signal-scale i { transition: height .3s, opacity .3s, background-color .3s; }
+  [data-jammed="false"] .hidden-decks { animation: reveal-decks .75s ease-out; }
+  @keyframes reveal-decks { 45% { filter: drop-shadow(0 0 10px #51dbc1); } }
 }
 @media (forced-colors: active) {
-  .channels [aria-pressed=true] { outline: 2px solid Highlight; }
+  .radio-range label:has(:checked) { outline: 2px solid Highlight; outline-offset: -4px; }
 }
 
 .relay-gear { scroll-margin-top: calc(var(--nav-h) + var(--reader-h) + .85rem); }

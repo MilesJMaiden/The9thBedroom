@@ -9,7 +9,7 @@
 
 .post-section .art-frame { margin: 0; }
 .art-frame a[data-lightbox] { position: relative; background: #0b1b21; }
-.art-frame img { max-height: none; }
+.post-section .art-frame img { max-height: none; }
 .art-frame a span {
   position: absolute;
   right: .75rem;
@@ -38,6 +38,15 @@
   .illustrated .art-frame { margin: 0; }
   .illustrated:nth-of-type(even) { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); }
   .illustrated:nth-of-type(even) .art-frame { grid-area: 1 / 1; }
+}
+
+/* Let small Godot details use the same 16:9 viewing area as full captures.
+   Leave explicit zoom and pan to the shared viewer. */
+.viewer-media:not(.enlarged) { max-width: calc(var(--media-height) * 16 / 9); }
+.viewer-media:not(.enlarged) img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
 }
 
 /* Desktop test captures. */
@@ -239,6 +248,7 @@
   inset: 0;
 }
 .comparison[data-view] .pair-capture { z-index: 1; }
+.comparison .pair-capture a[data-lightbox] { background: #0b1b21; }
 .comparison[data-view] :is(a[data-lightbox], img) {
   height: 100%;
   width: 100%;
