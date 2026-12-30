@@ -1,4 +1,4 @@
-// Without scripting, all three stills and captions stay in the article.
+// Without scripting, the stills and captions stay in the article.
 (() => {
   // Keep links to retired test galleries and article sections useful.
   const previousSections = new Map([
@@ -16,10 +16,11 @@
   const player = document.querySelector("#shorts .short-player");
   if (!player) return;
   const choices = player.querySelector(".short-choices");
+  const stage = player.querySelector(".short-stage");
   const controls = player.querySelector(".short-controls");
   const toggle = controls.querySelector("button");
   const status = controls.querySelector("[role=status]");
-  const clips = [...player.querySelectorAll("figure[data-gif]")].map(figure => ({
+  const clips = [...stage.querySelectorAll("figure[data-gif]")].map(figure => ({
     figure,
     hash: "#" + figure.id,
     frame: figure.querySelector(".art-frame"),
@@ -28,7 +29,11 @@
   }));
   if (!clips.length || clips.some(clip => !(clip.seconds > 0 && clip.seconds <= 8))) return;
 
-  let current = clips[0];
+  const count = document.createElement("span");
+  count.className = "short-count";
+  status.before(count);
+  const number = n => String(n).padStart(2, "0");
+  let current;
   let active;
   let playNumber = 0;
   function update(action, message) {
@@ -98,6 +103,7 @@
 
   function select(clip) {
     current = clip;
+    count.textContent = number(clips.indexOf(clip) + 1) + " / " + number(clips.length) + " · " + clip.seconds + " s";
     reset("Play", clip.title);
     clips.forEach(item => {
       item.button.setAttribute("aria-pressed", item === clip);
@@ -105,8 +111,14 @@
     });
   }
 
+  function choose(clip) {
+    if (current !== clip) select(clip);
+    // Preserve the reader's scroll position and allow Back to restore the previous still.
+    if (location.hash !== clip.hash) history.pushState(history.state, "", clip.hash);
+  }
+
   clips.forEach(clip => {
-    // Point all three deep links at the full player after enhancement.
+    // Point each deep link at the full player after enhancement.
     const anchor = document.createElement("span");
     anchor.className = "short-anchor";
     anchor.id = clip.figure.id;
@@ -114,23 +126,32 @@
     player.prepend(anchor);
     const button = document.createElement("button");
     button.type = "button";
-    button.setAttribute("aria-controls", "short-stage");
+    button.setAttribute("aria-controls", stage.id);
     const thumb = clip.frame.querySelector("img").cloneNode();
     thumb.alt = "";
-    button.append(thumb, clip.figure.querySelector("strong").cloneNode(true),
-      clip.figure.querySelector(".short-duration").cloneNode(true));
-    button.addEventListener("click", () => {
-      if (current === clip) return;
-      select(clip);
-      if (clips.some(item => item.hash === location.hash)) {
-        history.replaceState(history.state, "", clip.hash);
-      }
-    });
-    const item = document.createElement("div");
-    item.className = "art-frame";
-    item.append(button);
-    choices.append(item);
+    button.append(thumb, clip.figure.querySelector("strong").cloneNode(true));
+    button.addEventListener("click", () => choose(clip));
+    choices.append(button);
     clip.button = button;
+  });
+
+  function step(direction, from = current) {
+    const index = clips.indexOf(from) + direction;
+    choose(clips[(index + clips.length) % clips.length]);
+  }
+  if (typeof enableSwipe === "function") enableSwipe(stage, step);
+  player.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === "Enter" && event.repeat) event.preventDefault();
+    const direction = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+    const shortcut = clips[Number(event.key) - 1];
+    if (!direction && !shortcut) return;
+    event.preventDefault();
+    if (event.repeat) return;
+    const focused = clips.find(clip => clip.button === event.target);
+    if (shortcut) choose(shortcut);
+    else step(direction, focused);
+    if (focused) current.button.focus();
   });
 
   toggle.addEventListener("click", () => active ? stop() : play());
@@ -143,11 +164,11 @@
   }
   function followLink() {
     const linked = clips.find(item => item.hash === location.hash);
-    if (linked) select(linked);
+    if (!current || linked || !location.hash || location.hash === "#shorts") select(linked || clips[0]);
     else stop();
   }
   window.addEventListener("hashchange", followLink);
-  select(clips.find(item => item.hash === location.hash) || current);
+  followLink();
   player.classList.add("enhanced");
   choices.hidden = controls.hidden = false;
   document.querySelector("#shorts .short-hint").hidden = false;

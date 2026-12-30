@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="../images/logo.svg">
   <title>Building Stella Heroes for VR and desktop | 9TH BEDROOM</title>
-  <meta name="description" content="Watch short Godot clips from Stella Heroes, compare concept art with prototype captures and try the Relay 07 crew radio.">
+  <meta name="description" content="Turn the pilots in the cabin mirror, watch short Godot clips and try the Relay 07 crew radio in this Stella Heroes development post.">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../article.css">
   <link rel="stylesheet" href="stella-heroes.css">
@@ -14,6 +14,7 @@
   <script defer src="../js/site.js"></script>
   <script defer src="../js/blogpost.js"></script>
   <script defer src="../js/prototype.js"></script>
+  <script defer src="../js/pilot-mirror.js"></script>
   <script defer src="../js/stella-comparison.js"></script>
   <script defer src="../js/relay-07.js"></script>
 </head>
@@ -29,7 +30,7 @@
         </p>
         <div class="post-actions">
           <a class="btn" href="#shorts">Godot clips ↓</a>
-          <a class="btn" href="#comparison">Compare artwork ↓</a>
+          <a class="btn" href="#pilot-mirror">Cabin mirror ↓</a>
           <a class="btn" href="#relay-07">Relay 07 ↓</a>
           <a class="btn" href="../projects/stella-heroes.html">Explore the game ↗</a>
         </div>
@@ -61,6 +62,7 @@
         </div>
         <nav class="post-toc" aria-label="In this article">
           <a href="#shorts">Godot clips</a>
+          <a href="#pilot-mirror">Cabin mirror</a>
           <a href="#prototype">Prototype stills</a>
           <a href="#comparison">Concept art and Godot</a>
           <a href="#input">Rescue in VR and on desktop</a>
@@ -72,7 +74,7 @@
 
       <section class="post-section" id="shorts" aria-labelledby="shorts-heading">
         <h2 id="shorts-heading">Inside the Godot prototype</h2>
-        <p>I staged these silent close-ups in Godot using the prototype’s models and effects. <span class="short-hint" hidden>Choose a clip and press Play to watch it once.</span></p>
+        <p>I staged these silent four-second clips in Godot to show the models and animation up close. <span class="short-hint" hidden>Pick a still or swipe the preview, then press Play to watch once.</span></p>
         <div class="short-player game-spotlight">
           <div class="short-choices" role="group" aria-label="Choose a clip" hidden></div>
           <div class="short-stage" id="short-stage">
@@ -91,7 +93,7 @@
               </div>
               <figcaption>
                 <strong>Pilot suits</strong> <span class="short-duration">4 s</span>
-                <span>The Rigger and Runner turn side by side. Look for the Runner’s scarf.</span>
+                <span>An earlier pair of suits. The Runner’s red scarf stands out against the orange jacket.</span>
               </figcaption>
             </figure>
             <figure id="clip-3" data-gif="../images/preview/stella-short-3.gif">
@@ -103,10 +105,84 @@
                 <span>The pod changes colour and a ring appears on the floor before it drops.</span>
               </figcaption>
             </figure>
+            <figure id="clip-4" data-gif="../images/preview/stella-short-4.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-4.webp" alt="An orange-suited Runner in mid-stride, holding a forked weapon." width="1024" height="576" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Run cycle</strong> <span class="short-duration">4 s</span>
+                <span>Watch the Runner’s footwork from the side and then from the front.</span>
+              </figcaption>
+            </figure>
+            <figure id="clip-5" data-gif="../images/preview/stella-short-5.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-5.webp" alt="A deck sentry fires a bright yellow shot through a blue screen." width="1024" height="576" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Sentry</strong> <span class="short-duration">4 s</span>
+                <span>Watch for the red warning above the barrel before the sentry fires.</span>
+              </figcaption>
+            </figure>
+            <figure id="clip-6" data-gif="../images/preview/stella-short-6.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-6.webp" alt="An orange-suited Soldier with a circular, blue-lit Blaster on one arm." width="1024" height="576" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Blaster</strong> <span class="short-duration">4 s</span>
+                <span>The Soldier raises the Blaster into position.</span>
+              </figcaption>
+            </figure>
           </div>
           <div class="short-controls" hidden>
             <button type="button" aria-controls="short-stage">Play</button>
             <span role="status" aria-atomic="true"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-section" id="pilot-mirror" aria-labelledby="mirror-title">
+        <h2 id="mirror-title">The cabin mirror</h2>
+        <p>The mirror in the crew quarters lets you check your kit before a mission. I’ve used stills from that Godot scene so you can turn each pilot here.</p>
+        <div class="game-spotlight suit-viewer">
+          <span class="mirror-anchor" id="mirror-runner"></span>
+          <span class="mirror-anchor" id="mirror-rigger"></span>
+          <span class="mirror-anchor" id="mirror-soldier"></span>
+          <div class="suit-display">
+            <div class="suit-glass">
+              <img src="../images/preview/stella-mirror-runner.webp" alt="Runner in orange, wearing a swept-back helmet and carrying a slim, forked weapon." width="576" height="648" draggable="false" loading="lazy">
+            </div>
+            <div class="suit-dial" hidden>
+              <button type="button" aria-label="Turn left">←</button>
+              <input type="range" min="-6" max="6" value="0" aria-label="Turn pilot" aria-valuetext="Front view">
+              <button type="button" aria-label="Turn right">→</button>
+            </div>
+          </div>
+          <div class="suit-panel">
+            <div class="feature-meta"><span class="feature-category">Godot</span><span class="feature-topic">Pilot preview</span></div>
+            <div class="suit-options" role="group" aria-label="Choose a pilot" hidden>
+              <button type="button" data-role="runner" aria-pressed="true">Runner</button>
+              <button type="button" data-role="rigger" aria-pressed="false">Rigger</button>
+              <button type="button" data-role="soldier" aria-pressed="false">Soldier</button>
+            </div>
+            <div class="suit-notes" aria-live="polite" aria-atomic="true">
+              <div data-pilot="runner">
+                <h3>Runner</h3>
+                <p>The tips of the helmet sweep back towards the scarf. That shape makes the Runner easy to spot from the side.</p>
+                <a class="text-link" href="#clip-4">See the run cycle ↑</a>
+              </div>
+              <div data-pilot="rigger" hidden data-alt="Rigger wearing an ivory jacket and a rounded helmet with a narrow visor, holding a compact weapon.">
+                <h3>Rigger</h3>
+                <p>A single ridge runs across the Rigger’s round helmet. Turn the pilot to see where it meets the visor.</p>
+                <a class="text-link" href="#clip-2">Compare the suits ↑</a>
+              </div>
+              <div data-pilot="soldier" hidden data-alt="Soldier wearing orange with a wide, turbine-shaped Blaster fitted over the right forearm.">
+                <h3>Soldier</h3>
+                <p>The Soldier wears the Blaster on one forearm. From the front you can see the fins inside the barrel.</p>
+                <a class="text-link" href="#clip-6">See the Blaster ↑</a>
+              </div>
+            </div>
+            <p class="suit-hint" hidden>Drag the pilot or use the arrows to turn.</p>
+            <p class="suit-status" role="status"></p>
           </div>
         </div>
       </section>
@@ -409,7 +485,7 @@
               </div>
               <div id="gear-rifle">
                 <h4>03 / Split-ring rifle</h4>
-                <p>The illustration shows a two-handed rifle. The prototype uses a wrist-mounted cannon.</p>
+                <p>The rifle is an early concept. In the build, the Soldier wears a Blaster on one arm.</p>
               </div>
               <div id="gear-boots">
                 <h4>04 / Dash boots</h4>

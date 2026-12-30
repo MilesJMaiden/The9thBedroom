@@ -7,7 +7,7 @@ const catalogue = [
     image: "preview/stella-heroes-revived.webp",
     aiGenerated: true,
     topic: "Godot · Stella Heroes",
-    description: "Watch short Godot clips, try the Relay 07 crew radio and compare prototype scenes with the concept art."
+    description: "Turn the pilots in the cabin mirror, watch six short Godot clips and try the Relay 07 crew radio."
   },
   {
     file: "12_PROFESSIONAL_industrialDigitalTwin",

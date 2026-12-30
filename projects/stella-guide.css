@@ -52,7 +52,10 @@
   background: radial-gradient(circle at var(--spot) 46%, transparent 19%, #020e1699 36%, #020e16cc 70%);
   pointer-events: none;
 }
-.pilot-preview[data-pilot=runner] { --spot: 82%; }
+.pilot-options { flex-wrap: wrap; }
+.pilot-options .btn { flex: 1; min-width: fit-content; padding-inline: .55rem; }
+.pilot-preview[data-pilot=runner] { --spot: 29%; }
+.pilot-preview[data-pilot=soldier] { --spot: 84%; }
 .pilot-preview[data-pilot=rigger] { --spot: 48%; }
 .pilot-preview .art-frame a span { z-index: 1; }
 .pilot-copy { display: grid; }
