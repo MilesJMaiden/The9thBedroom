@@ -4,6 +4,8 @@
   if (!demo) return;
   const range = demo.querySelector(".radio-range");
   const jammer = demo.querySelector(".jammer-control");
+  const uplink = demo.querySelector(".uplink-control");
+  const pickup = demo.querySelector(".uplink-state");
   const waveform = demo.querySelector(".signal-scale");
   const bars = Array.from({ length: 53 }, () => waveform.appendChild(document.createElement("i")));
   const status = demo.querySelector(".radio-status");
@@ -11,6 +13,7 @@
   function render() {
     const position = range.querySelector(":checked").value;
     const jammed = demo.dataset.jammed === "true";
+    const linked = demo.dataset.linked === "true";
     const distorted = jammed && position === "far";
     const message = distorted ? "“I’m … the pad. Can you … me?”" : "“I’m at the pad. Can you hear me?”";
     const state = distorted ? "Distorted" : "Clear";
@@ -22,8 +25,12 @@
     demo.querySelector(".signal-state").textContent = state;
     demo.querySelector(".fog-status").textContent = map;
     demo.querySelector(".jammer-status").textContent = device;
-    jammer.textContent = jammed ? "Disable jammer" : "Reactivate jammer";
-    status.textContent = state + " radio. " + message + " " + device + ". " + map + ".";
+    jammer.textContent = jammed ? "Disable jammer" : "Jammer off";
+    uplink.textContent = linked ? "Uplink online" : "Restore uplink";
+    pickup.textContent = linked ? "Pickup available" : "Pickup locked";
+    jammer.setAttribute("aria-disabled", !jammed);
+    uplink.setAttribute("aria-disabled", linked);
+    status.textContent = state + " radio. " + message + " " + device + ". " + map + ". " + pickup.textContent + ".";
 
     bars.forEach((bar, i) => {
       const speech = Math.abs(Math.sin(i * .28) * Math.cos(i * 1.72));
@@ -34,12 +41,19 @@
   }
   range.addEventListener("change", render);
   jammer.addEventListener("click", () => {
-    demo.dataset.jammed = String(demo.dataset.jammed !== "true");
+    if (demo.dataset.jammed === "false") return;
+    demo.dataset.jammed = "false";
+    render();
+  });
+  uplink.addEventListener("click", () => {
+    if (demo.dataset.linked === "true") return;
+    demo.dataset.linked = "true";
     render();
   });
   demo.querySelector(".radio-reset").addEventListener("click", () => {
     range.querySelector('[value="far"]').checked = true;
     demo.dataset.jammed = "true";
+    demo.dataset.linked = "false";
     render();
   });
   render();

@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="../images/logo.svg">
-  <title>Building Stella Heroes for VR and desktop | 9TH BEDROOM</title>
-  <meta name="description" content="Turn the pilots in the cabin mirror, watch short Godot clips and try the Relay 07 crew radio in this Stella Heroes development post.">
+  <title>Stella Heroes development log · Inside the crew ship | 9TH BEDROOM</title>
+  <meta name="description" content="See the latest Stella Heroes build in Godot. Tour the ship, turn each pilot in the cabin mirror and watch short clips of Relay 07 and the station heist.">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../article.css">
   <link rel="stylesheet" href="stella-heroes.css">
@@ -23,13 +23,13 @@
   <main id="main">
     <article id="top" class="post-container">
       <section class="blog-post-hero post-section band">
-        <div class="post-kicker"><span class="category personal">Personal</span> Godot · Orbital Run and Relay 07</div>
-        <h1 class="post-title">Building <em>Stella Heroes</em> for VR and desktop</h1>
+        <div class="post-kicker"><span class="category personal">Personal</span> Development log · <time datetime="2026-12-31">31 December 2026</time></div>
+        <h1 class="post-title">Inside the Stella Heroes crew ship</h1>
         <p class="post-subtitle">
-          How do you spot a teammate who needs help when you’re looking through a visor? I’m testing what the shape of a glove, the colour of a suit and a change in light can tell you.
+          Pick a suit, try your weapons on the range and meet the crew at the chart. This month I’ve reworked the ship and how you pick up equipment in the field.
         </p>
         <div class="post-actions">
-          <a class="btn" href="#shorts">Godot clips ↓</a>
+          <a class="btn" href="#shorts">Watch gameplay ↓</a>
           <a class="btn" href="#pilot-mirror">Cabin mirror ↓</a>
           <a class="btn" href="#relay-07">Relay 07 ↓</a>
           <a class="btn" href="../projects/stella-heroes.html">Explore the game ↗</a>
@@ -40,7 +40,7 @@
             <span>Concept art ↗</span>
           </a>
           <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
-          <figcaption>AI-generated concept art will be replaced with original artwork. The prototype gallery below shows actual Godot captures.</figcaption>
+          <figcaption>This AI-generated concept will give way to original artwork. I captured the clips and prototype stills in Godot.</figcaption>
         </figure>
         <div class="meta-grid">
           <div class="meta-tile">
@@ -61,75 +61,350 @@
           </div>
         </div>
         <nav class="post-toc" aria-label="In this article">
+          <a href="#build-update">Build update</a>
           <a href="#shorts">Godot clips</a>
           <a href="#pilot-mirror">Cabin mirror</a>
           <a href="#prototype">Prototype stills</a>
           <a href="#comparison">Concept art and Godot</a>
-          <a href="#input">Rescue in VR and on desktop</a>
+          <a href="#input">Field revives</a>
           <a href="#relay-07">Relay 07 crew radio</a>
           <a href="#field-equipment">Equipment concepts</a>
-          <a href="#playtest">Playtesting</a>
+          <a href="#playtest">What I’m testing</a>
         </nav>
       </section>
 
+      <section class="post-section" id="build-update">
+        <h2>What’s new in the December build</h2>
+        <div class="prototype-shots">
+          <figure>
+            <a href="../images/preview/stella-ship-chart.webp" data-lightbox="ship" data-title="Mission table · Godot prototype">
+              <img src="../images/preview/stella-ship-chart.webp" alt="A hologram of planets above the glass chart in the centre of the ship." width="1280" height="720" loading="lazy">
+            </a>
+            <figcaption><strong>Mission table</strong> Anyone can preview a planet. The host sets the course for the crew.</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/preview/stella-ship-helm.webp" data-lightbox="ship" data-title="At the helm · Godot prototype">
+              <img src="../images/preview/stella-ship-helm.webp" alt="A wide curved canopy with the orange limb of a planet above the helm." width="1280" height="720" loading="lazy">
+            </a>
+            <figcaption><strong>At the helm</strong> Flight instruments sit on the console below the view of the planet.</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/preview/stella-ship-cabin.webp" data-lightbox="ship" data-title="Private cabin · Godot prototype">
+              <img src="../images/preview/stella-ship-cabin.webp" alt="A bunk and a lit suit preview beside the cabin window." width="1280" height="720" loading="lazy">
+            </a>
+            <figcaption><strong>Private cabin</strong> Try a new helmet or change the colour of your armour in your quarters.</figcaption>
+          </figure>
+        </div>
+        <p>I’ve reworked the chart, bridge and cabin in Godot. These are desktop captures with the HUD hidden. You can <a class="text-link" href="#clip-1">look around the chart</a> or <a class="text-link" href="#clip-25">compare the crew stations</a>.</p>
+        <p>On foot, a pilot who dies now drops each item separately. A teammate can pick out a patch, leave the cargo for someone else and take the sample to Crew Recovery. A downed pilot keeps their kit while they wait for a revive.</p>
+        <a class="btn primary" data-patreon hidden>Follow development on Patreon</a>
+      </section>
+
       <section class="post-section" id="shorts" aria-labelledby="shorts-heading">
-        <h2 id="shorts-heading">Inside the Godot prototype</h2>
-        <p>I staged these silent four-second clips in Godot to show the models and animation up close. <span class="short-hint" hidden>Pick a still or swipe the preview, then press Play to watch once.</span></p>
+        <h2 id="shorts-heading">Gameplay and model previews</h2>
+        <p>I captured these in the desktop build with most of the HUD hidden. Model previews and animation studies use staged scenes. <span class="short-hint" hidden>Choose a clip and press Play to watch once. Swipe the frame to change clips.</span></p>
         <div class="short-player game-spotlight">
+          <div class="short-topics" role="group" aria-label="Clip topics" hidden></div>
           <div class="short-choices" role="group" aria-label="Choose a clip" hidden></div>
           <div class="short-stage" id="short-stage">
-            <figure id="clip-1" data-gif="../images/preview/stella-short-1.gif">
+            <figure data-topic="Relay 07" id="clip-19" data-gif="../images/preview/stella-short-19.gif">
               <div class="art-frame">
-                <img src="../images/preview/stella-short-1.webp" alt="The mission table aboard the crew ship." width="1024" height="576" loading="lazy">
+                <img src="../images/preview/stella-short-19.webp" alt="Several damaged sections of a metal barricade in a corridor." width="1280" height="720" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Breaking cover</strong> <span class="short-duration">4 s</span>
+                <span class="short-kind">Gameplay</span>
+                <span>Aim at one panel and you can open a firing line through the barricade. Enemies can use that gap too.</span>
+              </figcaption>
+            </figure>
+            <figure data-topic="Relay 07" id="clip-20" data-gif="../images/preview/stella-short-20.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-20.webp" alt="A red canister beside a barricade on a canyon bridge." width="1280" height="720" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Chain reaction</strong> <span class="short-duration">2 s</span>
+                <span class="short-kind">Gameplay</span>
+                <span>The pilot shoots the canister. The explosion tears through the panels beside it.</span>
+              </figcaption>
+            </figure>
+            <figure data-topic="Relay 07" id="clip-21" data-gif="../images/preview/stella-short-21.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-21.webp" alt="An orange flying drone above a row of crates." width="1280" height="720" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Welder</strong> <span class="short-duration">3.4 s</span>
+                <span class="short-kind">Gameplay</span>
+                <span>The Welder clears the crates and closes the distance while the pilot backs away.</span>
+              </figcaption>
+            </figure>
+            <figure data-topic="Relay 07" id="clip-22" data-gif="../images/preview/stella-short-22.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-22.webp" alt="A wall-mounted medical dispenser with a green cross." width="1280" height="720" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Shared healing</strong> <span class="short-duration">3 s</span>
+                <span class="short-kind">Gameplay</span>
+                <span>The indicator drops as the pilot heals. A crewmate who comes here later will have less to draw on.</span>
+              </figcaption>
+            </figure>
+            <figure data-topic="Relay 07" id="clip-23" data-gif="../images/preview/stella-short-23.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-23.webp" alt="A small white card on an orange stand." width="1280" height="720" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Field pickups</strong> <span class="short-duration">3 s</span>
+                <span class="short-kind">Gameplay montage</span>
+                <span>One pilot picks up a keycard. The gold from the locker goes to the whole crew.</span>
+              </figcaption>
+            </figure>
+            <figure data-topic="Relay 07" id="clip-24" data-gif="../images/preview/stella-short-24.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-24.webp" alt="A large red machine with a bright ring expanding across the floor." width="1280" height="720" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Crucible</strong> <span class="short-duration">4 s</span>
+                <span class="short-kind">Gameplay</span>
+                <span>The impact sends a ring out along the floor. The pilot jumps just before it reaches their feet.</span>
+              </figcaption>
+            </figure>
+            <figure data-topic="Movement" id="clip-7" data-gif="../images/preview/stella-short-7.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-7.webp" alt="A hook line stretches towards a ring high on a cliff." width="1280" height="720" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Grapple</strong> <span class="short-duration">2 s</span>
+                <span class="short-kind">Gameplay</span>
+                <span>The cable tightens and pulls the Runner up the rock face. The other hand still has a pistol.</span>
+              </figcaption>
+            </figure>
+            <figure data-topic="Movement" id="clip-8" data-gif="../images/preview/stella-short-8.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-8.webp" alt="A pilot lifts towards a high platform in the canyon." width="1280" height="720" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Jetpack</strong> <span class="short-duration">2 s</span>
+                <span class="short-kind">Gameplay</span>
+                <span>A lift clears the edge of the platform. The pilot can steer forwards while the jets hold them up.</span>
+              </figcaption>
+            </figure>
+            <figure data-topic="Movement" id="clip-9" data-gif="../images/preview/stella-short-9.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-9.webp" alt="A pilot in cyan boots with both feet off the ground." width="1280" height="720" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Double jump</strong> <span class="short-duration">3 s</span>
+                <span class="short-kind">Animation study</span>
+                <span>The knees tuck in before the boots give the Runner a second lift.</span>
+              </figcaption>
+            </figure>
+            <figure data-topic="Movement" id="clip-10" data-gif="../images/preview/stella-short-10.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-10.webp" alt="A Runner with violet boots alongside a panelled wall." width="1280" height="720" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Wall run</strong> <span class="short-duration">3 s</span>
+                <span class="short-kind">Animation study</span>
+                <span>A change in foot angle makes the transition from the floor to the wall easier to read.</span>
+              </figcaption>
+            </figure>
+            <figure data-topic="Movement" id="clip-11" data-gif="../images/preview/stella-short-11.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-11.webp" alt="A pilot fades to a blue silhouette against the wall." width="1280" height="720" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Cloak</strong> <span class="short-duration">3 s</span>
+                <span class="short-kind">Animation study</span>
+                <span>The blue outline helps crewmates follow a cloaked pilot. Attacking breaks the cloak.</span>
+              </figcaption>
+            </figure>
+            <figure data-topic="Movement" id="clip-12" data-gif="../images/preview/stella-short-12.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-12.webp" alt="A Soldier leans into a dash with the cannon out front." width="1280" height="720" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Dash</strong> <span class="short-duration">2 s</span>
+                <span class="short-kind">Animation study</span>
+                <span>The Soldier leans forward and accelerates. Any pilot can equip dash boots.</span>
+              </figcaption>
+            </figure>
+            <figure data-topic="Range" id="clip-13" data-gif="../images/preview/stella-short-13.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-13.webp" alt="A burst travels towards a gold training target." width="1280" height="720" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Repeater</strong> <span class="short-duration">2.4 s</span>
+                <span class="short-kind">Firing range</span>
+                <span>The Runner tracks a moving target while the Repeater fires a burst.</span>
+              </figcaption>
+            </figure>
+            <figure data-topic="Range" id="clip-14" data-gif="../images/preview/stella-short-14.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-14.webp" alt="A ring of orange light spreads from the Rigger’s position." width="1280" height="720" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Drop Hammer</strong> <span class="short-duration">2 s</span>
+                <span class="short-kind">Firing range</span>
+                <span>The Rigger hits the deck with Drop Hammer. Watch the wave spread towards the targets.</span>
+              </figcaption>
+            </figure>
+            <figure data-topic="Range" id="clip-15" data-gif="../images/preview/stella-short-15.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-15.webp" alt="A small orange turret pod just beyond the Rigger’s glove." width="1280" height="720" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Turret</strong> <span class="short-duration">1.6 s</span>
+                <span class="short-kind">Firing range</span>
+                <span>The Rigger releases a pod. Its legs open as it settles onto the deck.</span>
+              </figcaption>
+            </figure>
+            <figure data-topic="Range" id="clip-16" data-gif="../images/preview/stella-short-16.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-16.webp" alt="A thin blue beam connects the arm cannon to a target." width="1280" height="720" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Laser</strong> <span class="short-duration">1.6 s</span>
+                <span class="short-kind">Firing range</span>
+                <span>The beam follows your aim while you hold the trigger. The longer you fire, the hotter the Blaster gets.</span>
+              </figcaption>
+            </figure>
+            <figure data-topic="Range" id="clip-17" data-gif="../images/preview/stella-short-17.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-17.webp" alt="Light builds at the end of an orange arm cannon." width="1280" height="720" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Charged blast</strong> <span class="short-duration">2.2 s</span>
+                <span class="short-kind">Firing range</span>
+                <span>The Soldier holds a charge, then releases one concentrated shot.</span>
+              </figcaption>
+            </figure>
+            <figure data-topic="Range" id="clip-18" data-gif="../images/preview/stella-short-18.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-18.webp" alt="A Blaster aimed down the centre lane of the range." width="1280" height="720" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Missile lock</strong> <span class="short-duration">2.2 s</span>
+                <span class="short-kind">Firing range</span>
+                <span>The Soldier holds aim to acquire a target, then lets the missile follow it.</span>
+              </figcaption>
+            </figure>
+            <figure data-topic="Orbital Run" id="clip-25" data-gif="../images/preview/stella-short-25.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-25.webp" alt="A blue planet through the curved canopy at the helm." width="1280" height="720" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Bridge crew</strong> <span class="short-duration">3 s</span>
+                <span class="short-kind">Gameplay montage</span>
+                <span>The view switches from the helm to the plasma gun, then the Gauss gun. Each station has its own view of the fight.</span>
+              </figcaption>
+            </figure>
+            <figure data-topic="Orbital Run" id="clip-26" data-gif="../images/preview/stella-short-26.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-26.webp" alt="A planet rolling across the canopy as the ship banks." width="1280" height="720" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Planetary flight</strong> <span class="short-duration">2.8 s</span>
+                <span class="short-kind">Planetary flight</span>
+                <span>The pilot banks towards the planet. You can fly the approach before deploying to the surface.</span>
+              </figcaption>
+            </figure>
+            <figure data-topic="Orbital Run" id="clip-27" data-gif="../images/preview/stella-short-27.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-27.webp" alt="A low view of a guard from the floor of the station." width="1280" height="720" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Solo recovery</strong> <span class="short-duration">3 s</span>
+                <span class="short-kind">Gameplay</span>
+                <span>A solo pilot gets back up under fire. Look for the pistol coming back into view.</span>
+              </figcaption>
+            </figure>
+            <figure data-topic="Orbital Run" id="clip-28" data-gif="../images/preview/stella-short-28.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-28.webp" alt="The vault seen across the gap in the station gallery." width="1280" height="720" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Air dash</strong> <span class="short-duration">2 s</span>
+                <span class="short-kind">Gameplay</span>
+                <span>The pilot jumps and dashes in mid-air to reach the far side of the gallery.</span>
+              </figcaption>
+            </figure>
+            <figure data-topic="Orbital Run" id="clip-29" data-gif="../images/preview/stella-short-29.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-29.webp" alt="A gold relic floating in front of a circular vault door." width="1280" height="720" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Relic alarm</strong> <span class="short-duration">2.4 s</span>
+                <span class="short-kind">Gameplay</span>
+                <span>The alarm starts as the relic leaves the stand. Putting it down again won’t silence it.</span>
+              </figcaption>
+            </figure>
+            <figure data-topic="Orbital Run" id="clip-30" data-gif="../images/preview/stella-short-30.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-30.webp" alt="A guard in the gallery between the pilot and the ship." width="1280" height="720" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Pursuit</strong> <span class="short-duration">2.4 s</span>
+                <span class="short-kind">Gameplay</span>
+                <span>The guard closes in on the carrier. A teammate can take over if the carrier sets the relic down.</span>
+              </figcaption>
+            </figure>
+            <figure data-topic="Models" id="clip-1" data-gif="../images/preview/stella-short-1.gif">
+              <div class="art-frame">
+                <img src="../images/preview/stella-short-1.webp" alt="Holographic planets above the chart, with the selected world in front." width="1280" height="720" loading="lazy">
               </div>
               <figcaption>
                 <strong>Mission table</strong> <span class="short-duration">4 s</span>
-                <span>A close pass around the holographic planets on the flight deck.</span>
+                <span class="short-kind">Model preview</span>
+                <span>The closest planets fill the glass. Look past them to see the other destinations on the chart.</span>
               </figcaption>
             </figure>
-            <figure id="clip-2" data-gif="../images/preview/stella-short-2.gif">
+            <figure data-topic="Models" id="clip-2" data-gif="../images/preview/stella-short-2.gif">
               <div class="art-frame">
-                <img src="../images/preview/stella-short-2.webp" alt="An ivory Rigger and an orange Runner stand side by side." width="1024" height="576" loading="lazy">
+                <img src="../images/preview/stella-short-2.webp" alt="Three helmeted pilots in purple, teal and orange on a turntable." width="1280" height="720" loading="lazy">
               </div>
               <figcaption>
-                <strong>Pilot suits</strong> <span class="short-duration">4 s</span>
-                <span>An earlier pair of suits. The Runner’s red scarf stands out against the orange jacket.</span>
+                <strong>Crew suits</strong> <span class="short-duration">4 s</span>
+                <span class="short-kind">Model preview</span>
+                <span>I’ve given the pilots different helmet profiles and shoulder plates so you can recognise a teammate from the side.</span>
               </figcaption>
             </figure>
-            <figure id="clip-3" data-gif="../images/preview/stella-short-3.gif">
+            <figure data-topic="Models" id="clip-3" data-gif="../images/preview/stella-short-3.gif">
               <div class="art-frame">
-                <img src="../images/preview/stella-short-3.webp" alt="A violet Chimepod hangs above the deck." width="1024" height="576" loading="lazy">
+                <img src="../images/preview/stella-short-3.webp" alt="A many-legged creature hangs overhead with an amber sac." width="1280" height="720" loading="lazy">
               </div>
               <figcaption>
                 <strong>Chimepod</strong> <span class="short-duration">4 s</span>
-                <span>The pod changes colour and a ring appears on the floor before it drops.</span>
+                <span class="short-kind">Model preview</span>
+                <span>A change of colour under the Chimepod warns you before it drops a husk.</span>
               </figcaption>
             </figure>
-            <figure id="clip-4" data-gif="../images/preview/stella-short-4.gif">
+            <figure data-topic="Models" id="clip-4" data-gif="../images/preview/stella-short-4.gif">
               <div class="art-frame">
-                <img src="../images/preview/stella-short-4.webp" alt="An orange-suited Runner in mid-stride, holding a forked weapon." width="1024" height="576" loading="lazy">
+                <img src="../images/preview/stella-short-4.webp" alt="A violet Runner mid-stride, pistol angled down." width="1280" height="720" loading="lazy">
               </div>
               <figcaption>
                 <strong>Run cycle</strong> <span class="short-duration">4 s</span>
-                <span>Watch the Runner’s footwork from the side and then from the front.</span>
+                <span class="short-kind">Model preview</span>
+                <span>Follow the pistol hand through the stride. I’m checking how the grip moves with the wrist.</span>
               </figcaption>
             </figure>
-            <figure id="clip-5" data-gif="../images/preview/stella-short-5.gif">
+            <figure data-topic="Models" id="clip-5" data-gif="../images/preview/stella-short-5.gif">
               <div class="art-frame">
-                <img src="../images/preview/stella-short-5.webp" alt="A deck sentry fires a bright yellow shot through a blue screen." width="1024" height="576" loading="lazy">
+                <img src="../images/preview/stella-short-5.webp" alt="A yellow Sentry fires a bright shot past a blue shield." width="1280" height="720" loading="lazy">
               </div>
               <figcaption>
                 <strong>Sentry</strong> <span class="short-duration">4 s</span>
-                <span>Watch for the red warning above the barrel before the sentry fires.</span>
+                <span class="short-kind">Model preview</span>
+                <span>Look just above the barrel for the warning light that comes before the shot.</span>
               </figcaption>
             </figure>
-            <figure id="clip-6" data-gif="../images/preview/stella-short-6.gif">
+            <figure data-topic="Models" id="clip-6" data-gif="../images/preview/stella-short-6.gif">
               <div class="art-frame">
-                <img src="../images/preview/stella-short-6.webp" alt="An orange-suited Soldier with a circular, blue-lit Blaster on one arm." width="1024" height="576" loading="lazy">
+                <img src="../images/preview/stella-short-6.webp" alt="An orange Soldier extends a barrel fitted over the forearm." width="1280" height="720" loading="lazy">
               </div>
               <figcaption>
                 <strong>Blaster</strong> <span class="short-duration">4 s</span>
-                <span>The Soldier raises the Blaster into position.</span>
+                <span class="short-kind">Model preview</span>
+                <span>The Soldier raises the whole forearm to aim. Watch the barrel move with the elbow as the shot kicks back.</span>
               </figcaption>
             </figure>
           </div>
@@ -141,15 +416,15 @@
       </section>
 
       <section class="post-section" id="pilot-mirror" aria-labelledby="mirror-title">
-        <h2 id="mirror-title">The cabin mirror</h2>
-        <p>The mirror in the crew quarters lets you check your kit before a mission. I’ve used stills from that Godot scene so you can turn each pilot here.</p>
+        <h2 id="mirror-title">In the cabin mirror</h2>
+        <p>These are three outfits I assembled in Godot. You can change armour, helmets and colours independently of your class. Turn the pilots to see how each weapon sits against the suit.</p>
         <div class="game-spotlight suit-viewer">
           <span class="mirror-anchor" id="mirror-runner"></span>
           <span class="mirror-anchor" id="mirror-rigger"></span>
           <span class="mirror-anchor" id="mirror-soldier"></span>
           <div class="suit-display">
             <div class="suit-glass">
-              <img src="../images/preview/stella-mirror-runner.webp" alt="Runner in orange, wearing a swept-back helmet and carrying a slim, forked weapon." width="576" height="648" draggable="false" loading="lazy">
+              <img src="../images/preview/stella-mirror-runner.webp" alt="Runner in violet and gold with a wide black visor, winged ear pieces, gold sprint boots and a forked pistol." width="576" height="648" draggable="false" loading="lazy">
             </div>
             <div class="suit-dial" hidden>
               <button type="button" aria-label="Turn left">←</button>
@@ -167,60 +442,63 @@
             <div class="suit-notes" aria-live="polite" aria-atomic="true">
               <div data-pilot="runner">
                 <h3>Runner</h3>
-                <p>The tips of the helmet sweep back towards the scarf. That shape makes the Runner easy to spot from the side.</p>
+                <p>The Runner has a swept violet visor, a slim chest plate and exposed gold fittings on the boots.</p>
                 <a class="text-link" href="#clip-4">See the run cycle ↑</a>
+                <a class="text-link" href="../projects/stella-heroes-guide.html#pilot-runner">Runner concept ↗</a>
               </div>
-              <div data-pilot="rigger" hidden data-alt="Rigger wearing an ivory jacket and a rounded helmet with a narrow visor, holding a compact weapon.">
+              <div data-pilot="rigger" hidden data-alt="Rigger in teal and ivory with a high V-shaped crest, broad shoulder guards and a twin-thruster flight pack.">
                 <h3>Rigger</h3>
-                <p>A single ridge runs across the Rigger’s round helmet. Turn the pilot to see where it meets the visor.</p>
+                <p>A forked crest and broad teal shoulders give the Rigger a wider outline. Turn the suit to see the pack behind the armour.</p>
                 <a class="text-link" href="#clip-2">Compare the suits ↑</a>
+                <a class="text-link" href="../projects/stella-heroes-guide.html#pilot-rigger">Rigger concept ↗</a>
               </div>
-              <div data-pilot="soldier" hidden data-alt="Soldier wearing orange with a wide, turbine-shaped Blaster fitted over the right forearm.">
+              <div data-pilot="soldier" hidden data-alt="Soldier in orange and ivory shoulder plates, a red scarf and a wide Blaster fitted over the right forearm.">
                 <h3>Soldier</h3>
-                <p>The Soldier wears the Blaster on one forearm. From the front you can see the fins inside the barrel.</p>
+                <p>The Soldier’s scarf sits just below the horns. The right sleeve ends in a Blaster while the left glove stays free.</p>
                 <a class="text-link" href="#clip-6">See the Blaster ↑</a>
+                <a class="text-link" href="../projects/stella-heroes-guide.html#pilot-soldier">Soldier concept ↗</a>
               </div>
             </div>
-            <p class="suit-hint" hidden>Drag the pilot or use the arrows to turn.</p>
+            <p class="suit-hint" hidden>Drag to rotate or use the arrow buttons.</p>
             <p class="suit-status" role="status"></p>
           </div>
         </div>
       </section>
 
       <section class="post-section" id="prototype">
-        <h2>Prototype stills</h2>
-        <p>These stills come from desktop tests in Godot. I’ve hidden the HUD in some views to show the models more clearly.</p>
+        <h2>Pilots, enemies and trophies</h2>
+        <p>I used fixed cameras for these desktop captures so you can see the cockpit, quarters and pilot models without the HUD. Open any image for a closer look.</p>
         <div class="prototype-shots">
           <figure id="captures-switchyard">
             <a href="../images/preview/relay-07-switchyard-detail.webp" data-lightbox="prototype" data-title="Switchyard · Godot prototype">
-              <img src="../images/preview/relay-07-switchyard-detail.webp" width="1600" height="900" loading="lazy" alt="A black and yellow Ram stands between pillars in the Switchyard.">
+              <img src="../images/preview/relay-07-switchyard-detail.webp" width="1280" height="720" loading="lazy" alt="A black Ram with orange hazard stripes advances across the Switchyard.">
             </a>
-            <figcaption><strong>Switchyard</strong> Yellow stripes pick out the Ram’s shoulders against the steel walls.</figcaption>
+            <figcaption><strong>Switchyard</strong> The Ram lowers its striped shoulders as it closes the gap.</figcaption>
           </figure>
           <figure id="captures-ship">
             <a href="../images/preview/relay-07-crew.png" data-lightbox="prototype" data-title="Crew colours · Godot prototype">
-              <img src="../images/preview/relay-07-crew.png" width="1600" height="900" loading="lazy" alt="Orange Runners and ivory Riggers lined up in the test scene.">
+              <img src="../images/preview/relay-07-crew.png" width="1600" height="900" loading="lazy" alt="The Runner, Rigger and Soldier wearing violet, teal and orange respectively in a Godot test scene.">
             </a>
-            <figcaption><strong>Crew colours</strong> A lineup in Godot lets me check the suits side by side.</figcaption>
+            <figcaption><strong>Crew line-up</strong> Runner, Rigger and Soldier in three custom outfits for this test.</figcaption>
           </figure>
           <figure id="captures-field">
             <a href="../images/preview/relay-07-trophy-cabin.png" data-lightbox="prototype" data-title="Back in quarters · Godot prototype">
-              <img src="../images/preview/relay-07-trophy-cabin.png" width="1280" height="720" loading="lazy" alt="A small glowing trophy beside a model planet on the cabin shelf.">
+              <img src="../images/preview/relay-07-trophy-cabin.png" width="1280" height="720" loading="lazy" alt="Several gold trophies and a model planet on the cabin shelf.">
             </a>
-            <figcaption><strong>Back in quarters</strong> A trophy gives the cabin a little history between missions.</figcaption>
+            <figcaption><strong>Trophy shelf</strong> A display of recovered trophies beside the model planet in a test cabin.</figcaption>
           </figure>
         </div>
       </section>
 
       <section class="post-section" id="comparison">
-        <h2>Concept art and Godot captures</h2>
-        <p>Drag the divider to compare details from Godot with the AI concepts. The Foldmantle image is from an earlier build.</p>
+        <h2>From concept to prototype</h2>
+        <p>Slide between the AI-generated artwork and the matching view in Godot. The paintings explore the look of the game. The captures show what’s playable today.</p>
         <div class="comparison" role="group" aria-label="Compare the eight scenes">
           <div class="comparison-images">
             <figure class="scene-pair" id="compare-mission-table" data-mission="Orbital Run">
               <div class="pair-capture">
                 <a href="../images/preview/stella-short-1.webp" data-lightbox="comparison-captures" data-title="Mission table · Godot detail">
-                  <img src="../images/preview/stella-short-1.webp" width="1024" height="576" loading="lazy" alt="Projected planets above the mission table.">
+                  <img src="../images/preview/stella-short-1.webp" width="1280" height="720" loading="lazy" alt="Projected planets above the mission table.">
                 </a>
                 <span>Godot</span>
               </div>
@@ -230,12 +508,12 @@
                 </a>
                 <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
               </div>
-              <figcaption><strong>Mission table</strong> <span>In the concept, the pilots lean in around the same glowing planets.</span></figcaption>
+              <figcaption><strong>Mission table</strong> <span>The current chart puts each planet above the glass, within reach of the crew.</span></figcaption>
             </figure>
             <figure class="scene-pair" id="compare-starboard-gauss" data-mission="Orbital Run">
               <div class="pair-capture">
                 <a href="../images/preview/orbital-starboard-gauss-detail.webp" data-lightbox="comparison-captures" data-title="Starboard intercept · Godot detail">
-                  <img src="../images/preview/orbital-starboard-gauss-detail.webp" width="421" height="237" loading="lazy" alt="A small craft inside the gunner’s green sight.">
+                  <img src="../images/preview/orbital-starboard-gauss-detail.webp" width="1280" height="720" loading="lazy" alt="A blue planet above the Gauss gun, seen through the starboard canopy.">
                 </a>
                 <span>Godot</span>
               </div>
@@ -245,12 +523,12 @@
                 </a>
                 <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
               </div>
-              <figcaption><strong>Starboard intercept</strong> <span>The craft is easy to lose against the station. Orange thrusters help it stand out.</span></figcaption>
+              <figcaption><strong>Starboard gun</strong> <span>The canopy frames the approach. The painting shows how a boarding craft might stand out against a planet.</span></figcaption>
             </figure>
             <figure class="scene-pair" id="compare-vault" data-mission="Orbital Run">
               <div class="pair-capture">
                 <a href="../images/preview/orbital-vault-detail.webp" data-lightbox="comparison-captures" data-title="Station relic · Godot detail">
-                  <img src="../images/preview/orbital-vault-detail.webp" width="731" height="411" loading="lazy" alt="A gold crystal framed by a circular vault door.">
+                  <img src="../images/preview/orbital-vault-detail.webp" width="1280" height="720" loading="lazy" alt="A gold crystal framed by a circular vault door.">
                 </a>
                 <span>Godot</span>
               </div>
@@ -260,12 +538,12 @@
                 </a>
                 <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
               </div>
-              <figcaption><strong>Station relic</strong> <span>Adding a hand beside the relic gives it a sense of scale.</span></figcaption>
+              <figcaption><strong>Station relic</strong> <span>The gold shape stands out against the circular door. Taking it puts the station on alert.</span></figcaption>
             </figure>
             <figure class="scene-pair" id="compare-hatch" data-mission="Orbital Run">
               <div class="pair-capture">
                 <a href="../images/preview/orbital-hatch-detail.webp" data-lightbox="comparison-captures" data-title="Covering the hatch · Godot detail">
-                  <img src="../images/preview/orbital-hatch-detail.webp" width="377" height="212" loading="lazy" alt="A group of guards in a station corridor.">
+                  <img src="../images/preview/orbital-hatch-detail.webp" width="1280" height="720" loading="lazy" alt="A lit teal symbol on the hatch at the end of a station corridor.">
                 </a>
                 <span>Godot</span>
               </div>
@@ -275,12 +553,12 @@
                 </a>
                 <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
               </div>
-              <figcaption><strong>Covering the hatch</strong> <span>The orange jacket draws your eye to the pilot covering the hatch.</span></figcaption>
+              <figcaption><strong>Return hatch</strong> <span>A lit emblem marks the hatch in Godot. The illustration shows one pilot guarding it for the others.</span></figcaption>
             </figure>
             <figure class="scene-pair" id="compare-wrist-map" data-mission="Relay 07">
               <div class="pair-capture">
                 <a href="../images/preview/relay-07-wrist-detail.webp" data-lightbox="comparison-captures" data-title="Wrist map · Godot detail">
-                  <img src="../images/preview/relay-07-wrist-detail.webp" width="1600" height="900" loading="lazy" alt="A turquoise holographic map projected above the pilot’s forearm.">
+                  <img src="../images/preview/relay-07-wrist-detail.webp" width="1280" height="720" loading="lazy" alt="A turquoise holographic map projected above the pilot’s forearm.">
                 </a>
                 <span>Godot</span>
               </div>
@@ -290,27 +568,27 @@
                 </a>
                 <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
               </div>
-              <figcaption><strong>Wrist map</strong> <span>The projection stays anchored to your wrist. You can glance down at the map without losing sight of your hand.</span></figcaption>
+              <figcaption><strong>Wrist map</strong> <span>This desktop simulation of the VR view shows the first room projected above the glove.</span></figcaption>
             </figure>
-            <figure class="scene-pair" id="compare-foldmantle" data-mission="Earlier build · Relay 07">
+            <figure class="scene-pair" id="compare-sentry" data-mission="Relay 07">
               <div class="pair-capture">
-                <a href="../images/preview/relay-07-foldmantle-detail.webp" data-lightbox="comparison-captures" data-title="Foldmantle crossing · Earlier Godot build">
-                  <img src="../images/preview/relay-07-foldmantle-detail.webp" width="542" height="305" loading="lazy" alt="Purple fins on the Foldmantle in an earlier build.">
+                <a href="../images/preview/relay-07-sentry.webp" data-lightbox="comparison-captures" data-title="Sentry · Godot prototype">
+                  <img src="../images/preview/relay-07-sentry.webp" width="1280" height="720" loading="lazy" alt="A yellow Sentry firing through its blue shield.">
                 </a>
                 <span>Godot</span>
               </div>
               <div class="pair-painting art-frame">
-                <a href="../images/preview/stella-heroes-foldmantle.webp" data-lightbox="comparison-art" data-title="Foldmantle crossing · Concept art">
-                  <img src="../images/preview/stella-heroes-foldmantle.webp" data-thumb="../images/preview/stella-heroes-foldmantle-sm.webp" width="1672" height="941" loading="lazy" alt="A pilot darts past a purple creature as a beam strikes one of its three open fins.">
+                <a href="../images/preview/stella-heroes-relay-patrol.webp" data-lightbox="comparison-art" data-title="Sentry and Welder · Concept art">
+                  <img src="../images/preview/stella-heroes-relay-patrol.webp" data-thumb="../images/preview/stella-heroes-relay-patrol-sm.webp" width="1536" height="1024" loading="lazy" alt="A Sentry with a blue shield and a flying Welder with twin rotors.">
                 </a>
                 <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
               </div>
-              <figcaption><strong>Foldmantle crossing</strong> <span>The Foldmantle is from an earlier build. The Chimepod now hangs overhead.</span></figcaption>
+              <figcaption><strong>Sentry and Welder</strong> <span>The Sentry fires past its shield in Godot. The painting adds a Welder flying in above it.</span></figcaption>
             </figure>
             <figure class="scene-pair" id="compare-crucible" data-mission="Relay 07">
               <div class="pair-capture">
                 <a href="../images/preview/relay-07-citadel-detail.webp" data-lightbox="comparison-captures" data-title="Crucible’s shockwave · Godot detail">
-                  <img src="../images/preview/relay-07-citadel-detail.webp" width="1600" height="900" loading="lazy" alt="Crucible under glowing hoops of light.">
+                  <img src="../images/preview/relay-07-citadel-detail.webp" width="1280" height="720" loading="lazy" alt="Crucible under glowing hoops of light.">
                 </a>
                 <span>Godot</span>
               </div>
@@ -320,12 +598,12 @@
                 </a>
                 <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
               </div>
-              <figcaption><strong>Crucible’s shockwave</strong> <span>The concept carries the rings of light into the shockwave.</span></figcaption>
+              <figcaption><strong>Crucible’s shockwave</strong> <span>The overhead rings echo the one that travels across the floor after the slam.</span></figcaption>
             </figure>
             <figure class="scene-pair" id="compare-lava-ascent" data-mission="Relay 07">
               <div class="pair-capture">
                 <a href="../images/preview/relay-07-ascent-detail.webp" data-lightbox="comparison-captures" data-title="Lava Ascent · Godot detail">
-                  <img src="../images/preview/relay-07-ascent-detail.webp" width="623" height="351" loading="lazy" alt="Dark platforms over bright lava.">
+                  <img src="../images/preview/relay-07-ascent-detail.webp" width="1280" height="720" loading="lazy" alt="Dark platforms over bright lava.">
                 </a>
                 <span>Godot</span>
               </div>
@@ -335,7 +613,7 @@
                 </a>
                 <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
               </div>
-              <figcaption><strong>Lava Ascent</strong> <span>In the painting, the pilot above you is reaching down to help.</span></figcaption>
+              <figcaption><strong>Lava Ascent</strong> <span>The platforms stay in place as the lava rises. The helping hand in the painting is a concept.</span></figcaption>
             </figure>
             <div class="comparison-handle" aria-hidden="true" hidden></div>
             <input class="comparison-slider" type="range" min="0" max="100" value="46" aria-label="Reveal Godot capture from the left" aria-describedby="comparison-hint" hidden>
@@ -364,9 +642,9 @@
 
       <section class="post-section illustrated" id="input">
         <div id="rescue">
-          <h2>Reaching for a teammate</h2>
-          <p>When a pilot goes down, their hand stays raised. I want you to be able to see that glove from across the room, even if you can’t hear the other player.</p>
-          <p id="tracking">In VR, I want the rescue to feel like taking someone’s hand. On desktop, the challenge is making it just as clear when you’re close enough to help.</p>
+          <h2>Reading a revive from the floor</h2>
+          <p>A downed pilot holds up a glove. From across the room, it tells the crew who needs help. From the floor, the important part is seeing a teammate reach back.</p>
+          <p id="tracking">In VR you take the glove and hold on. On desktop you stay close and hold revive. I’m checking how clearly each player can tell when they’ve lost contact.</p>
           <a class="text-link" href="../projects/stella-heroes.html#rescue">Compare the two poses ↗</a>
         </div>
         <figure class="art-frame">
@@ -379,9 +657,9 @@
       </section>
 
       <section class="post-section" id="relay-07" aria-labelledby="relay-title">
-        <h2 id="relay-title">Relay <span>07</span></h2>
-        <p>If a teammate gets too far away, their radio cuts in and out. Disabling the jammer clears comms at any distance and lifts the fog of war on your wrist map. You still need the uplink for extraction.</p>
-        <div class="receiver" data-range="far" data-jammed="true" data-static="true" hidden>
+        <h2 id="relay-title">Relay <span>07</span> crew radio</h2>
+        <p>Try the jammer and uplink in either order. The jammer affects long-range radio and the fog on your wrist map. Only the uplink enables pickup.</p>
+        <div class="receiver" data-range="far" data-jammed="true" data-linked="false" data-static="true" hidden>
           <div class="signal-screen art-frame">
             <div class="map-heading">Wrist map <span>Design preview</span></div>
             <svg class="radio-map" viewBox="0 0 640 342" aria-hidden="true" fill="none">
@@ -465,6 +743,10 @@
             </fieldset>
             <div class="radio-actions">
               <button type="button" class="jammer-control">Disable jammer</button>
+              <button type="button" class="uplink-control">Restore uplink</button>
+            </div>
+            <div class="radio-actions pad-link">
+              <span class="uplink-state">Pickup locked</span>
               <button type="button" class="radio-reset">Reset</button>
             </div>
             <p class="sr-only radio-status" role="status" aria-atomic="true"></p>
@@ -472,24 +754,24 @@
         </div>
         <div class="relay-gear" id="field-equipment">
           <div class="gear-copy">
-            <h3>Equipment concepts</h3>
-            <p>Select a marker to compare the illustration with the build.</p>
+            <h3>What the pilots carry</h3>
+            <p>Select a marker to see which ideas from this AI-generated illustration made it into the prototype.</p>
             <div class="gear-details">
               <div id="gear-skiff">
                 <h4>01 / Rescue skiff</h4>
-                <p>The skiff is an idea for the artwork. In the prototype you call for pickup from the pad.</p>
+                <p>The skiff is an idea for the artwork. In the build you call for extraction from the pad. <a class="text-link" href="../projects/stella-heroes.html#extraction">Try calling pickup ↗</a></p>
               </div>
               <div id="gear-scout">
                 <h4>02 / Flight chest</h4>
-                <p>I wanted the chest jets to make the pilot’s hover easy to spot.</p>
+                <p>The jetpack gives the pilot time to aim for a landing. <a class="text-link" href="#clip-8">Watch the hover ↑</a></p>
               </div>
               <div id="gear-rifle">
                 <h4>03 / Split-ring rifle</h4>
-                <p>The rifle is an early concept. In the build, the Soldier wears a Blaster on one arm.</p>
+                <p>The illustrated rifle is a concept. The Soldier in Godot has a forearm-mounted Blaster. <a class="text-link" href="#clip-6">See the Blaster ↑</a></p>
               </div>
               <div id="gear-boots">
                 <h4>04 / Dash boots</h4>
-                <p>A flash at the heel shows the instant a pilot dashes.</p>
+                <p>You can use the boots in mid-air to extend a jump. <a class="text-link" href="#clip-28">Watch the crossing ↑</a></p>
               </div>
             </div>
           </div>
@@ -511,9 +793,10 @@
       </section>
 
       <section class="post-section" id="playtest">
-        <h2>Playtesting</h2>
-        <p>I’m testing the desktop build with a mouse and keyboard. Local sessions let me check what each pilot sees when a teammate joins, drops out or comes back.</p>
-        <p id="future-missions">Steam Frame is my target for OpenXR. I still need to try the rescue in a headset and test a change of host across separate PCs.</p>
+        <h2>Multiplayer tests</h2>
+        <p>What happens when two pilots reach for the same item? In the latest build, the closer pilot gets it. In a local test, the crew also made it back to the ship after the host left during departure.</p>
+        <p>On desktop, aiming at one item should leave the others alone. In VR I want to be able to catch a patch with either free hand and find my belt without looking away from the fight. <a class="text-link" href="../projects/stella-heroes-guide.html#belt">Try sharing gear ↗</a></p>
+        <p id="future-missions">Those tests used local game sessions and simulated VR hands. Next I want to try the grip in a headset and repeat the host change across separate PCs. Steam Frame is my target for OpenXR.</p>
         <a class="text-link" href="../projects/stella-heroes-guide.html">Meet the pilots ↗</a>
       </section>
 

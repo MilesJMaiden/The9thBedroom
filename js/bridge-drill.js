@@ -4,9 +4,9 @@
   const marker = bridge.querySelector(".bridge-target");
   const button = bridge.querySelector(".guide-panel button");
   const views = [
-    [70, 41, "Planet", "The cockpit glass catches the orange light coming off the planet."],
-    [41, 14, "Docking ring", "The station’s solar panels stretch out on either side of the ring."],
-    [50, 26, "Boarding craft", "Twin thrusters give it away. The craft is heading straight for the ship."]
+    [70, 41, "Planet", "The planet fills the lower half of the canopy. Look higher for the station."],
+    [41, 14, "Docking ring", "The ring marks the station. Something smaller is moving below it."],
+    [50, 26, "Boarding craft", "The two orange thrusters belong to a boarding craft heading for your ship."]
   ];
   let index = 0;
   button.hidden = false;

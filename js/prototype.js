@@ -2,6 +2,7 @@
 (() => {
   // Keep links to retired test galleries and article sections useful.
   const previousSections = new Map([
+    ["compare-foldmantle", "compare-sentry"],
     ["captures-bridge", "compare-starboard-gauss"], ["captures-instruments", "compare-wrist-map"],
     ["captures-encounters", "compare-crucible"], ["captures-recovery", "rescue"],
     ["debrief", "playtest"], ["interrupted", "playtest"], ["extraction", "relay-07"], ["loot", "captures-field"]
@@ -15,6 +16,7 @@
 
   const player = document.querySelector("#shorts .short-player");
   if (!player) return;
+  const topics = player.querySelector(".short-topics");
   const choices = player.querySelector(".short-choices");
   const stage = player.querySelector(".short-stage");
   const controls = player.querySelector(".short-controls");
@@ -22,6 +24,7 @@
   const status = controls.querySelector("[role=status]");
   const clips = [...stage.querySelectorAll("figure[data-gif]")].map(figure => ({
     figure,
+    topic: figure.dataset.topic,
     hash: "#" + figure.id,
     frame: figure.querySelector(".art-frame"),
     title: figure.querySelector("strong").textContent,
@@ -29,11 +32,28 @@
   }));
   if (!clips.length || clips.some(clip => !(clip.seconds > 0 && clip.seconds <= 8))) return;
 
+  const groups = new Map();
+  for (const clip of clips) {
+    if (!groups.has(clip.topic)) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = clip.topic;
+      button.setAttribute("aria-controls", stage.id);
+      button.addEventListener("click", () => {
+        if (current.topic !== clip.topic) choose(clip);
+      });
+      topics.append(button);
+      groups.set(clip.topic, { button, items: [] });
+    }
+    groups.get(clip.topic).items.push(clip);
+  }
+
   const count = document.createElement("span");
   count.className = "short-count";
   status.before(count);
   const number = n => String(n).padStart(2, "0");
   let current;
+  let selection;
   let active;
   let playNumber = 0;
   function update(action, message) {
@@ -103,9 +123,14 @@
 
   function select(clip) {
     current = clip;
-    count.textContent = number(clips.indexOf(clip) + 1) + " / " + number(clips.length) + " · " + clip.seconds + " s";
+    selection = groups.get(clip.topic).items;
+    for (const [name, group] of groups) {
+      group.button.setAttribute("aria-pressed", name === clip.topic);
+    }
+    count.textContent = number(selection.indexOf(clip) + 1) + " / " + number(selection.length) + " · " + clip.seconds + " s";
     reset("Play", clip.title);
     clips.forEach(item => {
+      item.button.hidden = item.figure.hidden = item.topic !== clip.topic;
       item.button.setAttribute("aria-pressed", item === clip);
       item.figure.setAttribute("aria-hidden", item !== clip);
     });
@@ -136,22 +161,32 @@
   });
 
   function step(direction, from = current) {
-    const index = clips.indexOf(from) + direction;
-    choose(clips[(index + clips.length) % clips.length]);
+    const index = selection.indexOf(from) + direction;
+    choose(selection[(index + selection.length) % selection.length]);
   }
   if (typeof enableSwipe === "function") enableSwipe(stage, step);
   player.addEventListener("keydown", event => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === "Enter" && event.repeat) event.preventDefault();
     const direction = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
-    const shortcut = clips[Number(event.key) - 1];
+    if (direction && topics.contains(event.target)) {
+      event.preventDefault();
+      if (event.repeat) return;
+      const buttons = [...topics.children];
+      const index = buttons.indexOf(event.target) + direction;
+      const next = buttons[(index + buttons.length) % buttons.length];
+      next.click();
+      next.focus();
+      return;
+    }
+    const shortcut = selection[Number(event.key) - 1];
     if (!direction && !shortcut) return;
     event.preventDefault();
     if (event.repeat) return;
     const focused = clips.find(clip => clip.button === event.target);
     if (shortcut) choose(shortcut);
     else step(direction, focused);
-    if (focused) current.button.focus();
+    if (focused) current.button.focus({ preventScroll: true });
   });
 
   toggle.addEventListener("click", () => active ? stop() : play());
@@ -160,7 +195,7 @@
   matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", stop);
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) stop(); });
-    observer.observe(player);
+    observer.observe(stage);
   }
   function followLink() {
     const linked = clips.find(item => item.hash === location.hash);
@@ -170,6 +205,6 @@
   window.addEventListener("hashchange", followLink);
   followLink();
   player.classList.add("enhanced");
-  choices.hidden = controls.hidden = false;
+  topics.hidden = choices.hidden = controls.hidden = false;
   document.querySelector("#shorts .short-hint").hidden = false;
 })();

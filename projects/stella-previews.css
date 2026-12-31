@@ -1,0 +1,130 @@
+/* Shared ship display and training drill */
+#chart { padding-inline: var(--page-inset); }
+.pilot-console {
+  --night: #0b1b21;
+  --mint: #a2f5d4;
+  display: grid;
+  grid-template-columns: minmax(0, 1.34fr) minmax(24rem, 1fr);
+  background: var(--night);
+  color: white;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 1rem;
+  margin-block: 1.4rem 0;
+}
+.pilot-console [hidden], .pilot-console .plot { display: none; }
+.console-display {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 35% 44%, #134051, #08171e 75%);
+}
+.console-display svg { width: 100%; height: auto; display: block; }
+.console-display::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(#a2f5d409 1px, transparent 1px), linear-gradient(90deg, #a2f5d409 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+.console-brief { padding: clamp(1.4rem, 2.8vw, 3.2rem); min-width: 0; }
+.pilot-console .console-brief h3 {
+  margin: 0 0 .6rem;
+  color: white;
+  font-size: clamp(1.45rem, 2.1vw, 2.1rem);
+  line-height: 1.1;
+  letter-spacing: -.025em;
+}
+.pilot-console .console-brief p { margin: 0; line-height: 1.5; color: #d6e9e6; text-wrap: pretty; }
+.pilot-console .console-brief a {
+  display: inline-block;
+  margin: 1.1rem 0 .25rem;
+  color: var(--mint);
+  font-weight: 700;
+  text-underline-offset: .25em;
+}
+.pilot-console .console-brief a:is(:focus-visible, :hover) { color: white; text-decoration: underline; }
+.console-controls { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.35rem; }
+.console-brief button {
+  padding: .55rem .9rem;
+  background: transparent;
+  color: white;
+  border: 1px solid #789698;
+  border-radius: .35rem;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 650;
+  min-height: 44px;
+  cursor: pointer;
+}
+.console-brief button[aria-pressed=true], .console-brief button:hover {
+  background: var(--mint);
+  color: var(--night);
+  border-color: transparent;
+}
+.pilot-console :is(a, button):focus-visible { outline: 3px solid white; outline-offset: 3px; }
+[data-mission=classic] .classic, [data-mission=extended] .extended, [data-mission=orbital] .orbital { display: inline; }
+.console-brief [aria-live] > div + div { margin-top: 1.5rem; }
+.console-controls:not([hidden]) + [aria-live] > div { margin-top: 0; }
+[data-cover] .console-display { overflow: hidden; }
+[data-cover] .reset-cover { display: block; margin-top: 1.25rem; }
+[data-cover] [data-beam] { opacity: 0; }
+[data-cover] .exposed { opacity: 1; }
+[data-cover] .broken { opacity: 0; }
+.cover-aim { position: absolute; inset: 0; }
+.cover-aim button {
+  position: absolute;
+  top: 60%;
+  left: 25%;
+  transform: translate(-50%, -50%);
+  width: clamp(44px, 10%, 72px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid white;
+  color: white;
+  background: #081920bf;
+  cursor: crosshair;
+  box-shadow: 0 0 0 4px #0613195c;
+}
+.cover-aim [data-shot=tank] { left: 50%; top: 65%; }
+.cover-aim [data-shot=right] { left: 75%; }
+.cover-aim button:is(:focus-visible, :hover) { color: var(--night); background: var(--mint); }
+.cover-aim button::before, .cover-aim button::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 53%;
+  height: 2px;
+  background: currentColor;
+}
+.cover-aim button::after { transform: rotate(90deg); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-mission] path.plot { animation: trace-course .7s ease-out; }
+  [data-mission] use.plot { animation: locate .5s ease-out; transform-origin: center; transform-box: fill-box; }
+  .broken { animation: break-panel .36s ease-in; transform-origin: center; transform-box: fill-box; }
+  .exposed { animation: fire-line .58s ease-out; }
+  .blast .console-display::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 64%, #ffe6a4, #f1753cc9 26%, transparent 64%);
+    animation: detonate .48s ease-out both;
+  }
+  @keyframes trace-course { from { stroke-dashoffset: 98; } }
+  @keyframes locate { from { transform: scale(1.65); opacity: 0; } }
+  @keyframes break-panel { from { opacity: 1; } to { transform: translateY(4rem) rotate(12deg); opacity: 0; } }
+  @keyframes fire-line { 0%, 50% { stroke-dasharray: 0 320; } to { stroke-dasharray: 320 0; } }
+  @keyframes detonate { from { transform: scale(.25); opacity: 1; } to { transform: scale(1.25); opacity: 0; } }
+}
+@media (max-width: 920px) {
+  .pilot-console { grid-template-columns: minmax(0, 1fr); }
+  .console-brief { padding: 1.5rem; }
+}
+@media (max-width: 500px) {
+  .console-brief { padding: 1.1rem; }
+  .console-controls { gap: .3rem; margin-bottom: 1.1rem; }
+  .console-controls button { flex: 1 1 auto; padding-inline: .35rem; font-size: .845rem; }
+}

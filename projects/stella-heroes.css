@@ -179,6 +179,49 @@
 .game-chapter img { transition: transform .4s; }
 .game-chapter .art-frame:not(.rescue-sequence) a:hover img { transform: scale(1.025); }
 .game-chapter:nth-of-type(odd) .art-frame { grid-column: 1; grid-row: 1; }
+/* Each portrait opens its own entry in the pilot guide. */
+.crew-lineup {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.3rem, .75vw, .8rem);
+}
+#crew .crew-lineup .art-frame {
+  grid-area: auto;
+  background: #0b1b21;
+  border-radius: var(--radius);
+  box-shadow: 0 5px 15px #193e371a;
+  overflow: hidden;
+}
+.crew-lineup a { display: block; color: white; text-decoration: none; }
+.crew-lineup a:focus-visible { outline-offset: -4px; outline-color: var(--accent); }
+.crew-lineup img { aspect-ratio: 2/3; max-height: none; border-radius: 0; }
+.crew-lineup strong {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 3.25rem;
+  padding: .45rem 3.2rem .45rem .7rem;
+  background: #0b1b21;
+  font-size: clamp(.85rem, 1.2vw, 1.1rem);
+}
+.crew-lineup strong span { color: #a2f5d4; }
+.crew-lineup a:is(:hover, :focus-visible) strong { color: #a2f5d4; }
+.crew-lineup .ai-mark {
+  inset: auto .35rem .55rem auto;
+  min-width: 2.45rem;
+  padding-inline: .35rem;
+  gap: .2rem;
+}
+@media (max-width: 1100px) {
+  .crew-lineup strong { padding-inline: .55rem 3rem; }
+  .crew-lineup strong span { display: none; }
+}
+@media (max-width: 420px) {
+  .crew-lineup strong { padding: .35rem; min-height: 2rem; justify-content: center; }
+  .crew-lineup .art-frame { padding-bottom: 2.6rem; }
+  .crew-lineup .ai-mark { bottom: .45rem; right: 50%; transform: translateX(50%); }
+}
 #crew .btn, #development .btn { gap: .75rem; }
 #development .primary { color: white; background: var(--accent); }
 #development .primary:hover { background: var(--ink); }
@@ -460,4 +503,51 @@
   .game-intro .game-facts li + li { padding-left: .5rem; }
   .game-intro .feature-meta { font-size: clamp(.6rem, 2.8vw, .7rem); }
   .pickup-actions .btn { font-size: .875rem; }
+}
+
+/* Direct links to individual gameplay clips in the development post. */
+.game-chapter#crew { row-gap: 0; }
+.mechanic-links {
+  --night: #0b1b21;
+  --mint: #a2f5d4;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: .75rem;
+  margin-top: 1.5rem;
+}
+.mechanic-links a {
+  display: grid;
+  justify-items: start;
+  gap: .5rem;
+  padding: clamp(1rem, 2vw, 1.65rem);
+  border-radius: var(--radius);
+  background: var(--night);
+  color: white;
+  text-decoration: none;
+  line-height: 1.25;
+}
+.mechanic-links svg {
+  width: 2.2rem;
+  height: 2.2rem;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+  margin-bottom: .5rem;
+}
+.mechanic-links span {
+  font: 600 .84rem/1.35 var(--mono);
+  color: var(--mint);
+  text-transform: uppercase;
+}
+.mechanic-links a:is(:hover,:focus-visible) { background: #14473e; box-shadow: inset 0 0 0 2px var(--mint); }
+@media (max-width: 940px) {
+  .mechanic-links { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 530px) {
+  .mechanic-links { grid-template-columns: 1fr; gap: .5rem; }
+  .mechanic-links a { grid-template-columns: auto 1fr; gap: .25rem 1.2rem; }
+  .mechanic-links svg { grid-row: span 2; align-self: center; margin: 0; }
 }

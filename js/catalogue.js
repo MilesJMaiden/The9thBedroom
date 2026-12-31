@@ -3,11 +3,11 @@
 const catalogue = [
   {
     file: "13_PERSONAL_stellaHeroes",
-    name: "Building Stella Heroes for VR and desktop",
+    name: "Stella Heroes development log · Inside the crew ship",
     image: "preview/stella-heroes-revived.webp",
     aiGenerated: true,
     topic: "Godot · Stella Heroes",
-    description: "Turn the pilots in the cabin mirror, watch six short Godot clips and try the Relay 07 crew radio."
+    description: "Look around the crew ship, inspect three pilot outfits and watch the latest Godot clips of flight, combat and rescue."
   },
   {
     file: "12_PROFESSIONAL_industrialDigitalTwin",

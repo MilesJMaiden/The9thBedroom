@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="../images/logo.svg">
   <title>Stella Heroes pilot guide | 9TH BEDROOM</title>
-  <meta name="description" content="Meet the Runner, Rigger and Soldier, try a bridge scan and see some of the hazards on Relay 07.">
+  <meta name="description" content="Compare three pilots, experiment with movement gear, break cover and pass supplies in this interactive guide to Stella Heroes.">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../article.css">
   <link rel="stylesheet" href="stella-nav.css">
   <link rel="stylesheet" href="stella-guide.css">
   <link rel="stylesheet" href="stella-scenes.css">
   <script defer src="../js/site.js"></script>
+  <link rel="stylesheet" href="stella-previews.css">
+  <script defer src="../js/stella-previews.js"></script>
   <script defer src="../js/blogpost.js"></script>
   <script defer src="../js/stella-guide.js"></script>
   <script defer src="../js/bridge-drill.js"></script>
@@ -25,10 +27,10 @@
           <div>
             <div class="feature-meta"><span class="feature-category">Stella Heroes</span><span class="feature-topic">Field kit</span></div>
             <h1 class="post-title">Pilot guide</h1>
-            <p>Meet the pilots, take the gunner’s seat and see what the crew is up against on Relay 07.</p>
+            <p>Choose your pilot, try a few jumps and see what happens when a firefight opens a hole in your cover.</p>
             <div class="post-actions">
               <a class="btn" href="#loadout">Meet the pilots ↓</a>
-              <a class="btn" href="#drill">Bridge scan ↓</a>
+              <a class="btn" href="#cover">Break cover ↓</a>
             </div>
           </div>
           <div class="art-frame">
@@ -39,10 +41,12 @@
             <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
           </div>
         </div>
-        <p class="guide-note">Based on the Godot prototype. VR controls still need headset testing. I’ll replace the AI-generated concepts with original art.</p>
+        <p class="guide-note">These interactive diagrams are based on the Godot prototype. Headset tests are still to come. I’ll replace the AI-generated concepts with original art.</p>
         <nav class="post-toc" aria-label="In the pilot guide">
           <a href="#loadout">Meet the pilots</a>
+          <a href="#movement">Movement gear</a>
           <a href="#belt">Sharing supplies</a>
+          <a href="#cover">Breaking cover</a>
           <a href="#drill">Bridge scan</a>
           <a href="#encounters">Relay 07</a>
           <a href="#recovery">Crew rescue</a>
@@ -52,12 +56,28 @@
       <section class="post-section guide-section" id="loadout">
         <h2>Meet the pilots</h2>
         <div class="game-spotlight pilot-preview">
-          <div class="art-frame">
-            <a href="../images/preview/stella-heroes-relay-07-arm-cannon.webp" data-lightbox="guide" data-title="Runner, Rigger and Soldier · Concept art">
-              <img src="../images/preview/stella-heroes-relay-07-arm-cannon.webp" width="1671" height="941" loading="lazy" alt="On the left, a pilot with a pistol flies past a kneeling pilot with a rifle. On the right, a third pilot aims an arm cannon.">
-              <span>Concept art</span>
-            </a>
-            <button type="button" class="ai-mark" aria-label="AI-generated image" title="This image was AI-generated.">AI</button>
+          <span class="pilot-anchor" id="pilot-runner"></span>
+          <span class="pilot-anchor" id="pilot-rigger"></span>
+          <span class="pilot-anchor" id="pilot-soldier"></span>
+          <div class="pilot-portraits">
+            <div class="art-frame" data-portrait="runner">
+              <a href="../images/preview/stella-heroes-runner.webp" data-lightbox="pilots" data-title="Runner · Concept art">
+                <img src="../images/preview/stella-heroes-runner.webp" srcset="../images/preview/stella-heroes-runner-sm.webp 560w, ../images/preview/stella-heroes-runner.webp 1024w" sizes="(max-width: 600px) 85vw, 460px" width="1024" height="1536" loading="lazy" alt="A pilot in violet and gold, with a swept visor and a forked pistol held out in one hand.">
+              </a>
+              <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
+            </div>
+            <div class="art-frame" data-portrait="rigger">
+              <a href="../images/preview/stella-heroes-rigger.webp" data-lightbox="pilots" data-title="Rigger · Concept art">
+                <img src="../images/preview/stella-heroes-rigger.webp" srcset="../images/preview/stella-heroes-rigger-sm.webp 560w, ../images/preview/stella-heroes-rigger.webp 1024w" sizes="(max-width: 600px) 85vw, 460px" width="1024" height="1536" loading="lazy" alt="A pilot in teal and ivory braces a heavy weapon in both hands. The helmet has a tall V-shaped crest.">
+              </a>
+              <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
+            </div>
+            <div class="art-frame" data-portrait="soldier">
+              <a href="../images/preview/stella-heroes-soldier.webp" data-lightbox="pilots" data-title="Soldier · Concept art">
+                <img src="../images/preview/stella-heroes-soldier.webp" srcset="../images/preview/stella-heroes-soldier-sm.webp 560w, ../images/preview/stella-heroes-soldier.webp 1024w" sizes="(max-width: 600px) 85vw, 460px" width="1024" height="1536" loading="lazy" alt="An orange pilot with a red scarf, broad shoulder plates and a flared cannon on the right arm.">
+              </a>
+              <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
+            </div>
           </div>
           <div class="guide-panel">
             <div class="pilot-options" role="group" aria-label="Show a pilot" hidden>
@@ -68,42 +88,235 @@
             <div class="pilot-copy" aria-live="polite" aria-atomic="true">
               <div id="runner">
                 <h3>Runner</h3>
-                <p>On the left, the Runner fires from the air. Overdrive lets you fire a rapid burst.</p>
+                <p>Pair a grappling hook with a pistol to shoot as you climb. For a different loadout, choose the precision Kite carbine or the burst-firing Repeater. Overdrive lets you fire faster.</p>
                 <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#mirror-runner">See the Runner in the mirror ↗</a>
+                <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#clip-13">Fire the Repeater ↗</a>
               </div>
               <div id="rigger">
                 <h3>Rigger</h3>
-                <p>The Rigger is kneeling in the centre. Guard helps you take incoming fire while covering a teammate.</p>
+                <p>Use the Seam to string a tripwire between rivets. Deploy a turret to watch a flank or use Drop Hammer against a group. Guard softens incoming hits.</p>
                 <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#mirror-rigger">See the Rigger in the mirror ↗</a>
+                <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#clip-15">Deploy a turret ↗</a>
               </div>
               <div id="soldier">
                 <h3>Soldier</h3>
-                <p>Look for the wide barrel on the right. The Soldier’s Blaster fits over the forearm, leaving the other hand free.</p>
+                <p>Wear the Blaster on one arm and keep the other hand free. Choose quick pulses, a sustained laser, a charged blast or a homing missile.</p>
                 <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#mirror-soldier">See the Soldier in the mirror ↗</a>
+                <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#clip-17">Charge a blast ↗</a>
               </div>
             </div>
           </div>
         </div>
       </section>
 
+      <section class="post-section guide-section" id="movement">
+        <h2>Movement gear</h2>
+        <p>Your boots change how you move. A flight chest adds height and a hover to any pair. Pick a move to see its path across the training deck.</p>
+        <div class="game-spotlight traversal">
+          <div class="motion-screen" aria-hidden="true" hidden>
+            <span>Training deck · Side view</span>
+            <svg viewBox="0 0 420 260" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <defs>
+                <pattern id="deck-grid" width="21" height="21" patternUnits="userSpaceOnUse">
+                  <path d="M21 0H0V21" stroke="#265151"/>
+                </pattern>
+                <pattern id="deck-edge" width="16" height="16" patternUnits="userSpaceOnUse">
+                  <path d="M-3 3 3-3M0 16 16 0M13 19 19 13" stroke="#397577" stroke-width="5"/>
+                </pattern>
+              </defs>
+              <rect width="420" height="260" fill="url(#deck-grid)"/>
+              <path d="M0 220H95V260H0Z" fill="#143736"/>
+              <path d="M0 227H94" stroke="url(#deck-edge)" stroke-width="12"/>
+              <path d="M0 220H95" stroke="currentColor" stroke-width="3"/>
+              <g id="motion-7">
+                <path d="M320 103H420V260H320Z" fill="#143736"/>
+                <path d="M322 110H420" stroke="url(#deck-edge)" stroke-width="12"/>
+                <path d="M320 103H420" stroke="currentColor" stroke-width="3"/>
+                <g stroke="#ffca72" stroke-width="3"><circle cx="307" cy="58" r="17"/><circle cx="307" cy="58" r="10"/></g>
+                <path class="motion-path" d="M54 205L307 58Q329 47 354 88" pathLength="1"/>
+                <circle cx="354" cy="88" r="8" fill="#ffca72"/>
+              </g>
+              <g id="motion-8">
+                <path d="M320 117H420V260H320Z" fill="#143736"/>
+                <path d="M322 124H420" stroke="url(#deck-edge)" stroke-width="12"/>
+                <path d="M320 117H420" stroke="currentColor" stroke-width="3"/>
+                <g stroke="#ffca72" stroke-width="3"><path d="m116 99 15-11 15 11m-30 14 15-11 15 11"/></g>
+                <path class="motion-path" d="M54 205C73 193 67 74 119 58S261 40 303 49S335 83 354 102" pathLength="1"/>
+                <circle cx="354" cy="102" r="8" fill="#ffca72"/>
+              </g>
+              <g id="motion-9">
+                <path d="M320 127H420V260H320Z" fill="#143736"/>
+                <path d="M322 134H420" stroke="url(#deck-edge)" stroke-width="12"/>
+                <path d="M320 127H420" stroke="currentColor" stroke-width="3"/>
+                <g stroke="#ffca72" stroke-width="3"><path d="M187 128v26m-13-13h26m-22-9 18 18m-18 0 18-18"/></g>
+                <path class="motion-path" d="M54 205Q119 55 187 141Q267 -28 354 112" pathLength="1"/>
+                <circle cx="354" cy="112" r="8" fill="#ffca72"/>
+              </g>
+              <g id="motion-10">
+                <path d="M320 192H420V260H320Z" fill="#143736"/>
+                <path d="M322 199H420" stroke="url(#deck-edge)" stroke-width="12"/>
+                <path d="M320 192H420" stroke="currentColor" stroke-width="3"/>
+                <g stroke="#ffca72" stroke-width="3"><path d="M117 111V72H289V111M143  80l12 12-12 12m45-24 12 12-12 12m45-24 12 12-12 12"/></g>
+                <path class="motion-path" d="M54 205Q81 126 119 122L284 122Q319 117 354 177" pathLength="1"/>
+                <circle cx="354" cy="177" r="8" fill="#ffca72"/>
+              </g>
+              <g id="motion-12">
+                <path d="M320 220H420V260H320Z" fill="#143736"/>
+                <path d="M322 227H420" stroke="url(#deck-edge)" stroke-width="12"/>
+                <path d="M320 220H420" stroke="currentColor" stroke-width="3"/>
+                <g stroke="#ffca72" stroke-width="3"><path d="m183 124 15 13-15 13m23-26 15 13-15 13m23-26 15 13-15 13"/></g>
+                <path class="motion-path" d="M54 205Q103 166 159 166H299Q333 166 354 205" pathLength="1"/>
+                <circle cx="354" cy="205" r="8" fill="#ffca72"/>
+              </g>
+              <g id="motion-4">
+                <path d="M320 220H420V260H320Z" fill="#143736"/>
+                <path d="M322 227H420" stroke="url(#deck-edge)" stroke-width="12"/>
+                <path d="M320 220H420" stroke="currentColor" stroke-width="3"/>
+                <g stroke="#ffca72" stroke-width="3"><path d="M114 172h40m-2-17h49m-16 17h76m-12-17h43"/></g>
+                <path class="motion-path" d="M54 205H354" pathLength="1"/>
+                <circle cx="354" cy="205" r="8" fill="#ffca72"/>
+              </g>
+              <circle cx="54" cy="205" r="9" fill="currentColor"/>
+              <circle class="motion-marker" r="10" fill="white"/>
+            </svg>
+          </div>
+          <div class="guide-panel">
+            <div class="motion-options" role="group" aria-label="Compare movement gear" hidden>
+              <button type="button" class="btn" aria-controls="move-7">Grapple</button>
+              <button type="button" class="btn" aria-controls="move-8">Jetpack</button>
+              <button type="button" class="btn" aria-controls="move-9">Double jump</button>
+              <button type="button" class="btn" aria-controls="move-10">Wall run</button>
+              <button type="button" class="btn" aria-controls="move-12">Dash</button>
+              <button type="button" class="btn" aria-controls="move-4">Sprint</button>
+            </div>
+            <div class="motion-notes" aria-live="polite">
+              <div id="move-7">
+                <h3>Runner · Hook and pistol</h3>
+                <p>Aim the hook at a marked ring. The line pulls you towards it while your other hand stays free to fire.</p>
+                <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#clip-7">See the grapple in Godot ↗</a>
+              </div>
+              <div id="move-8">
+                <h3>Chest · Flight</h3>
+                <p>Lift off, hover above the edge and steer onto the platform. The jets work alongside your boots.</p>
+                <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#clip-8">See the jetpack in Godot ↗</a>
+              </div>
+              <div id="move-9">
+                <h3>Boots · Double jump</h3>
+                <p>Use the second jump to change course in the air or clear a ledge just above your reach.</p>
+                <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#clip-9">See the double jump in Godot ↗</a>
+              </div>
+              <div id="move-10">
+                <h3>Boots · Wall run</h3>
+                <p>Carry your speed along a marked wall, then push off towards the landing.</p>
+                <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#clip-10">See the wall run in Godot ↗</a>
+              </div>
+              <div id="move-12">
+                <h3>Boots · Dash</h3>
+                <p>Burst out of the line of fire or dash while airborne to extend a jump.</p>
+                <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#clip-12">See the dash in Godot ↗</a>
+              </div>
+              <div id="move-4">
+                <h3>Boots · Sprint</h3>
+                <p>Keep moving at speed over a longer stretch. Watch the pistol hand as the Runner picks up pace.</p>
+                <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#clip-4">See the sprint in Godot ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="guide-note">Wall jump boots let you kick off a marked surface. For defence, a <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#clip-11">cloak ↗</a> hides you until you attack. Brace absorbs a hit but keeps you grounded and stops you firing.</p>
+      </section>
+
       <section class="post-section guide-section" id="belt">
-        <h2>Sharing supplies</h2>
-        <p>You can drop a spare med patch for a teammate.</p>
+        <h2>Who carries the supplies?</h2>
+        <p>Your shield recharges once you’re out of fire. The crew shares a limited supply at each <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#clip-22">health station ↗</a>. Set down a spare patch for someone else to pick up, or treat them yourself.</p>
         <div class="game-spotlight handoff" hidden>
+          <div class="supply-options" role="group" aria-label="Select a supply">
+            <button type="button" class="btn" data-item="patch" data-storage="belt">Med patch</button>
+            <button type="button" class="btn" data-item="stim" data-storage="belt">Speed stim</button>
+            <button type="button" class="btn" data-item="card" data-storage="cargo">Keycard</button>
+          </div>
           <div class="patch-line" aria-hidden="true">
             <span>Runner</span><span>Rigger</span>
             <i></i>
           </div>
           <div class="patch-action">
             <p role="status"></p>
-            <button type="button" class="btn"></button>
+            <button type="button" class="btn" data-release>Set down</button>
+            <button type="button" class="btn" data-collect="Runner" hidden>Runner</button>
+            <button type="button" class="btn" data-collect="Rigger" hidden>Rigger</button>
+          </div>
+        </div>
+        <p class="guide-note">In VR, point either free hand at the item you want and pull it in. Catch a patch or stim and stow it on your belt. Keycards go on a cargo clip. Gold goes straight to the crew.</p>
+      </section>
+
+      <section class="post-section guide-section" id="cover" aria-labelledby="cover-heading">
+        <h2 id="cover-heading">Breaking cover</h2>
+        <p>A damaged barricade can lose one panel at a time. A nearby explosion can take out several at once. Once you can shoot through a gap, a Sentry can shoot back.</p>
+        <div class="pilot-console" data-cover>
+          <div class="console-display">
+            <svg viewBox="0 0 640 380" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="canyon" x2="0" y2="1">
+                  <stop stop-color="#204567"/><stop offset="1" stop-color="#ffbd75"/>
+                </linearGradient>
+                <pattern id="hazard" width="28" height="20" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)">
+                  <path fill="#ffb363" d="M0 0h14v20H0z"/>
+                </pattern>
+                <g id="barricade">
+                  <path d="M-81 0v-139l14-14H67l14 14V0Z" fill="#132833" stroke="#040f17" stroke-width="5"/>
+                  <path fill="#326271" d="M-74-125H74V-30H-74Z"/>
+                  <path fill="#274959" d="M-64-114H64V-70L-64-38Z"/>
+                  <path d="M-67-139H67M-74-20H74" stroke="url(#hazard)" stroke-width="12"/>
+                  <path d="M-72-145H72M-58-114h26m65 0h25" stroke="#abcac7" stroke-width="3"/>
+                  <path d="M-46-123l34 17-10 9 30 17-26 13 6 10-23 24M8-80l24-15 13 5 28-20" stroke="#0d2434" stroke-width="6"/>
+                </g>
+                <g id="sentry">
+                  <path fill="#12202c" d="M-24 0l8-65h32L24 0z"/>
+                  <path d="M-23-17H23M-23-37H23" stroke="#f9ba62" stroke-width="9"/>
+                  <path fill="#ffc358" stroke="#101e27" stroke-width="5" d="M-33-59v-28l13-16h40l13 16v28Z"/>
+                  <circle r="17" cy="-72" fill="#131d20"/><circle r="9" cy="-72" fill="#ff6444"/>
+                  <path d="M-11-92H11" stroke="white" stroke-width="4"/>
+                </g>
+              </defs>
+              <path d="M0 0H640V210H0Z" fill="url(#canyon)"/>
+              <circle cx="425" cy="119" r="64" fill="#ffe7af"/>
+              <path d="M0 109L171 68 188 91 230 101 247 135 269 136 301 161 393 171 419 140 471 127 512 59 640 32V208H0Z" fill="#A85037"/>
+              <path d="M0 42L90 64 137 134 168 134 209 187H434L497 123 559 117 579 70 640 56V249H0Z" fill="#5c3639"/>
+              <path fill="#1c3143" d="M0 380l190-199h260l190 199z"/>
+              <path fill="#13202d" d="M0 211H100L0 304ZM640 211H540L640 304ZM0 342l179-166h282l179 166V380H0z"/>
+              <g stroke="#4b6f7a" stroke-width="3">
+                <path d="M0 363L199 177M640 363L441 177M215 380L289 177M425 380L351 177M0 349H640M60 290H580M127 230H513"/>
+                <path d="M0 328L166 177M640 328L474 177" stroke="#a2f5d4" stroke-width="6"/>
+              </g>
+              <use href="#sentry" x="211" y="237"/><use href="#sentry" x="429" y="237"/>
+              <path data-beam="left" d="M211 165L296 380" stroke="#ff7952" stroke-width="5"/>
+              <path data-beam="right" d="M429 165L344 380" stroke="#ff7952" stroke-width="5"/>
+              <use data-piece="left" href="#barricade" x="159" y="303"/>
+              <use data-piece="right" href="#barricade" x="481" y="303"/>
+              <g data-piece="tank" transform="translate(320 316)">
+                <path fill="#ef5836" stroke="#181f28" stroke-width="6" d="M-42 0v-124l16-16h52l16 16V0Z"/>
+                <path stroke="#20272d" stroke-width="14" d="M-46-12H46M-46-114H46"/>
+                <path stroke="#ffb170" stroke-width="5" d="M-32-98v69"/>
+              </g>
+            </svg>
+            <div class="cover-aim" role="group" aria-label="Choose a target to fire at" hidden>
+              <button type="button" data-shot="left" aria-label="Shoot left panel"></button>
+              <button type="button" data-shot="tank" aria-label="Shoot canister"></button>
+              <button type="button" data-shot="right" aria-label="Shoot right panel"></button>
+            </div>
+          </div>
+          <div class="console-brief">
+            <h3>Firing drill</h3>
+            <p role="status">Select a target on either panel or hit the red canister between them.</p>
+            <button type="button" class="reset-cover" hidden>Reset cover</button>
+            <a href="../blogPost/13_PERSONAL_stellaHeroes.html#clip-20">Watch the blast in Godot ↗</a>
           </div>
         </div>
       </section>
 
       <section class="post-section guide-section" id="drill">
-        <h2 id="station">Orbital Run</h2>
-        <p>From the gunner’s seat, you have a clear view of the station. Try scanning the scene to pick out the boarding craft.</p>
+        <h2 id="station">On the bridge</h2>
+        <p>The helm controls the approach. The port gunner fires plasma and the starboard gunner operates the Gauss gun. <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#clip-25">See all three seats ↗</a></p>
         <div class="game-spotlight bridge">
           <div class="art-frame">
             <a href="../images/preview/stella-heroes-starboard-gauss.webp" data-lightbox="guide" data-title="Gunner’s view · Concept art">
@@ -117,7 +330,7 @@
             <span class="feature-meta feature-category">Bridge scan · Art preview</span>
             <div aria-live="polite" aria-atomic="true">
               <h3>Starboard view</h3>
-              <p>A bright horizon, a docking ring and something moving between them.</p>
+              <p>Scan the illustration to find the boarding craft against the planet.</p>
             </div>
             <button class="btn" type="button" hidden>Scan the sky</button>
           </div>
@@ -135,20 +348,19 @@
               <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
             </div>
             <h3>Wrist map</h3>
-            <p>The map sits above your glove. Disabling the jammer lifts the fog of war and clears the crew radio.</p>
+            <p>Your map fills in as you explore. Switch off the jammer to reveal the full layout and clear long-range radio for everyone.</p>
             <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#relay-07">Try the crew radio ↗</a>
           </article>
           <article class="scenario-card">
             <div class="art-frame">
-              <a href="../images/preview/stella-heroes-foldmantle.webp" data-lightbox="scenarios" data-title="Earlier Foldmantle design · Concept art">
-                <img src="../images/preview/stella-heroes-foldmantle.webp" srcset="../images/preview/stella-heroes-foldmantle-sm.webp 560w, ../images/preview/stella-heroes-foldmantle.webp 1672w" sizes="(max-width: 620px) 90vw, (max-width: 1240px) 44vw, min(22vw, 420px)" width="1672" height="941" loading="lazy" alt="A pilot darts past a purple creature as a beam strikes one of its three open fins.">
-                <span>Earlier design</span>
+              <a href="../images/preview/stella-heroes-relay-patrol.webp" data-lightbox="scenarios" data-title="Sentry and Welder · Concept art">
+                <img class="patrol-study" src="../images/preview/stella-heroes-relay-patrol.webp" srcset="../images/preview/stella-heroes-relay-patrol-sm.webp 560w, ../images/preview/stella-heroes-relay-patrol.webp 1536w" sizes="(max-width: 620px) 90vw, (max-width: 1240px) 44vw, min(22vw, 420px)" width="1536" height="1024" loading="lazy" alt="A tracked Sentry behind a blue shield and a Welder with orange rotors.">
               </a>
               <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
             </div>
-            <h3>Chimepod crossing</h3>
-            <p>The Chimepod has taken the place of this fan-shaped creature in the prototype.</p>
-            <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#clip-3">Watch the Chimepod ↗</a>
+            <h3>Sentry and Welder</h3>
+            <p>The Sentry lines up a shot behind a shield. The Welder can fly straight over the crates you’re hiding behind.</p>
+            <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#clip-5">Watch the sentry ↗</a>
           </article>
           <article class="scenario-card">
             <div class="art-frame">
@@ -158,7 +370,7 @@
               <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
             </div>
             <h3>Crucible’s shockwave</h3>
-            <p>When Crucible brings a fist down, a shockwave rolls across the floor.</p>
+            <p>A bright ring spreads out from the impact. Time a jump to let it pass beneath you. <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#clip-24">See it in motion ↗</a></p>
             <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#compare-crucible" aria-label="Compare Crucible’s shockwave with the Godot capture">Compare with Godot ↗</a>
           </article>
           <article class="scenario-card">
@@ -169,16 +381,17 @@
               <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
             </div>
             <h3>Lava Ascent</h3>
-            <p>With lava rising below you, even a short jump feels different.</p>
+            <p>Each platform buys you a little more height as lava fills the shaft. You can make the climb without a jetpack.</p>
             <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#compare-lava-ascent" aria-label="Compare Lava Ascent with the Godot capture">Compare with Godot ↗</a>
           </article>
         </div>
       </section>
 
       <section class="post-section guide-section" id="recovery">
-        <h2>Crew rescue</h2>
-        <p id="pickup">You’re ready to leave when you see a pilot on the ground. You could stay on the pad, or go back and take their hand.</p>
-        <p id="rejoin">Even if a pilot dies, they can watch the rescue through the cameras. Crew Recovery gives them a chance to rejoin the fight.</p>
+        <h2>Bringing a pilot back</h2>
+        <p id="pickup">While a pilot is down, take their raised glove in VR or stay close and hold revive on desktop. If you’re the last one on the pad, leaving cancels pickup.</p>
+        <p>On a solo station heist, you can <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#clip-27">get back up on your own ↗</a>.</p>
+        <p id="rejoin">After death, follow the crew on the station cameras. A teammate can retrieve your sample and take it to Crew Recovery to bring you back.</p>
         <div class="post-actions">
           <a class="btn" href="stella-heroes.html#extraction">Try the pickup scene ↗</a>
           <a class="btn" href="stella-heroes.html#rescue-gallery">See the rescue gallery ↗</a>

@@ -80,6 +80,7 @@
   scroll-margin-top: calc(var(--nav-h) + var(--reader-h) + 1rem);
 }
 
+#relay-07 .gear-details .text-link { color: var(--aqua); }
 #shorts > p { max-width: 74ch; }
 #shorts { padding-inline: var(--page-inset); }
 .short-anchor, .short-stage figure { scroll-margin-top: calc(var(--nav-h) + var(--reader-h) + 1rem); }
@@ -119,10 +120,42 @@
 .short-stage strong { color: white; }
 .short-stage figcaption span:last-child { display: block; }
 .short-duration, .short-count { color: var(--mint); font: 600 .875rem/1.4 var(--mono); }
+.short-kind {
+  display: block;
+  margin-bottom: .25rem;
+  color: var(--mint);
+  font: 600 .8rem/1.45 var(--mono);
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+.short-player [hidden] { display: none; }
+.short-topics {
+  grid-area: topics;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .5rem;
+}
+.short-topics button {
+  color: #e0ebea;
+  font-size: 1rem;
+  line-height: 1.2;
+  font-weight: 650;
+  min-height: 44px;
+  padding: .55rem .25rem;
+  background: #06121599;
+  border: 1px solid #ffffff55;
+  border-radius: var(--radius);
+}
+.short-topics button:hover { border-color: white; }
+.short-topics button[aria-pressed="true"] {
+  color: var(--night);
+  background: var(--mint);
+  border-color: var(--mint);
+}
 .short-player.enhanced {
   grid-template-columns: minmax(0, 2.15fr) minmax(18rem, 1fr);
-  grid-template-areas: "stage choices" "stage controls";
-  grid-template-rows: 1fr auto;
+  grid-template-areas: "topics topics" "stage choices" "stage controls";
+  grid-template-rows: auto 1fr auto;
   row-gap: 1rem;
 }
 .enhanced .short-stage { grid-area: stage; grid-template-columns: minmax(0, 1fr); }
@@ -201,12 +234,15 @@
 .short-controls .is-playing::before { clip-path: none; }
 .short-controls [role="status"] { font-size: .95rem; color: #e0ebea; }
 @media (max-width: 900px) {
-  .short-player.enhanced { grid-template: "choices" "stage" "controls" / minmax(0, 1fr); }
+  .short-player.enhanced { grid-template: "topics" "stage" "controls" "choices" / minmax(0, 1fr); }
   .short-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .short-choices { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .6rem; }
 }
 @media (max-width: 670px) {
   .short-stage { grid-template-columns: minmax(0, 1fr); }
+  .short-topics { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .4rem; }
+  .short-topics button { grid-column: span 2; font-size: .9rem; }
+  .short-topics button:nth-last-child(-n+2) { grid-column: span 3; }
   .short-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 430px) {
@@ -214,6 +250,8 @@
   .short-choices { gap: .45rem; }
   .short-choices strong { padding: .3rem .1rem; }
   .short-controls button { min-width: 6.2rem; }
+  .short-choices strong { overflow-wrap: anywhere; }
+  .short-controls { column-gap: .7rem; }
 }
 @container (max-width: 14rem) {
   .short-choices { grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr)); }
@@ -221,7 +259,7 @@
   .short-controls button { min-width: 0; }
 }
 @media (forced-colors: active) {
-  .short-choices [aria-pressed="true"] { outline: 3px solid Highlight; outline-offset: -4px; }
+  :is(.short-topics, .short-choices) [aria-pressed="true"] { outline: 3px solid Highlight; outline-offset: -4px; }
   .short-controls button { border: 1px solid ButtonText; }
 }
 
@@ -251,6 +289,7 @@
   pointer-events: none;
 }
 .comparison .scene-pair img { max-height: none; }
+#compare-sentry .pair-painting a { background: #eee0db; }
 .comparison.game-spotlight {
   --pad: clamp(1rem, 2vw, 2rem);
   grid-template-columns: minmax(0, 2.35fr) minmax(305px, 1fr);
@@ -482,7 +521,7 @@
 .suit-options button { flex: auto; padding: .65rem clamp(.55rem, 1.5vw, 1.35rem); }
 .suit-panel h3 { font-size: clamp(1.85rem, 3vw, 3.5rem); margin-block: 0 .4em; }
 .suit-panel p { line-height: 1.5; max-width: 42ch; text-wrap: pretty; }
-.suit-panel .text-link { color: var(--mint); }
+.suit-panel .text-link { color: var(--mint); display: inline-block; margin-right: 1rem; }
 .suit-panel .suit-hint, .suit-panel .suit-status {
   margin: 1.25rem 0 0;
   font-size: .9rem;

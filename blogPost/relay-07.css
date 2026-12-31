@@ -105,9 +105,15 @@
 .radio-range label:has(:checked) { color: var(--aqua); background: #163937; border-color: currentColor; }
 .radio-range label:has(:focus-visible) { outline: 3px solid white; outline-offset: 3px; }
 .radio-actions { margin-top: 1rem; }
-.radio-actions .jammer-control { flex: 2; background: var(--aqua); color: #071820; border-color: transparent; }
-.radio-actions .jammer-control:hover { background: white; }
-.radio-actions .radio-reset { flex: 1; }
+.radio-actions :is(.jammer-control, .uplink-control) { flex: 1; background: var(--aqua); color: #071820; border-color: transparent; }
+.radio-actions :is(.jammer-control, .uplink-control)[aria-disabled=false]:hover { background: white; }
+.radio-actions button[aria-disabled=true] { color: var(--aqua); background: #163937; border-color: currentColor; cursor: default; }
+.radio-actions .radio-reset { padding-inline: 1rem; }
+.radio-actions.pad-link { justify-content: space-between; padding-top: .75rem; border-top: 1px solid var(--edge); }
+.uplink-state { font: 700 .88rem/1.25 var(--mono); color: var(--gold); }
+.uplink-state::before { content: ""; display: inline-block; width: .6em; height: .6em; border-radius: 50%; border: 2px solid; margin-right: .6em; }
+[data-linked=true] .uplink-state { color: var(--aqua); }
+[data-linked=true] .uplink-state::before { background: currentColor; box-shadow: 0 0 10px currentColor; }
 @media (max-width: 900px) {
   .receiver { grid-template-columns: minmax(0, 1fr); }
   .signal-scale { height: 2.5rem; margin: .85rem 0; gap: 2px; }
