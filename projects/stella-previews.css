@@ -128,3 +128,24 @@
   .console-controls { gap: .3rem; margin-bottom: 1.1rem; }
   .console-controls button { flex: 1 1 auto; padding-inline: .35rem; font-size: .845rem; }
 }
+
+/* The guard search is an illustration, independent of the mission layout. */
+.patrol-shot, .patrol-search { opacity: 0; }
+[data-patrol=shot] .patrol-shot, [data-patrol=search] .patrol-search { opacity: 1; }
+[data-patrol]:not([data-patrol=light]) .patrol-light { opacity: 0; }
+[data-patrol=shot] .patrol-lead { transform: translate(-80px, 0); }
+[data-patrol=shot] .patrol-wing { transform: translate(-23px, -11px); }
+[data-patrol=search] .patrol-pilot { transform: translate(25px, 124px); }
+[data-patrol=search] .patrol-lead { transform: translate(-204px, -23px); }
+[data-patrol=search] .patrol-wing { transform: translate(-142px, -17px); }
+@media (prefers-reduced-motion: no-preference) {
+  .patrol-lead, .patrol-wing { transition: transform .75s ease-in-out; }
+  .patrol-pilot { transition: transform .48s ease; }
+  .patrol-light, .patrol-search { transition: opacity .25s ease; }
+  [data-patrol=shot] .patrol-shot circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sound-wave .68s ease-out;
+  }
+  @keyframes sound-wave { from { transform: scale(.25); } }
+}

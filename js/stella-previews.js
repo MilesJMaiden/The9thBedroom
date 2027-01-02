@@ -16,6 +16,22 @@
     controls.hidden = false;
   }
 
+  const patrol = document.querySelector("[data-patrol]");
+  if (patrol) {
+    const controls = patrol.querySelector(".console-controls");
+    const reports = patrol.querySelectorAll("[data-report]");
+    function showCue(cue) {
+      patrol.dataset.patrol = cue;
+      for (const option of controls.children) option.setAttribute("aria-pressed", option.dataset.cue === cue);
+      for (const report of reports) report.hidden = report.dataset.report !== cue;
+    }
+    for (const option of controls.children) {
+      option.addEventListener("click", () => showCue(option.dataset.cue));
+    }
+    showCue(patrol.dataset.patrol);
+    controls.hidden = false;
+  }
+
   const drill = document.querySelector("[data-cover]");
   if (!drill) return;
   const targets = drill.querySelector(".cover-aim");

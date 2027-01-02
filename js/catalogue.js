@@ -3,11 +3,11 @@
 const catalogue = [
   {
     file: "13_PERSONAL_stellaHeroes",
-    name: "Stella Heroes development log · Inside the crew ship",
-    image: "preview/stella-heroes-revived.webp",
+    name: "Stella Heroes development log · Training with a crew",
+    image: "preview/stella-heroes-crucible.webp",
     aiGenerated: true,
     topic: "Godot · Stella Heroes",
-    description: "Look around the crew ship, inspect three pilot outfits and watch the latest Godot clips of flight, combat and rescue."
+    description: "Watch a simulated crew take on three bosses, try a station patrol demo and learn what’s changed when two pilots need help."
   },
   {
     file: "12_PROFESSIONAL_industrialDigitalTwin",

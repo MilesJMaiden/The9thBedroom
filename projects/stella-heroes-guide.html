@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="../images/logo.svg">
   <title>Stella Heroes pilot guide | 9TH BEDROOM</title>
-  <meta name="description" content="Compare three pilots, experiment with movement gear, break cover and pass supplies in this interactive guide to Stella Heroes.">
+  <meta name="description" content="Explore the Stella Heroes pilot guide. Try a movement loadout, see how station patrols react to light and noise, and practise sharing equipment.">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../article.css">
   <link rel="stylesheet" href="stella-nav.css">
@@ -27,7 +27,7 @@
           <div>
             <div class="feature-meta"><span class="feature-category">Stella Heroes</span><span class="feature-topic">Field kit</span></div>
             <h1 class="post-title">Pilot guide</h1>
-            <p>Choose your pilot, try a few jumps and see what happens when a firefight opens a hole in your cover.</p>
+            <p>Pick a loadout, break a barricade or see how a station patrol reacts when it hears a shot.</p>
             <div class="post-actions">
               <a class="btn" href="#loadout">Meet the pilots ↓</a>
               <a class="btn" href="#cover">Break cover ↓</a>
@@ -47,6 +47,7 @@
           <a href="#movement">Movement gear</a>
           <a href="#belt">Sharing supplies</a>
           <a href="#cover">Breaking cover</a>
+          <a href="#patrol">Station patrols</a>
           <a href="#drill">Bridge scan</a>
           <a href="#encounters">Relay 07</a>
           <a href="#recovery">Crew rescue</a>
@@ -55,6 +56,7 @@
 
       <section class="post-section guide-section" id="loadout">
         <h2>Meet the pilots</h2>
+        <p>Try any weapon on the ship’s range, even gear you haven’t unlocked. You can bring in a simulated crew to practise <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#clip-31">boss waves ↗</a>. Your trial kit stays on the range.</p>
         <div class="game-spotlight pilot-preview">
           <span class="pilot-anchor" id="pilot-runner"></span>
           <span class="pilot-anchor" id="pilot-rigger"></span>
@@ -88,19 +90,19 @@
             <div class="pilot-copy" aria-live="polite" aria-atomic="true">
               <div id="runner">
                 <h3>Runner</h3>
-                <p>Pair a grappling hook with a pistol to shoot as you climb. For a different loadout, choose the precision Kite carbine or the burst-firing Repeater. Overdrive lets you fire faster.</p>
+                <p>Choose the grapple and pistol, the Kite carbine or the Repeater. Overdrive speeds up your shots. The Runner also has a short hook for close combat.</p>
                 <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#mirror-runner">See the Runner in the mirror ↗</a>
                 <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#clip-13">Fire the Repeater ↗</a>
               </div>
               <div id="rigger">
                 <h3>Rigger</h3>
-                <p>Use the Seam to string a tripwire between rivets. Deploy a turret to watch a flank or use Drop Hammer against a group. Guard softens incoming hits.</p>
+                <p>String a tripwire between rivets with the Seam. Put a turret on a flank or use Drop Hammer to hit a group. The Rigger’s Guard reduces incoming damage.</p>
                 <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#mirror-rigger">See the Rigger in the mirror ↗</a>
                 <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#clip-15">Deploy a turret ↗</a>
               </div>
               <div id="soldier">
                 <h3>Soldier</h3>
-                <p>Wear the Blaster on one arm and keep the other hand free. Choose quick pulses, a sustained laser, a charged blast or a homing missile.</p>
+                <p>Keep a glove free while your Blaster fires pulses, sustains a laser, charges a blast or locks a missile onto a target. You can bind alternate fire separately from melee.</p>
                 <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#mirror-soldier">See the Soldier in the mirror ↗</a>
                 <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#clip-17">Charge a blast ↗</a>
               </div>
@@ -314,9 +316,90 @@
         </div>
       </section>
 
+      <section class="post-section guide-section" id="patrol" aria-labelledby="patrol-heading">
+        <h2 id="patrol-heading">What gives you away?</h2>
+        <p>Station guards can spot movement under a lamp, investigate gunfire and search together after they lose sight of you. Try each situation in this illustrated example.</p>
+        <div class="pilot-console" data-patrol="light">
+          <div class="console-display">
+            <svg viewBox="0 0 640 380" role="img" aria-label="A pilot in mint green and two amber guards on a station deck">
+              <defs>
+                <pattern id="deck-plates" width="80" height="76" patternUnits="userSpaceOnUse">
+                  <path fill="#15313d" stroke="#071c24" stroke-width="3" d="M8 0h64l8 8v60l-8 8H8l-8-8V8Z"/>
+                  <path stroke="#254551" stroke-width="2" d="M13 5h54M5 13v50"/>
+                </pattern>
+                <radialGradient id="lamp-pool">
+                  <stop stop-color="#e0fafd" stop-opacity=".58"/><stop offset="1" stop-color="#bbfbff" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="guard-sight">
+                  <stop stop-color="#ffad56" stop-opacity=".08"/><stop offset="1" stop-color="#ffad56" stop-opacity=".5"/>
+                </linearGradient>
+                <g id="deck-guard">
+                  <path d="M22-15L0-21l-24 13V8L0 21l22-6Z" fill="#0b1b21" stroke="#ffc27f" stroke-width="3"/>
+                  <path d="M-11-8H5v16h-16l-5-8Z" fill="#ffa250"/>
+                  <path d="M-20 0h-10" stroke="#ffc27f" stroke-width="5"/>
+                </g>
+                <g id="deck-box">
+                  <path fill="#07161f" stroke="#385d68" stroke-width="3" d="M0 9L9 0h57l9 9v80l-9 9H9l-9-9Z"/>
+                  <path d="M9 15h57M9 83h57M17 25l41 48m0-48L17 73" stroke="#355560" stroke-width="6"/>
+                  <path d="M21 7h33M21 91h33" stroke="#6b99a5" stroke-width="3"/>
+                </g>
+              </defs>
+              <path fill="url(#deck-plates)" d="M0 0H640V380H0Z"/>
+              <circle cx="181" cy="129" r="149" fill="url(#lamp-pool)"/>
+              <path stroke="#a9ffff" stroke-width="6" d="M124 12h114M124 368h114M440 12h90M440 368h90"/>
+              <path stroke="#73a5ac" opacity=".48" stroke-dasharray="10 10" d="M0 54h640M0 326h640"/>
+              <use href="#deck-box" x="260" y="199"/><use href="#deck-box" x="67" y="224"/>
+              <use href="#deck-box" x="415" y="21"/>
+              <g class="patrol-light">
+                <path d="M478 146L143 61v132Z" fill="url(#guard-sight)"/>
+                <path d="M457 146L181 129" stroke="#ffd8ad" stroke-width="2" stroke-dasharray="6 8"/>
+              </g>
+              <g class="patrol-shot" fill="none" stroke="#ffdb9b" stroke-width="3">
+                <circle cx="181" cy="129" r="54"/><circle cx="181" cy="129" r="91" opacity=".62"/>
+                <path d="M209 118L352 65" stroke-width="5"/>
+                <path d="M398 146Q530 116 512 270" stroke-dasharray="6 8"/>
+              </g>
+              <g class="patrol-search" stroke-dasharray="6 7" fill="none" stroke-width="3">
+                <path d="M405 150H183" stroke="#ffc27f"/>
+                <circle cx="181" cy="129" r="26" stroke="#ffc27f"/>
+                <path d="M186 160L206 253" stroke="#a2f5d4"/>
+              </g>
+              <g class="patrol-lead"><use href="#deck-guard" x="478" y="146"/></g>
+              <g class="patrol-wing"><use href="#deck-guard" x="535" y="281"/></g>
+              <g class="patrol-pilot">
+                <circle cx="181" cy="129" r="26" fill="#092830" stroke="#a2f5d4" stroke-width="3"/>
+                <path d="M196 129l-28-14 6 14-6 14Z" fill="#a2f5d4"/>
+              </g>
+            </svg>
+          </div>
+          <div class="console-brief">
+            <div class="console-controls" role="group" aria-label="Patrol example" hidden>
+              <button type="button" data-cue="light" aria-pressed="true">Move</button>
+              <button type="button" data-cue="shot" aria-pressed="false">Fire</button>
+              <button type="button" data-cue="search" aria-pressed="false">Hide</button>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <div data-report="light">
+                <h3>Under the lamp</h3>
+                <p>You’re the mint arrow. Running through a pool of light makes you easier to spot. Even in the dark a guard can still see you.</p>
+              </div>
+              <div data-report="shot">
+                <h3>A shot rings out</h3>
+                <p>A guard can hear a shot without seeing who fired it. One moves towards the sound and calls a second guard over.</p>
+              </div>
+              <div data-report="search">
+                <h3>Out of sight</h3>
+                <p>The crate blocks the view. The patrol splits up to check the spot where you were last seen and the space around it.</p>
+              </div>
+            </div>
+            <a href="../blogPost/13_PERSONAL_stellaHeroes.html#clip-30">Watch a station pursuit ↗</a>
+          </div>
+        </div>
+      </section>
+
       <section class="post-section guide-section" id="drill">
         <h2 id="station">On the bridge</h2>
-        <p>The helm controls the approach. The port gunner fires plasma and the starboard gunner operates the Gauss gun. <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#clip-25">See all three seats ↗</a></p>
+        <p>The helm controls the approach. The port gunner fires plasma and the starboard gunner operates the Gauss gun. A boarding craft opens its jaws on the final approach. <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#clip-25">Compare the three views ↗</a></p>
         <div class="game-spotlight bridge">
           <div class="art-frame">
             <a href="../images/preview/stella-heroes-starboard-gauss.webp" data-lightbox="guide" data-title="Gunner’s view · Concept art">
@@ -339,6 +422,7 @@
 
       <section class="post-section guide-section" id="encounters">
         <h2 id="extended">Relay 07</h2>
+        <p>In the optional combat rooms, the floor can be as dangerous as the enemies. Watch for hot grates in the Foundry, a moving shuttle in the Switchyard and pulses from the Citadel reactor.</p>
         <div class="scenario-cards">
           <article class="scenario-card">
             <div class="art-frame">
@@ -359,7 +443,7 @@
               <button type="button" class="ai-mark" aria-label="AI-generated concept art" title="This image was AI-generated.">AI</button>
             </div>
             <h3>Sentry and Welder</h3>
-            <p>The Sentry lines up a shot behind a shield. The Welder can fly straight over the crates you’re hiding behind.</p>
+            <p>Watch the warning light on a Sentry’s gun as it turns to track you. The Welder can fly over a barricade to close the gap.</p>
             <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#clip-5">Watch the sentry ↗</a>
           </article>
           <article class="scenario-card">
@@ -389,9 +473,9 @@
 
       <section class="post-section guide-section" id="recovery">
         <h2>Bringing a pilot back</h2>
-        <p id="pickup">While a pilot is down, take their raised glove in VR or stay close and hold revive on desktop. If you’re the last one on the pad, leaving cancels pickup.</p>
+        <p id="pickup">On desktop, aim at a raised glove and hold revive. In VR, take the hand and keep your grip. Release before helping another pilot. Leaving the pad empty cancels pickup.</p>
         <p>On a solo station heist, you can <a class="text-link" href="../blogPost/13_PERSONAL_stellaHeroes.html#clip-27">get back up on your own ↗</a>.</p>
-        <p id="rejoin">After death, follow the crew on the station cameras. A teammate can retrieve your sample and take it to Crew Recovery to bring you back.</p>
+        <p id="rejoin">If a pilot dies, carry their sample to Crew Recovery. In VR, the operator needs both hands for the repair. Teammates can still collect supplies nearby.</p>
         <div class="post-actions">
           <a class="btn" href="stella-heroes.html#extraction">Try the pickup scene ↗</a>
           <a class="btn" href="stella-heroes.html#rescue-gallery">See the rescue gallery ↗</a>
